@@ -295,7 +295,7 @@ if (releases && !releases.__parseError) {
   check('site index carries no version newer than the manifest', indexHtml.indexOf(tui) !== -1 || !indexHtml.includes('v0.'));
   const staleTuiInContent = content.match(/tui-v0\.\d+\.\d+/g) || [];
   const staleSet = [...new Set(staleTuiInContent)].filter((v) => v !== `tui-${tui}`);
-  const allowedStale = ['tui-v0.23.0']; // historical release notes may be quoted verbatim
+  const allowedStale = ['tui-v0.23.0', 'tui-v0.24.0']; // historical release notes may be quoted verbatim
   const unexpectedStale = staleSet.filter((v) => !allowedStale.includes(v));
   check('content.js pins interactive flows to the released TUI tag', unexpectedStale.length === 0, unexpectedStale.join(', '));
 }

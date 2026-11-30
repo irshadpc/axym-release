@@ -242,7 +242,7 @@ test.describe('navigation and interaction', () => {
 test.describe('release data', () => {
   test('home hydrates the verified version and history', async ({ page }) => {
     await open(page, 'home', 'dark');
-    await expect(page.locator('#version-pill')).toHaveText('TUI v0.24.0');
+    await expect(page.locator('#version-pill')).toHaveText('TUI v0.25.0');
     await expect(page.locator('#downloads-grid .download-card')).toHaveCount(6);
     await expect(page.locator('#release-timeline .timeline-item')).toHaveCount(7);
     await expect(page.locator('#release-timeline')).toContainText('tui-v0.24.0');
@@ -422,7 +422,7 @@ test.describe('hero positioning and failure-mode strip', () => {
     await expect(strip).toContainText('Local MCP firewall');
     await expect(strip).toContainText('Hash-chained proof');
     await expect(strip).toContainText('90 capabilities');
-    await expect(page.locator('[data-release-version="tui"]')).toHaveText('v0.24.0');
+    await expect(page.locator('[data-release-version="tui"]')).toHaveText('v0.25.0');
     await expect(page.locator('[data-release-version="desktop"]')).toHaveText('v12.17.0');
     await expect(page.locator('[data-release-version="desktop-cross"]')).toHaveText('v12.16.0');
   });

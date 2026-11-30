@@ -1,7 +1,7 @@
 {
   "version": 3,
   "generatedAt": "2026-11-27T03:04:37.072Z",
-  "release": "v0.24.0",
+  "release": "v0.25.0",
   "notes": "Canonical capability manifest (Contracts A & B, REV3 zero-box). Every stat, hairline index row, story-chapter pill, drawer and search hit derives from this file. tab is one of exactly five REV3 index tabs; story_chapter is 1-5; maturity is stable | experimental | roadmap; one_liner is <= 110 chars. The twelve flagship pillars carry a unique flagship_id and teach inside the five-chapter walkthrough.",
   "groups": {
     "sessions": "Sessions & models",

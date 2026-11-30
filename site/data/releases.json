@@ -1,15 +1,15 @@
 {
-  "generatedAt": "2026-11-26T07:46:09.573Z",
+  "generatedAt": "2026-11-30T00:30:09.076Z",
   "repo": "irshadpc/axym-release",
   "tui": {
-    "version": "v0.24.0",
-    "releaseDate": "2026-11-26",
+    "version": "v0.25.0",
+    "releaseDate": "2026-11-30",
     "status": "active",
     "install": {
-      "macos_arm": "curl -fLO https://github.com/irshadpc/axym-release/releases/download/tui-v0.24.0/axym-0.24.0-macos.tar.gz\ntar -xzf axym-0.24.0-macos.tar.gz\n./axym-macos-arm64 --install",
-      "macos_intel": "curl -fLO https://github.com/irshadpc/axym-release/releases/download/tui-v0.24.0/axym-0.24.0-macos.tar.gz\ntar -xzf axym-0.24.0-macos.tar.gz\n./axym-macos-x64 --install",
-      "linux": "curl -fLO https://github.com/irshadpc/axym-release/releases/download/tui-v0.24.0/axym-0.24.0-linux-x86_64.tar.gz\ntar -xzf axym-0.24.0-linux-x86_64.tar.gz\n./axym-linux-x86_64 --install",
-      "windows": "Invoke-WebRequest -Uri https://github.com/irshadpc/axym-release/releases/download/tui-v0.24.0/axym-0.24.0-windows-x86_64.zip -OutFile axym-0.24.0-windows-x86_64.zip\nExpand-Archive axym-0.24.0-windows-x86_64.zip -DestinationPath .\n.\\axym-windows-x86_64.exe --install"
+      "macos_arm": "curl -fLO https://github.com/irshadpc/axym-release/releases/download/tui-v0.25.0/axym-0.25.0-macos.tar.gz\ntar -xzf axym-0.25.0-macos.tar.gz\n./axym-macos-arm64 --install",
+      "macos_intel": "curl -fLO https://github.com/irshadpc/axym-release/releases/download/tui-v0.25.0/axym-0.25.0-macos.tar.gz\ntar -xzf axym-0.25.0-macos.tar.gz\n./axym-macos-x64 --install",
+      "linux": "curl -fLO https://github.com/irshadpc/axym-release/releases/download/tui-v0.25.0/axym-0.25.0-linux-x86_64.tar.gz\ntar -xzf axym-0.25.0-linux-x86_64.tar.gz\n./axym-linux-x86_64 --install",
+      "windows": "Invoke-WebRequest -Uri https://github.com/irshadpc/axym-release/releases/download/tui-v0.25.0/axym-0.25.0-windows-x86_64.zip -OutFile axym-0.25.0-windows-x86_64.zip\nExpand-Archive axym-0.25.0-windows-x86_64.zip -DestinationPath .\n.\\axym-windows-x86_64.exe --install"
     }
   },
   "desktop": {
@@ -26,35 +26,35 @@
     {
       "product": "tui",
       "platform": "macos",
-      "version": "0.24.0",
+      "version": "0.25.0",
       "label": "macOS (Apple Silicon + Intel)",
-      "file": "axym-0.24.0-macos.tar.gz",
+      "file": "axym-0.25.0-macos.tar.gz",
       "status": "active",
-      "url": "https://github.com/irshadpc/axym-release/releases/download/tui-v0.24.0/axym-0.24.0-macos.tar.gz",
-      "sha256": "758fd736a22f1be4dca475ed537591f7287213d33818f07c5af36b531e031fe3",
-      "sizeBytes": 56004271
+      "url": "https://github.com/irshadpc/axym-release/releases/download/tui-v0.25.0/axym-0.25.0-macos.tar.gz",
+      "sha256": "dbb41e5e20f95253cb78d568e2b2afed20bc323a64f09674f35f7ab013cc9c6a",
+      "sizeBytes": 56082296
     },
     {
       "product": "tui",
       "platform": "linux",
-      "version": "0.24.0",
+      "version": "0.25.0",
       "label": "Linux x86_64",
-      "file": "axym-0.24.0-linux-x86_64.tar.gz",
+      "file": "axym-0.25.0-linux-x86_64.tar.gz",
       "status": "active",
-      "url": "https://github.com/irshadpc/axym-release/releases/download/tui-v0.24.0/axym-0.24.0-linux-x86_64.tar.gz",
-      "sha256": "73d2abf8aa8b9469f1e7dc60e381c3424ca1d8ce1d401581a353bc1c23484d0b",
-      "sizeBytes": 37541835
+      "url": "https://github.com/irshadpc/axym-release/releases/download/tui-v0.25.0/axym-0.25.0-linux-x86_64.tar.gz",
+      "sha256": "97266d9683e8ed5923cfdc0141026f53848c18ce79ab53d94c0a45824adc14c5",
+      "sizeBytes": 37578863
     },
     {
       "product": "tui",
       "platform": "windows",
-      "version": "0.24.0",
+      "version": "0.25.0",
       "label": "Windows x86_64",
-      "file": "axym-0.24.0-windows-x86_64.zip",
+      "file": "axym-0.25.0-windows-x86_64.zip",
       "status": "active",
-      "url": "https://github.com/irshadpc/axym-release/releases/download/tui-v0.24.0/axym-0.24.0-windows-x86_64.zip",
-      "sha256": "91d91687bfd163facbdf6f181ff8569fad149e73e9f6b791164a6c49089f3bd1",
-      "sizeBytes": 40705984
+      "url": "https://github.com/irshadpc/axym-release/releases/download/tui-v0.25.0/axym-0.25.0-windows-x86_64.zip",
+      "sha256": "445002ba15774bdff430065f604d0344935d73e449456388aa27bce0a5281df3",
+      "sizeBytes": 40743232
     },
     {
       "product": "desktop",
@@ -91,6 +91,14 @@
     }
   ],
   "history": [
+    {
+      "tag": "tui-v0.25.0",
+      "product": "TUI",
+      "version": "0.25.0",
+      "date": "2026-11-30",
+      "name": "Axym TUI 0.25.0",
+      "note": "Stratified 30-task offline benchmark with pass^k, exact McNemar and trajectory grading; decoupled EIEF with Brier/ECE/Wilson; read-only axym eval summary and a five-scenario PTY interruption simulator."
+    },
     {
       "tag": "tui-v0.24.0",
       "product": "TUI",

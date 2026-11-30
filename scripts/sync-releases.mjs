@@ -27,13 +27,17 @@ const OUTPUT = resolve(HERE, '../site/data/releases.json');
 const REPO = 'irshadpc/axym-release';
 const REPO_URL = `https://github.com/${REPO}`;
 const DOWNLOADS = `${REPO_URL}/releases/download`;
-const TUI_TAG = 'tui-v0.24.0';
-const TUI_VERSION = '0.24.0';
+const TUI_TAG = 'tui-v0.25.0';
+const TUI_VERSION = '0.25.0';
 const DESKTOP_TAG = 'desktop-v12.17.0';
 
 // Verified release history (tags, names and dates read from GitHub).
 // Notes are limited to statements supported by the release body or README.
 const RELEASE_HISTORY = [
+  {
+    tag: 'tui-v0.25.0', product: 'TUI', version: '0.25.0', date: '2026-11-30', name: 'Axym TUI 0.25.0',
+    note: 'Stratified 30-task offline benchmark with pass^k, exact McNemar and trajectory grading; decoupled EIEF with Brier/ECE/Wilson; read-only axym eval summary and a five-scenario PTY interruption simulator.',
+  },
   {
     tag: 'tui-v0.24.0', product: 'TUI', version: '0.24.0', date: '2026-11-26', name: 'Axym TUI 0.24.0',
     note: 'Parallel isolated runs with real mux pane adapters, the /ship governed pipeline, declarative Flow OS, a zero-trust MCP firewall and calm, anti-hang terminal resilience.',
@@ -69,6 +73,16 @@ const RELEASE_HISTORY = [
 // Verified baseline — real release metadata (captured from GitHub 2026-11-24)
 // ---------------------------------------------------------------------------
 const BASELINE_RELEASES = {
+  'tui-v0.25.0': {
+    tagName: 'tui-v0.25.0',
+    publishedAt: '2026-11-30T00:28:20Z',
+    assets: [
+      { name: 'axym-0.25.0-macos.tar.gz', digest: 'sha256:dbb41e5e20f95253cb78d568e2b2afed20bc323a64f09674f35f7ab013cc9c6a', size: 56082296 },
+      { name: 'axym-0.25.0-linux-x86_64.tar.gz', digest: 'sha256:97266d9683e8ed5923cfdc0141026f53848c18ce79ab53d94c0a45824adc14c5', size: 37578863 },
+      { name: 'axym-0.25.0-windows-x86_64.zip', digest: 'sha256:445002ba15774bdff430065f604d0344935d73e449456388aa27bce0a5281df3', size: 40743232 },
+      { name: 'SHA256SUMS.txt', digest: 'sha256:c8bbb4ceb2650665b269ac5f80d0a91b792c8d9c993f6b08217683f9ddd8894b', size: 584 },
+    ],
+  },
   'tui-v0.24.0': {
     tagName: 'tui-v0.24.0',
     publishedAt: '2026-11-26T07:23:22Z',
@@ -110,9 +124,9 @@ const BASELINE_RELEASES = {
 
 // The platform matrix the site renders. `file` is matched against real assets.
 const ARTIFACT_MATRIX = [
-  { product: 'tui', platform: 'macos', version: '0.24.0', tag: 'tui-v0.24.0', file: 'axym-0.24.0-macos.tar.gz', label: 'macOS (Apple Silicon + Intel)' },
-  { product: 'tui', platform: 'linux', version: '0.24.0', tag: 'tui-v0.24.0', file: 'axym-0.24.0-linux-x86_64.tar.gz', label: 'Linux x86_64' },
-  { product: 'tui', platform: 'windows', version: '0.24.0', tag: 'tui-v0.24.0', file: 'axym-0.24.0-windows-x86_64.zip', label: 'Windows x86_64' },
+  { product: 'tui', platform: 'macos', version: '0.25.0', tag: 'tui-v0.25.0', file: 'axym-0.25.0-macos.tar.gz', label: 'macOS (Apple Silicon + Intel)' },
+  { product: 'tui', platform: 'linux', version: '0.25.0', tag: 'tui-v0.25.0', file: 'axym-0.25.0-linux-x86_64.tar.gz', label: 'Linux x86_64' },
+  { product: 'tui', platform: 'windows', version: '0.25.0', tag: 'tui-v0.25.0', file: 'axym-0.25.0-windows-x86_64.zip', label: 'Windows x86_64' },
   { product: 'desktop', platform: 'macos', version: '12.17.0', tag: 'desktop-v12.17.0', file: 'Axym_12.17.0_universal.dmg', label: 'macOS (universal .dmg)' },
   { product: 'desktop', platform: 'linux', version: '12.16.0', tag: 'desktop-v12.16.0', file: 'axym-12.16.0-linux-x86_64.tar.gz', label: 'Linux x86_64 (latest cross-OS build)' },
   { product: 'desktop', platform: 'windows', version: '12.16.0', tag: 'desktop-v12.16.0', file: 'axym-12.16.0-windows-x86_64.zip', label: 'Windows x86_64 (latest cross-OS build)' },
@@ -164,7 +178,7 @@ function main() {
   for (const tag of Object.keys(BASELINE_RELEASES)) live[tag] = fetchRelease(tag);
 
   const tagOf = (key) => live[key] || BASELINE_RELEASES[key];
-  const tui = tagOf('tui-v0.24.0');
+  const tui = tagOf('tui-v0.25.0');
   const desktop = tagOf('desktop-v12.17.0');
   const desktopCross = tagOf('desktop-v12.16.0');
   const tuiBase = `${DOWNLOADS}/${TUI_TAG}`;
@@ -194,7 +208,7 @@ function main() {
       },
     },
     artifacts: ARTIFACT_MATRIX.map((row) => {
-      const release = row.tag === 'tui-v0.24.0' ? tui : row.tag === 'desktop-v12.17.0' ? desktop : desktopCross;
+      const release = row.tag === 'tui-v0.25.0' ? tui : row.tag === 'desktop-v12.17.0' ? desktop : desktopCross;
       return buildArtifact(row, release);
     }),
     history: RELEASE_HISTORY,
