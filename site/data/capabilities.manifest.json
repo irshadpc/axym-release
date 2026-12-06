@@ -1686,7 +1686,7 @@
       "introduced_in": "0.24.0",
       "problem": "Every turn re-pays to re-orient in a large codebase, and lessons the organisation already learned are forgotten by the next session.",
       "what_it_is": "A zero-rescan three-layer context pyramid (ECS fingerprints, depth-2 import cone, co-change slice) with causal lessons closed-loop from /race, feeding a stable shared prompt prefix whose cache hit rate is measured \u2014 in a repeated ~40k-token prompt, $0.161 cold versus $0.008 warm (91% cached).",
-      "why_it_matters": "Large repositories stay fast and cheap to orient in: the prefix the provider cache exploits is preserved across providers and turns instead of being rebuilt.",
+      "why_it_matters": "Large repos stay fast and cheap to orient in: the prefix the provider cache exploits is preserved across providers and turns instead of being rebuilt.",
       "use_it": "/memory \u00b7 axym memory status|explain|refresh",
       "surfaces": [
         "TUI"
@@ -2886,7 +2886,7 @@
       "name": "Governed RSI cycles",
       "group": "runtime",
       "icon": "cpu",
-      "summary": "Autonomous self-improvement cycles: a provider proposes a fix, a sandboxed worktree verifies it against your gates, and statistically-significant improvements are accepted with signed receipts.",
+      "summary": "Autonomous self-improvement cycles: a provider proposes a fix, a sandboxed worktree verifies it against your full quality-gate stack, and statistically-significant improvements are accepted with signed receipts.",
       "commands": [
         "axym rsi --tier 1 --budget 1 --candidates 2",
         "axym rsi doctor",
@@ -2899,7 +2899,7 @@
       "search": "rsi governed self-improvement cycles codex agy opencode mcnemar lyapunov signed receipt review branch",
       "introduced_in": "0.26.0",
       "problem": "Systems drift and regress between releases; improvement attempts were unverifiable and could silently make things worse.",
-      "what_it_is": "Bounded improvement cycles: a provider proposes a fix, a sandboxed worktree verifies it against local CI, a private holdout, an exact McNemar improvement test and a Lyapunov potential check; accepted candidates land on a review branch with an Ed25519-signed receipt.",
+      "what_it_is": "Bounded improvement cycles: a provider proposes a fix, a sandboxed worktree verifies it against the project quality gates, a private holdout, an exact McNemar improvement test and a Lyapunov potential check; accepted candidates land on a review branch with an Ed25519-signed receipt.",
       "why_it_matters": "Improvement becomes provable and reversible \u2014 every accepted change carries statistical evidence and a signed receipt; every rejection carries named reasons.",
       "use_it": "axym rsi --tier 1 --budget 1 --candidates 2 \u00b7 axym rsi doctor",
       "surfaces": [
