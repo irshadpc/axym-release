@@ -2,7 +2,7 @@
 
 Every user-facing capability in Axym, grouped by the job you are trying to do. The TUI is the fast terminal agent; the Desktop app is the full engineering pipeline. Both share the same provider conventions, project configuration and safety model.
 
-**Last updated:** 2026-11-26 · **Axym TUI:** 0.24.0 · **Axym Desktop:** 12.17.0
+**Last updated:** 2026-12-06 · **Axym TUI:** 0.27.0 · **Axym Desktop:** 12.17.0
 
 > This catalog is generated from one source so the TUI and Desktop always describe the same capabilities.
 
@@ -135,6 +135,8 @@ Turn a change into evidence: review it, test it, scan it, and keep a reversible 
   _Where:_ /race · /proof · /scars · axym solve · axym verify-proof
 - **Checkpoints, retry and rejection** — Snapshot the working tree on demand, re-run the last prompt, or explicitly reject a staged proposal before anything lands.
   _Where:_ /checkpoint · /retry · /reject
+- **Signed RSI receipts on review branches** — Accepted self-improvements are sealed with an Ed25519-signed receipt (improvement metrics, oracle lock digest, candidate commit) on a dedicated axym/rsi/<cycle> review branch — auditable offline, merged only after human review.
+  _Where:_ axym/rsi/<cycle> branches · .axym/rsi-proofs/<cycle>.json · scripts/verify-axym-proof.mjs
 
 ### Skills & customization
 
@@ -223,6 +225,12 @@ Connect to the governed runtime, keep long work alive, and update safely.
   _Where:_ Automatic in interactive sessions
 - **Zero-trust MCP tool access** — A local MCP stdio/HTTP firewall with scoped capability-lattice admission and untrusted-output tainting; delegated file tools stay behind the audited route.
   _Where:_ /mcp
+- **Governed RSI — autonomous self-improvement cycles** — Run a bounded improvement cycle against a failing dev-split cluster: the selected provider proposes a change, a sandboxed worktree applies it, and the full gate stack (local CI, private holdout, exact McNemar improvement test, Lyapunov potential) decides acceptance. Accepted candidates land on a review branch with an Ed25519-signed receipt; rejections record named reasons and learn via per-cluster taboo hashes.
+  _Where:_ axym rsi --tier 1 --budget 1 --candidates 2 · AXYM_RSI_PROVIDER · .axym/rsi-settings.json · axym/rsi/* review branches · .axym/rsi-proofs/
+- **axym rsi setup — your preferred RSI configuration** — One command configures RSI to your setup: pick the proposing provider, improvement tier, cycle budget, candidate count and Lyapunov weights; scaffold an evaluator contract (up to 6 executable checks) with backlog item and a private holdout template in your vault. Readiness checklist prints the exact fix for every gate.
+  _Where:_ axym rsi setup --provider codex --tier 1 --write-settings · axym rsi setup --scaffold --cluster <id> --check <argv> (repeat) · axym backlog approve-plan · .axym/rsi-settings.json
+- **RSI gate diagnostics** — Every gate failure persists evidence for diagnosis: the failing CI step and output tail, the full unextractable proposal text, the rejected candidate patch, and the candidate workflow when the private holdout rejects it — so a gate failure is never a mystery.
+  _Where:_ .axym/rsi-verify-last.log · .axym/rsi-last-proposal.txt · .axym/rsi-last-candidate.diff
 
 ## Axym Desktop — full app
 
