@@ -27,13 +27,21 @@ const OUTPUT = resolve(HERE, '../site/data/releases.json');
 const REPO = 'irshadpc/axym-release';
 const REPO_URL = `https://github.com/${REPO}`;
 const DOWNLOADS = `${REPO_URL}/releases/download`;
-const TUI_TAG = 'tui-v0.25.0';
-const TUI_VERSION = '0.25.0';
+const TUI_TAG = 'tui-v0.26.0';
+const TUI_VERSION = '0.26.0';
 const DESKTOP_TAG = 'desktop-v12.17.0';
 
 // Verified release history (tags, names and dates read from GitHub).
 // Notes are limited to statements supported by the release body or README.
 const RELEASE_HISTORY = [
+  {
+    "tag": "tui-v0.26.0",
+    "product": "TUI",
+    "version": "0.26.0",
+    "date": "2026-12-06",
+    "name": "Axym TUI 0.26.0",
+    "note": "First accepted governed RSI cycle (pass@1 0->1, McNemar p=0.03125, Lyapunov +1.84, signed receipt); axym rsi setup for user-preferred configuration; provider choice across agy/codex/opencode; RSI gate-failure diagnostics."
+  },
   {
     tag: 'tui-v0.25.0', product: 'TUI', version: '0.25.0', date: '2026-11-30', name: 'Axym TUI 0.25.0',
     note: 'Stratified 30-task offline benchmark with pass^k, exact McNemar and trajectory grading; decoupled EIEF with Brier/ECE/Wilson; read-only axym eval summary and a five-scenario PTY interruption simulator.',
@@ -73,6 +81,52 @@ const RELEASE_HISTORY = [
 // Verified baseline — real release metadata (captured from GitHub 2026-11-24)
 // ---------------------------------------------------------------------------
 const BASELINE_RELEASES = {
+  'tui-v0.26.0': {
+  "tagName": "tui-v0.26.0",
+  "publishedAt": "2026-12-06T07:18:20Z",
+  "assets": [
+    {
+      "name": "axym-0.26.0-linux-x86_64.tar.gz",
+      "digest": "sha256:aea71f4117a37e0319a559ea98b6d86642e86ed83093f1f35628017ef38f1946",
+      "size": 37696894
+    },
+    {
+      "name": "axym-0.26.0-macos.tar.gz",
+      "digest": "sha256:1e5dd345581df1d8ca78a56c2d5ba411c3ea251346db35445f2f4db4f34e00c0",
+      "size": 55955310
+    },
+    {
+      "name": "axym-0.26.0-windows-x86_64.zip",
+      "digest": "sha256:f3aec6bb5c207c091372136b914c7538e15863d17f47d0a4bc0f45cc4ebc5181",
+      "size": 40861117
+    },
+    {
+      "name": "axym-tui-0.26.0-linux-x86_64.tar.gz",
+      "digest": "sha256:3dc6e903311de8ddd7980da22454f7dbef68955008be8b5bc021a1017c2ce9eb",
+      "size": 37696905
+    },
+    {
+      "name": "axym-tui-0.26.0-macos.tar.gz",
+      "digest": "sha256:ff8484a577bfdb17a8d74f4d33f1553276d55dddf4d903e720f7494c032749ee",
+      "size": 55955362
+    },
+    {
+      "name": "axym-tui-0.26.0-windows-x86_64.zip",
+      "digest": "sha256:ad49de2f9b0cbf467d9faf4d978be02a3f116009667fd1e2e262ba0e2c0d3a58",
+      "size": 40861125
+    },
+    {
+      "name": "release-manifest.json",
+      "digest": "sha256:815ec0a200c00d4fe22f25b159acf9f3966e980d317c244b77e0448a475d47a3",
+      "size": 1191
+    },
+    {
+      "name": "SHA256SUMS.txt",
+      "digest": "sha256:f90a58ef3704dd5424b4130eafc9bf376d8581c9565a8f4c85cff9a0a7570de9",
+      "size": 584
+    }
+  ]
+},
   'tui-v0.25.0': {
     tagName: 'tui-v0.25.0',
     publishedAt: '2026-11-30T00:28:20Z',
