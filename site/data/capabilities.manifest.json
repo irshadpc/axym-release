@@ -2895,7 +2895,27 @@
       ],
       "one_liner": "Bounded self-improvement cycles with exact McNemar proof and Ed25519 receipts.",
       "story_chapter": 5,
-      "maturity": "stable"
+      "maturity": "stable",
+      "search": "rsi governed self-improvement cycles codex agy opencode mcnemar lyapunov signed receipt review branch",
+      "introduced_in": "0.26.0",
+      "problem": "Systems drift and regress between releases; improvement attempts were unverifiable and could silently make things worse.",
+      "what_it_is": "Bounded improvement cycles: a provider proposes a fix, a sandboxed worktree verifies it against local CI, a private holdout, an exact McNemar improvement test and a Lyapunov potential check; accepted candidates land on a review branch with an Ed25519-signed receipt.",
+      "why_it_matters": "Improvement becomes provable and reversible \u2014 every accepted change carries statistical evidence and a signed receipt; every rejection carries named reasons.",
+      "use_it": "axym rsi --tier 1 --budget 1 --candidates 2 \u00b7 axym rsi doctor",
+      "surfaces": [
+        "TUI"
+      ],
+      "limitations": "Acceptance requires candidates that pass every gate \u2014 strict by design; provider quotas bound cycle frequency.",
+      "command": "axym rsi --tier 1",
+      "tab": "core",
+      "node_id": 5,
+      "flagship": false,
+      "is_new_24": false,
+      "surface": [
+        "TUI"
+      ],
+      "title": "Governed RSI cycles",
+      "user_problem": "Improvements to my system were unverifiable \u2014 I could not tell a real fix from a regression."
     },
     {
       "id": "feat-rsi-setup",
@@ -2911,7 +2931,27 @@
       ],
       "one_liner": "User-preferred RSI configuration with readiness checklist and exact fixes.",
       "story_chapter": 5,
-      "maturity": "stable"
+      "maturity": "stable",
+      "search": "rsi setup provider tier budget candidates gamma mu scaffold evaluator contract holdout template settings",
+      "introduced_in": "0.26.0",
+      "problem": "Configuring governed self-improvement required manual setup across many files.",
+      "what_it_is": "One command configures RSI to your setup: provider, tier, budget, candidates and Lyapunov weights; scaffolds the evaluator contract, backlog item and a private holdout template in your vault; prints the exact next step.",
+      "why_it_matters": "The full governed loop becomes available in minutes with a readiness checklist that names the exact fix for every gate.",
+      "use_it": "axym rsi setup --provider codex --tier 1 --budget 1 --candidates 2 --write-settings \u00b7 axym rsi setup --scaffold --cluster <id> --check <argv> \u00b7 axym backlog approve-plan",
+      "surfaces": [
+        "TUI"
+      ],
+      "limitations": "The scaffold is a starting point \u2014 evaluator checks and the private holdout must encode your real quality bar.",
+      "command": "axym rsi setup",
+      "tab": "core",
+      "node_id": 5,
+      "flagship": false,
+      "is_new_24": false,
+      "surface": [
+        "TUI"
+      ],
+      "title": "axym rsi setup",
+      "user_problem": "I wanted my preferred provider and strictness as defaults without hand-editing config files."
     },
     {
       "id": "feat-rsi-provider-choice",
@@ -2926,7 +2966,27 @@
       ],
       "one_liner": "Quota-aware provider rotation for improvement cycles.",
       "story_chapter": 5,
-      "maturity": "stable"
+      "maturity": "stable",
+      "search": "rsi provider choice codex agy opencode quota fallback rotation AXYM_RSI_PROVIDER",
+      "introduced_in": "0.26.0",
+      "problem": "Provider quotas hit at the worst time \u2014 improvement cycles stalled with no alternative.",
+      "what_it_is": "Choose which installed CLI proposes improvements; AXYM_RSI_PROVIDER or the settings file selects it, with automatic fallback to the next provider when quotas hit.",
+      "why_it_matters": "Improvement cycles keep running across provider quota windows \u2014 proven live: agy quota \u2192 codex accepted.",
+      "use_it": "AXYM_RSI_PROVIDER=codex axym rsi --tier 1 \u00b7 .axym/rsi-settings.json provider \u00b7 axym accounts test",
+      "surfaces": [
+        "TUI"
+      ],
+      "limitations": "At least one provider with available quota is required for a cycle to propose.",
+      "command": "AXYM_RSI_PROVIDER=codex axym rsi --tier 1",
+      "tab": "core",
+      "node_id": 5,
+      "flagship": false,
+      "is_new_24": false,
+      "surface": [
+        "TUI"
+      ],
+      "title": "RSI provider choice & fallback",
+      "user_problem": "When one provider hit its quota, my improvement cycle stalled."
     },
     {
       "id": "feat-rsi-gate-diagnostics",
@@ -2941,7 +3001,27 @@
       ],
       "one_liner": "No invisible gate failures \u2014 every rejection carries its evidence.",
       "story_chapter": 5,
-      "maturity": "stable"
+      "maturity": "stable",
+      "search": "rsi gate diagnostics verify-last proposal candidate diff evidence holdout rejection",
+      "introduced_in": "0.26.0",
+      "problem": "A rejected improvement used to be invisible \u2014 no record of why it failed.",
+      "what_it_is": "Every gate failure persists evidence: failing CI step + output tail, the full unextractable proposal text, the rejected candidate patch, and the candidate workflow when the holdout rejects it.",
+      "why_it_matters": "A gate failure is never a mystery \u2014 you read the evidence and fix the named cause.",
+      "use_it": ".axym/rsi-verify-last.log \u00b7 .axym/rsi-last-proposal.txt \u00b7 .axym/rsi-last-candidate.diff",
+      "surfaces": [
+        "TUI"
+      ],
+      "limitations": "Diagnostics are operator-facing; they never feed back into a proposal.",
+      "command": ".axym/rsi-verify-last.log",
+      "tab": "core",
+      "node_id": 5,
+      "flagship": false,
+      "is_new_24": false,
+      "surface": [
+        "TUI"
+      ],
+      "title": "RSI gate diagnostics",
+      "user_problem": "When a candidate was rejected I could not tell whether the system or the fix was at fault."
     }
   ],
   "tabs": {
