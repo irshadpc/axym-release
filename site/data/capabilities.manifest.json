@@ -3131,6 +3131,7 @@
         "axym doctor"
       ],
       "one_liner": "Agents read the portal as data: endpoint index, discovery file, markdown twins, release feed.",
+      "story_chapter": 5,
       "maturity": "stable",
       "search": "agents machine readable llms.txt json markdown feed atom endpoint index documentation portal curl discovery self-serve explore",
       "introduced_in": "0.26.0",
@@ -3139,10 +3140,20 @@
       "why_it_matters": "An agent can discover capabilities, verify versions and follow the guarded setup playbook without a browser, a login wall or JavaScript evaluation — and every command it should not run blind is labeled with an interaction tier.",
       "use_it": "curl agents.json for the endpoint index · read llms.txt for discovery · fetch pages/agents.md for the setup playbook",
       "surfaces": [
-        "Portal"
+        "CLI / Runtime"
       ],
       "limitations": "Twins mirror the released version — compare with axym --features locally to detect drift.",
-      "interaction": "read-only"
+      "interaction": "read-only",
+      "command": "curl agents.json",
+      "tab": "core",
+      "node_id": 5,
+      "flagship": false,
+      "is_new_24": false,
+      "surface": [
+        "CLI / Runtime"
+      ],
+      "title": "Agent-native documentation",
+      "user_problem": "I want my coding agent to learn what the system can do and set it up correctly without a human briefing it first."
     }
   ],
   "tabs": {
