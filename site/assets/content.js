@@ -738,8 +738,8 @@ $ /handoff export
 </div>
 <div class="code-shell">
   <div class="code-head"><span class="code-lang">shell</span><span class="code-title">TUI · verified archive</span><button type="button" class="copy-btn" data-copy="install-command"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>Copy</button></div>
-  <div class="code-body"><pre id="install-command" data-install-output="macos_arm">curl -fLO https://github.com/irshadpc/axym-release/releases/download/tui-v0.26.0/axym-0.25.0-macos.tar.gz
-tar -xzf axym-0.25.0-macos.tar.gz
+  <div class="code-body"><pre id="install-command" data-install-output="macos_arm">curl -fLO https://github.com/irshadpc/axym-release/releases/download/tui-v0.26.0/axym-0.26.0-macos.tar.gz
+tar -xzf axym-0.26.0-macos.tar.gz
 ./axym-macos-arm64 --install</pre></div>
 </div>
 <p class="small muted">The macOS archive contains both <code>axym-macos-arm64</code> and <code>axym-macos-x64</code>. Windows users can extract the zip and run <code>axym-windows-x86_64.exe --install</code>.</p>
@@ -1178,7 +1178,7 @@ axym
 <div class="code-shell"><div class="code-head"><span class="code-lang">shell</span><span class="code-title">verify</span><button type="button" class="copy-btn" data-copy="verify-cmd"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>Copy</button></div><div class="code-body"><pre id="verify-cmd">shasum -a 256 -c --ignore-missing SHA256SUMS.txt
 
 <span class="tok-com"># Or check a single file directly</span>
-shasum -a 256 axym-0.24.0-macos.tar.gz</pre></div></div>
+shasum -a 256 axym-0.26.0-macos.tar.gz</pre></div></div>
 
 <h2 id="published-artifacts">Published artifacts</h2>
 <p>Hashes and links below come straight from the release manifests. Copy a full SHA-256 value with the button in each row.</p>
@@ -1227,7 +1227,99 @@ shasum -a 256 axym-0.24.0-macos.tar.gz</pre></div></div>
 
 <h2 id="scope">Platform scope</h2>
 <p>The terminal build is the primary target: new features, fixes and QA land there first. Desktop and mobile parity is follow-up work — a terminal verification claim is never widened into a cross-platform claim.</p>`
+  },
+  agents: {
+    layout: 'docs',
+    nav: 'docs',
+    title: 'Axym for coding agents',
+    eyebrow: 'Agent interface',
+    description: 'Hand this page to Claude, Codex, opencode, agy or any coding agent: it sets Axym up, drives it and orchestrates it without breaking the rules. Every command is version-pinned to the current release and every step states its done criteria.',
+    keywords: 'agents coding agent claude codex opencode agy setup orchestrate install headless llms.txt manifest machine readable json automation doctor receipts governed',
+    html: `<h1 id="axym-for-coding-agents">Axym for coding agents</h1>
+<p class="lead">Axym is built to be set up and driven by coding agents — Claude Code, Codex, opencode, agy, or anything that can run a shell command and parse JSON. This page is the playbook: install with checksums, verify with the doctor, run governed sessions, and never bypass the gates. Follow it top to bottom.</p>
+
+<h2 id="machine-endpoints">Machine-readable endpoints</h2>
+<p>Everything on this portal has a static twin — no auth, no login wall, no JavaScript evaluation. Resolve these URLs relative to <code>https://www.irshadpc.in/axym-release/</code>. An agent that reads nothing else should read <code>agents.json</code> and <code>llms.txt</code> first.</p>
+<table>
+<thead><tr><th>Endpoint</th><th>Format</th><th>What an agent does with it</th></tr></thead>
+<tbody>
+<tr><td><code>agents.json</code></td><td>JSON</td><td>Index of every consumable endpoint with format and description. Start here.</td></tr>
+<tr><td><code>llms.txt</code></td><td>text</td><td>Agent-discovery index: what Axym is, every page and data endpoint.</td></tr>
+<tr><td><code>llms-full.txt</code></td><td>text</td><td>All documentation pages as plain text in one fetch.</td></tr>
+<tr><td><code>data/capabilities.manifest.json</code></td><td>JSON</td><td>Every user-facing capability: what it is, why it matters, commands, surfaces, limitations. Match the task to a capability, then run its commands.</td></tr>
+<tr><td><code>data/releases.json</code></td><td>JSON</td><td>Current versions, dates and the version-pinned install commands. <strong>Never hardcode a version</strong> — read it from here.</td></tr>
+<tr><td><code>data/pages.json</code></td><td>JSON</td><td>Every documentation page as pure JSON (title, description, text).</td></tr>
+<tr><td><code>pages/&lt;id&gt;.md</code></td><td>markdown</td><td>Per-page twin of each docs page, including this one.</td></tr>
+</tbody>
+</table>
+<div class="code-shell"><div class="code-head"><span class="code-lang">shell</span><span class="code-title">agent discovery, no browser</span><button type="button" class="copy-btn" data-copy="agent-discover"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg></button></div>
+<div class="code-body"><pre id="agent-discover">BASE=https://www.irshadpc.in/axym-release
+curl -fsSL $BASE/agents.json | python3 -m json.tool | head -30
+# find a capability by keyword, then read its entry
+curl -fsSL $BASE/data/capabilities.manifest.json \\
+  | python3 -c "import json,sys; d=json.load(sys.stdin); print([c['id'] for c in d['capabilities'] if 'rsi' in c['id']])"</pre></div></div>
+
+<h2 id="setup">Set Axym up from scratch</h2>
+<p>Four steps, each with a done criterion. Do not skip the checksum — a release whose archive does not verify is a release you must not run.</p>
+<ol>
+<li><strong>Install</strong> — take the commands from <code>data/releases.json</code> (field <code>tui.install</code>, keyed by platform). The block below is correct for the current release; when in doubt, re-fetch it.</li>
+<li><strong>Verify</strong> — <code>shasum -a 256 -c --ignore-missing SHA256SUMS.txt</code> from the same release must report OK for the archive before anything executes.</li>
+<li><strong>Confirm providers</strong> — <code>axym doctor</code> must detect at least one agent CLI (claude, codex, opencode, agy, gemini, cursor-agent, copilot). Authentication stays with each CLI; Axym stores no static key. If none are detected, install and authenticate one CLI first, then re-run.</li>
+<li><strong>Start</strong> — run <code>axym</code> in a project directory; <code>/health</code> inside the session must show a live runtime.</li>
+</ol>
+<div class="code-shell"><div class="code-head"><span class="code-lang">shell</span><span class="code-title">macOS · Apple Silicon · verified archive</span><button type="button" class="copy-btn" data-copy="agent-install"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg></button></div>
+<div class="code-body"><pre id="agent-install"># 1 — read the CURRENT install commands (never hardcode a version)
+curl -fsSL https://www.irshadpc.in/axym-release/data/releases.json \\
+  | python3 -c "import json,sys; print(json.load(sys.stdin)['tui']['install']['macos_arm'])"
+# then run them:
+curl -fLO https://github.com/irshadpc/axym-release/releases/download/tui-v0.26.0/axym-0.26.0-macos.tar.gz
+tar -xzf axym-0.26.0-macos.tar.gz
+./axym-macos-arm64 --install
+# 2 — verify before first run
+curl -fLO https://github.com/irshadpc/axym-release/releases/download/tui-v0.26.0/SHA256SUMS.txt
+shasum -a 256 -c --ignore-missing SHA256SUMS.txt
+# 3 — confirm providers (done when at least one provider is detected)
+axym doctor
+# 4 — first governed session (done when /health shows runtime live)
+cd /path/to/your/project &amp;&amp; axym</pre></div></div>
+
+<h2 id="drive-axym">Drive Axym and orchestrate it</h2>
+<p>Inside a session, type <code>/</code> for the command palette; <code>/pipeline</code> runs the full gated pipeline (design → code → security → review → QA), <code>/health</code> shows runtime state. Headless automation uses the same commands through the CLI surface.</p>
+<p>Providers are chosen with an environment variable — useful when one provider is rate-limited:</p>
+<div class="code-shell"><div class="code-head"><span class="code-lang">shell</span><span class="code-title">provider selection</span><button type="button" class="copy-btn" data-copy="agent-provider"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg></button></div>
+<div class="code-body"><pre id="agent-provider"># default provider order is configurable; pin one explicitly when needed
+AXYM_RSI_PROVIDER=codex axym rsi --tier 1 --budget 1 --candidates 2
+AXYM_RSI_PROVIDER=opencode axym rsi --tier 1 --budget 1 --candidates 2
+AXYM_RSI_PROVIDER=agy axym rsi --tier 1 --budget 1 --candidates 2
+# user preferences live in .axym/rsi-settings.json — run: axym rsi setup</pre></div></div>
+
+<h2 id="known-failure-modes">Known failure modes and fixes</h2>
+<p>These are observed in real runs, not hypothetical. An agent that hits one of these should apply the fix, not improvise.</p>
+<table>
+<thead><tr><th>Symptom</th><th>Cause</th><th>Fix</th></tr></thead>
+<tbody>
+<tr><td>Download 404s or checksum fails</td><td>Hardcoded asset version drifted past the release tag</td><td>Re-read <code>tui.install</code> from <code>data/releases.json</code> and use those exact commands</td></tr>
+<tr><td><code>axym: command not found</code> after install</td><td>Installer copied the binary to the user path; the shell has not picked it up</td><td>Open a new shell or <code>hash -r</code>; confirm with <code>which axym</code></td></tr>
+<tr><td>Doctor detects no providers</td><td>Agent CLI missing from PATH or not authenticated</td><td>Install and authenticate one CLI (e.g. <code>claude</code>, <code>codex</code>, <code>opencode</code>), then re-run <code>axym doctor</code></td></tr>
+<tr><td>Cycle log says provider &quot;did not accept&quot;</td><td>Provider quota exhausted (e.g. daily/weekly usage limit)</td><td>Switch provider with <code>AXYM_RSI_PROVIDER</code> or wait for the quota window; run <code>axym rsi doctor</code> to confirm readiness before retrying</td></tr>
+<tr><td>Headless turn stalls on egress</td><td>The governed fence holds or freezes unknown hosts pending human approval — correct behavior, wrong context for unattended runs</td><td>Kill the stalled run; re-run interactively to approve the host, or use a provider whose endpoints are already allowlisted</td></tr>
+<tr><td>Old build still answering after a release</td><td>Installed binary predates the release</td><td>Re-run <code>--install</code> from the new archive, or use the built-in self-update (checksum-verified)</td></tr>
+</tbody>
+</table>
+
+<h2 id="orchestration-rules">Orchestration rules — do not bypass</h2>
+<p>Axym is governed on purpose. These rules are what make an agent's work provable; breaking them voids the proof.</p>
+<ul>
+<li><strong>Gates are gates.</strong> Approval fences, egress allowlists and QA stages hold work until they pass. An agent must never bypass a fence to &quot;get unstuck&quot; — fix the cause or stop.</li>
+<li><strong>Review branches merge by a human.</strong> Autonomous improvements land on <code>axym/rsi/*</code> branches; the human review gate is absolute.</li>
+<li><strong>Trust receipts, not prose.</strong> An accepted improvement carries an Ed25519-signed receipt with the exact statistical proof. Check the receipt before repeating or extending the claim.</li>
+<li><strong>Ground every claim.</strong> &quot;Done&quot; means the verification command ran green — not that the plan looked right. If you cannot name the command that verified it, the claim is unverified.</li>
+<li><strong>Prefer the JSON twins.</strong> Read <code>data/pages.json</code> and the capability manifest instead of scraping HTML; they are audited to be current and placeholder-free.</li>
+</ul>
+
+<h2 id="raw-markdown">Raw markdown for every page</h2>
+<p>Every documentation page has a markdown twin at <code>pages/&lt;id&gt;.md</code> — fetch it directly when a plain-text read is enough. This page's twin: <a href="pages/agents.md">pages/agents.md</a>. The twins regenerate from the same source as the site on every deploy, so they can never drift from what you are reading.</p>`
   }
 };
 
-window.AXYM_NAV_ORDER = ['home', 'architecture', 'quickstart', 'setup', 'configuration', 'features', 'releases', 'operations'];
+window.AXYM_NAV_ORDER = ['home', 'architecture', 'quickstart', 'setup', 'configuration', 'features', 'agents', 'releases', 'operations'];

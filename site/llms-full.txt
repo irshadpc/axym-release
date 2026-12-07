@@ -1,0 +1,1724 @@
+# Axym — Build with autonomy. Ship with confidence.
+
+Axym is a local-first autonomous engineering system. Give it a goal in plain English; it plans, implements, reviews, secures and tests the work under governed approval gates, on your machine.
+
+Local-first autonomous engineering
+
+      Build with autonomy.
+Ship with confidence.
+
+      Keep the agent CLIs you already use — Axym adds the engineering system around them: governed pipelines and parallel worktrees, an iOS/Android development platform, a zero-trust MCP firewall and a context-and-cost brain that never stops learning. Every claim is backed by evidence on your machine.
+
+      
+        Download Axym 
+        Read the docs 
+        View architecture
+      
+
+      Keep your CLIs. Add proof:
+
+      
+        - 0 API keys
+
+        - Parallel worktrees
+
+        - Local MCP firewall
+
+        - Hash-chained proof
+
+        -  capabilities
+
+      
+      
+        - ● TUI v0.26.0
+
+        - Desktop v12.17.0 macOS · v12.16.0 Linux/Windows
+
+        - MIT licensed
+
+        - No Axym account required
+
+      
+    
+
+    
+      
+        
+        axym / mission-control
+        
+          Desktop
+          TUI
+        
+
+      
+
+      
+        
+          
+            
+               axym
+
+              Mission control
+
+              Runs
+
+              Evidence
+
+              Providers
+
+              Governance
+
+              ● Local runtimeSQLite event store
+No telemetry egress
+
+            
+
+            
+              
+                
+                  Add rate limiting to the public API
+
+                  run 4f2a · 6 stages · 2 providers
+
+                
+
+                ◆ Awaiting approval
+              
+
+              
+                Plan
+
+                Design
+
+                Code
+
+                Security
+
+                Review
+
+                QA
+
+              
+
+              
+                Gate · review diff · 3 files
+
+                41+ const limiter = createLimiter({ windowMs: 60_000 });
+
+                42+ app.use("/api", limiter.middleware);
+
+                18- app.use("/api", legacyThrottle);
+
+                
+                  Approve diff
+                  Inspect files
+                  Reject
+                
+
+              
+
+              
+                Verification last event 12s ago
+
+                typecheck passed
+
+                18 tests passed · 2 new
+
+                QA pending review approval
+
+              
+
+            
+
+            
+              Run evidence
+
+              Planner
+
+              Designer
+
+              Coder
+
+              Security
+
+              Reviewer
+
+              QA
+
+              0static API keys
+
+              localrun history
+
+            
+
+          
+
+        
+
+        
+          
+             axym — provider discovery
+
+            
+ axym · doctor
+ ---------------------------------------------------------
+ PROVIDER        STATUS      MODE          NOTE
+ claude          detected    stream-json   preferred
+ codex           detected    cli           available
+ opencode        detected    cli           available
+ gemini          not found   —             install to use
+ ---------------------------------------------------------
+ workspace       /srv/app            trust zone: work
+ policy          sticky_drain_first  strictTier2Approval = off
+ keys            0 static            credentials stay with each CLI
+ next            axym --provider claude --mode plan
+            
+
+            Mode: planGate: readyTelemetry: none
+
+          
+
+        
+
+      
+
+      Interface schematic · built from documented Axym capabilitiesNot a screenshot
+
+    
+
+  
+
+  
+    
+      Inside the terminal
+
+      One executable. A whole engineering shift.
+
+      Most tools give you a chat box. Axym gives you a repeatable way to understand a codebase, make a change, prove it, and hand it on — from one terminal, on your machine. Follow a typical morning below. Every view and command shown is part of the TUI catalog.
+
+    
+
+    
+      
+        01OrientRead before you write
+        02ShapeSay the goal, not the steps
+        03ProveA diff with receipts
+        04ScaleParallel, without collisions
+        05Hand offWork that follows you
+      
+
+      
+        axym — interactive session
+
+        
+          
+            
+              
+                ~/src/payments — zsh — 120×36
+
+                $ axym doctor
+  claude    detected   stream-json   preferred
+  codex     detected   cli           available
+  keys      0 static   credentials stay with each CLI
+
+$ axym
+  /health     runtime + provider cooldowns
+  /pipeline   stage by stage, not one green check
+  /evidence   inspected · inferred · verified · failed
+
+  mode: plan   trust zone: work   telemetry: none
+
+                Find facts firstGates: ready
+
+              
+
+              
+                Why it matters
+
+                You walk into a project and get the state of the tools, the runtime and the work — before anything is changed. Provider discovery is a detection step, not a configuration exercise.
+
+                /health · /pipeline · /evidence
+
+                Explore engineering views →
+              
+
+            
+
+          
+
+          
+            
+              
+                ~/src/payments — composer — plan mode
+
+                > /po "add rate limiting to the public API"
+  scope: 3 files · acceptance criteria set · 2 providers
+
+> @src/app.ts keep the change surgical
+  [Shift+Tab] plan → ask → edit → auto
+
+  ● streaming tool calls with real paths and output
+  ● message queued while the turn runs
+  mode: plan   read-only   permission gate: ready
+
+                Composer: readline + VimImages: Ctrl+I
+
+              
+
+              
+                Why it matters
+
+                The composer behaves like an editor: fuzzy file completion, history, pasted screenshots and queued follow-ups. Permission modes are a visible dial, not an implicit trust decision.
+
+                @file · /po · /mode · Ctrl+R
+
+                Explore the composer →
+              
+
+            
+
+          
+
+          
+            
+              
+                ~/src/payments — governed run 4f2a — 6 stages
+
+                  ● Plan      ✓ VERIFIED
+  ● Design    ✓ VERIFIED
+  ● Code      ✓ VERIFIED    3 files changed
+  ● Security  ✓ VERIFIED    threat model attached
+  ◆ Review    AWAITING APPROVAL
+  ○ QA        QUEUED
+
+  /review   /security   /test npm test
+
+  RESULT  OK · VER · 18 tests passed · 0 blockers
+
+                Reviewer: different providerEvidence: local
+
+              
+
+              
+                Why it matters
+
+                Each turn ends with a Result Ledger: files touched, checks that actually ran, blockers and next actions. Review can run on a different provider than the author, and independence is labelled honestly.
+
+                /review · /security · /test · /undo
+
+                Explore verification →
+              
+
+            
+
+          
+
+          
+            
+              
+                ~/src/payments — fleet — 3 isolated runs
+
+                $ /council "design a rate limiter"
+  claude  → token bucket + per-route limits
+  codex   → sliding window + Redis
+  merged  → 2 candidates · 1 decision · trace kept
+
+$ /runs start "add rate limiting" --worktree
+  run 1  linked worktree · staged files isolated
+  run 2  linked worktree · staged files isolated
+  run 3  linked worktree · staged files isolated
+
+$ /compare 1 2   commit · dependencies · stage spend
+
+                Worktrees: explicit opt-inIntegration: separate decision
+
+              
+
+              
+                Why it matters
+
+                Get a second opinion without babysitting two sessions, then run several features at once in isolated worktrees. Events and staged files never mix, and applying a finished run is its own explicit step.
+
+                /council · /race · /runs · /compare
+
+                Explore fleet & automation →
+              
+
+            
+
+          
+
+          
+            
+              
+                ~/src/payments — remote approval — phone
+
+                $ /remote qr
+  paired: 1 device · scoped link · revocable
+  same Wi-Fi / Tailscale · no account required
+
+  [phone] Review diff → Approve
+  → reason recorded in the run evidence
+
+$ /detach     terminal free, the run continues
+$ /notify on  push when a turn finishes or fails
+$ /handoff export
+  brief · acceptance criteria · recovery context
+
+                Session stays: on your workstationObservers: read-only
+
+              
+
+              
+                Why it matters
+
+                Work outlasts the terminal window. Approve from a phone, free the terminal without stopping the run, or hand the whole brief to the next session or person — never by copying raw state.
+
+                /remote · /detach · /notify · /handoff
+
+                Explore continuity →
+              
+
+            
+
+          
+
+        
+
+        Five moments from a governed sessionIllustrative · commands come from the catalog
+
+      
+
+    
+
+    
+      Powerful where it counts. Light where it matters.
+
+      Axym has no Axym cloud account, no API keys of its own and no telemetry. It drives the agent CLI you already installed (including multiple provider accounts via /accounts and local OpenAI-compatible servers via --provider local) and keeps orchestration, writes and evidence on your machine.
+
+      
+        1standalone executable
+
+        0static API keys
+
+        0telemetry egress
+
+        curated capabilities
+
+        121declared slash commands
+
+        10feature groups
+
+        91%warm prompt-cache hit
+
+        ≤2 KBprovider handoff
+
+      
+      Cache figures come from a measured repeated ~40k-token prompt in the catalog: $0.161 cold versus $0.008 warm. TUI archives are 37–55 MB, checksummed, and run on macOS, Linux and Windows.
+
+    
+
+  
+
+  
+    
+      One governed system
+
+      From engineering objective to verified result.
+
+      Axym is not a chat window with a code button. It coordinates planning, implementation, security, review and QA as one run — with deterministic policy between the model and your working tree.
+
+    
+
+    
+      
+        Autonomous execution
+
+        Objective in. Governed run out.
+Give Axym a goal and it composes the stages, routes each to a provider, and keeps the run recoverable. Long work survives failures instead of disappearing with the terminal.
+
+        AvailableDesktop and TUI
+
+      
+
+      
+        Local-first runtime
+
+        Your machine owns the work.
+The orchestrator, workspace writes and SQLite event store run locally. Axym ships no telemetry. Model inference is performed by the provider CLI you install, under that provider's own network boundary.
+
+        AvailableNo Axym account · multi-account provider slots
+
+      
+
+      
+        Provider fleet
+
+        Use the models you already have.
+Axym discovers installed agent CLIs — claude, codex, opencode, gemini, cursor-agent, copilot, agy — and routes stages across them. Credentials stay with each CLI.
+
+        AvailableKeyless by default
+
+      
+
+      
+        Governance
+
+        Policy the model cannot talk past.
+Trust zones, tiered approvals and a non-bypassable permission gate sit between the model and your working tree. A Tier 3 freeze interrupts the turn and records the reason.
+
+        AvailableFail-closed gates
+
+      
+
+      
+        Independent verification
+
+        Review the author did not write.
+Run review or security on a different provider than the coder. Axym labels whether the verifier was independent or shared the author's provider and model, so the claim is inspectable.
+
+        AvailableCross-provider
+
+      
+
+      
+        Evidence
+
+        Claims require executed commands.
+QA passes only when real test and build results back it up. Every finished run records an outcome score and a local history of what worked, what failed and what to try next.
+
+        AvailableLocal audit trail
+
+      
+
+    
+
+    
+      Security boundary
+
+      Axym drives provider CLIs you install yourself; it never asks for a static API key (ADR-0022). Native-provider access stays behind the permission gate. Builds are ad-hoc signed, not notarized — first launch may show a dismissible “unknown publisher” warning.
+
+    
+
+  
+
+  
+    
+      Engineering architecture
+
+      A pipeline you can inspect at every edge.
+
+      Six stages, explicit gates, one evidence trail. Stage identity and execution status are separate signals: a security stage can be running, verified or failed without losing what it is.
+
+    
+
+    
+      
+        
+          Axym governed pipeline
+          An engineering objective enters a six-stage pipeline: Plan, Design, Code, Security, Review and QA. Approval gates sit between stages. Each stage writes evidence to a local SQLite event store. The final output is a verified result with an attached evidence trail.
+          
+            
+              
+            
+          
+          
+            
+            OBJECTIVE
+            Add rate limiting to the public API
+            
+            
+            PROVIDERS
+            Installed agent CLIs · keyless
+            
+          
+          
+            
+              
+              
+              Plan
+              scope · constraints
+              acceptance criteria
+              ● VERIFIED
+            
+            
+              
+              
+              Design
+              interfaces · data
+              trade-offs
+              ● VERIFIED
+            
+            
+              
+              
+              Code
+              surgical diff
+              tests alongside
+              ● VERIFIED
+            
+            
+              
+              
+              Security
+              threat model
+              evidence-grounded
+              ● VERIFIED
+            
+            
+              
+              
+              Review
+              fresh context
+              drift detection
+              ◆ AWAITING APPROVAL
+            
+            
+              
+              
+              QA
+              real exit codes
+              coverage · build
+              ○ QUEUED
+            
+            
+              - 
+              - 
+              - 
+              - 
+              - 
+            
+          
+          
+            
+            LOCAL EVIDENCE
+            SQLite event store · approval gates · crash-journaled side effects
+            
+            
+            RESULT
+            Verified change + evidence trail
+            
+            
+          
+        
+        Illustrative run state. Stage order and gate semantics follow the documented Axym pipeline: plan → design → code → security → review → QA.
+
+      
+
+      
+        Stage identity ≠ execution status
+
+        Every node keeps its engineering meaning while carrying a separate lifecycle state: queued, running, awaiting approval, blocked, verified or failed.
+
+        
+          - Planning
+
+          - Architecture
+
+          - Implementation
+
+          - Security
+
+          - Code review
+
+          - Quality assurance
+
+        
+        Read the architecture notes 
+
+      
+
+    
+
+  
+
+  
+    
+      Local-first, precisely
+
+      Know exactly where your work goes.
+
+      “Local-first” is a boundary, not a slogan. Axym owns orchestration, workspace writes and evidence on your machine. Inference belongs to the provider CLI you installed.
+
+    
+
+    
+      
+        
+          On your machine
+
+          Owned and executed by Axym locally.
+
+          
+            - Orchestrator, stage graph and run state
+
+            - Workspace reads and gated writes
+
+            - SQLite event store and outcome scores
+
+            - Project configuration and trust policy
+
+            - Approval gates and audit trail
+
+          
+        
+
+        
+          Across the provider boundary
+
+          Controlled by the agent CLI you choose.
+
+          
+            - Prompt context sent to the selected provider
+
+            - Model inference and provider-side retention
+
+            - Authentication held by the native CLI
+
+            - The provider's own network and terms
+
+          
+        
+
+      
+
+      
+        
+        Axym itself sends no telemetry. It does not claim that inference is offline: whether a request leaves your machine depends on the provider CLI and model you select. Review that provider's data policy before sending sensitive code.
+      
+
+    
+
+  
+
+  
+    
+      Find your way in
+
+      Start where you are.
+
+      You do not have to learn every feature to get value. Pick the job you have today — Axym meets you there, and the full catalog is one click away when you need it.
+
+    
+
+    
+      Just lookingTry it in five stepsDownload, verify, detect a provider, start a session.→
+      Writing codeMake the composer yoursReadline keys, Vim bindings, @file and image inputs.→
+      Shipping a changeProve it before you shipReview, security, real test output and reversible edits.→
+      Working in parallelRun more than one modelCouncil, isolated worktrees, headless runs and steering.→
+      On call or pairingKeep work in motionPhone approvals, read-only viewers, notifications and handoff.→
+      Going deeperRead the full catalog curated capabilities in 10 groups, plus every extra command surface.→
+    
+
+  
+
+  
+    
+      
+        Downloads
+
+        Take the runtime. Keep the keys.
+
+        Standalone TUI binaries and the Desktop app. Every published asset below is read from the release manifest with its SHA-256 digest.
+
+      
+
+      All releases & checksums 
+    
+
+    Loading verified release artifacts…
+
+  
+
+  
+    
+      Release history
+
+      Shipped and dated.
+
+      Published releases, newest first. Versions, dates and platform coverage are listed below.
+
+    
+
+    
+      - tui-v0.24.02026-11-26
+Parallel isolated runs, the /ship governed pipeline, Flow OS, a zero-trust MCP firewall and calm, anti-hang resilience.
+
+    
+  
+
+  
+    
+      
+        Start with a goal. Keep the evidence.
+
+        Install a build, run axym doctor, and start your first governed session.
+
+      
+
+      
+        Quick start 
+        GitHub
+
+
+# Architecture — Axym
+
+How Axym coordinates a governed engineering run: six stages, approval gates, provider routing, local evidence and a separate lifecycle state model.
+
+A governed run, edge by edge.
+
+      Axym coordinates six engineering stages under deterministic policy. This page describes the execution model, the boundary to model providers, and the evidence each stage leaves behind.
+
+    
+
+    
+      StagesPlan · Design · Code · Security · Review · QA
+
+      Gate modelTiered approvals · fail-closed
+
+      RuntimeRust/Tauri core · local SQLite
+
+      Provider authNative CLI · zero static keys
+
+    
+  
+
+  
+    
+      Execution model
+
+      Objective → stages → evidence.
+
+      A run is composed from the goal and the evidence available. Stage-level gates decide whether the next stage may begin; approval remains a human act.
+
+    
+
+    
+      
+        
+          Axym execution model
+          An objective is analysed and composed into a pipeline. Six stages run in order with approval gates. Provider CLIs perform inference. Every stage writes local evidence, and QA only passes on real command results.
+          
+            
+          
+          
+          OBJECTIVE
+          Plain-English goal + project context + trust policy
+          
+          
+          ORCHESTRATOR
+          Composes stages, routes providers, records state
+          
+          
+            Planscope · constraintsacceptance criteria
+            Designinterfaces · datatrade-offs
+            Codesurgical difftests alongside
+            Securitythreat modelprioritized findings
+            Reviewfresh contextspec-to-code drift
+            QAreal exit codescoverage · build
+          
+          
+            - - 
+            - - 
+            - 
+          
+          
+            ◆◆◆◆◆
+          
+          
+          APPROVAL GATES
+          Human inspection of diffs and tool-execution requests
+          
+          PROVIDER CLIs
+          claude · codex · opencode · gemini · cursor-agent · copilot · agy
+          
+          EVIDENCE
+          Local SQLite event store · stage results · outcome scores · verification output · crash journal
+          
+          
+        
+        Documented stage order. Approval gates and provider routing are properties of the run, not decoration.
+
+      
+
+      
+        What a gate does
+
+        A gate is not a progress spinner. It blocks the next stage until policy is satisfied and, where required, a human approves the actual diff or tool request.
+
+        
+          - Tiered actions, explicit approval
+
+          - Trust-zone eligibility
+
+          - Tier 3 freeze stops egress
+
+          - Reason recorded on every path
+
+        
+      
+
+    
+
+  
+
+  
+    
+      Stage contract
+
+      Each stage answers a different question.
+
+      Stage colour is identity. It never doubles as status. The label and shape carry the state.
+
+    
+
+    
+      
+        StageQuestionEvidence producedStatus example
+
+        
+          PlanWhat is in scope, and how will we know it is done?Scope, constraints, acceptance criteriaVerified
+
+          DesignWhich interfaces and trade-offs does the change require?Design notes, affected surfaces, risksVerified
+
+          CodeWhat is the smallest correct diff?File changes, tests, build outputVerified
+
+          SecurityWhat can be abused, and what must be fixed first?Threat model, findings, remediation planVerified
+
+          ReviewDoes the diff match the spec, and is it independently sound?Findings with file and line referencesAwaiting approval
+
+          QADid the tests and build actually pass?Executed command output and exit codesQueued
+
+        
+      
+    
+
+  
+
+  
+    
+      Lifecycle states
+
+      Ten states, never colour alone.
+
+      Every state ships with a text label and, in the interface, a distinct icon or shape. The list below is the complete lifecycle vocabulary used by run views.
+
+    
+
+    
+      ○ PendingNot started; waiting on composition.
+
+      ◇ QueuedAccepted; waiting for a worker or provider.
+
+      ● RunningExecuting now; output is streaming.
+
+      ◆ Awaiting approvalA human gate is open.
+
+      ■ BlockedPolicy or dependency prevents progress.
+
+      ↻ RetryingRecovering after a classified failure.
+
+      ✓ CompletedStage finished; evidence attached.
+
+      ✓ VerifiedIndependent check passed on real output.
+
+      ✕ FailedTerminal failure; reason recorded.
+
+      ⊘ CancelledStopped by a human or a superseding run.
+
+    
+  
+
+  
+    
+      Verification loop
+
+      Evidence is a closed loop.
+
+      The runtime does not accept a model's claim that tests passed. It records what ran, what the runner returned, and whether the result was independently checked.
+
+    
+
+    
+      1
+Execute
+Run the smallest real command that can falsify the claim — typecheck, test suite, build, security scan.
+
+      2
+Record
+Persist the command, exit code, output, provider, timing and cost to the local event store. Failures record the reason on every terminal path.
+
+      3
+Independently check
+Route review or security to a different provider where available. Axym labels whether the verifier shared the author's provider and model.
+
+      4
+Decide
+A human approves or rejects at the gate. The run's outcome score is recorded for later planning; unmeasured quality is never scored as perfect.
+
+    
+
+    
+      Scope
+
+      The TUI is the primary build target. Desktop and mobile parity are follow-up work, and a TUI verification claim is never widened into a cross-platform claim.
+
+
+# Quick Start
+
+Install Axym, verify the archive, confirm a provider CLI and start a governed session in five steps.
+
+Quick Start
+
+From download to your first governed session. Both products need at least one agent CLI on your PATH — and no static API key.
+
+  Installer note
+
+  Use the verified archive and extraction flow below. Do not pipe an unpublished installer to a shell.
+
+1. Download and extract
+
+Pick your platform. Each command downloads the published archive from tui-v0.26.0, extracts it, and runs the optional --install helper that copies the binary into your user path.
+
+  macOS · Apple Silicon
+  macOS · Intel
+  Linux · x86_64
+  Windows · x86_64
+
+  shellTUI · verified archiveCopy
+
+  curl -fLO https://github.com/irshadpc/axym-release/releases/download/tui-v0.26.0/axym-0.26.0-macos.tar.gz
+tar -xzf axym-0.26.0-macos.tar.gz
+./axym-macos-arm64 --install
+
+The macOS archive contains both axym-macos-arm64 and axym-macos-x64. Windows users can extract the zip and run axym-windows-x86_64.exe --install.
+
+2. Verify the download
+
+Put SHA256SUMS.txt from the same release beside the archive, then check it before you run anything.
+
+  shellchecksum verificationCopy
+
+  curl -fLO https://github.com/irshadpc/axym-release/releases/download/tui-v0.26.0/SHA256SUMS.txt
+shasum -a 256 -c --ignore-missing SHA256SUMS.txt
+
+3. Confirm a provider
+
+Axym detects the agent CLIs already installed on your machine. Run the doctor before starting a session:
+
+  shellprovider discoveryCopy
+
+  axym doctor
+
+Detected providers can include claude, opencode, codex, gemini, cursor-agent, copilot and agy. Authentication stays with each CLI; Axym does not store a static key.
+
+4. Start a session
+
+Run Axym in your project. Type / for the command palette with tab completion; /health shows runtime state.
+
+  shellfirst sessionCopy
+
+  cd /path/to/your/project
+axym
+# inside the session
+/health
+/pipeline
+
+5. Go headless or remote
+
+Use headless mode for scripts and CI, or serve the running session over TLS with a PIN gate for a phone-sized approval surface.
+
+  shellheadless and remoteCopy
+
+  axym -p "summarize uncommitted changes"
+axym web --host 0.0.0.0 --pin 4821
+
+The remote bridge is tracked under T-050. Treat mobile connectivity and TLS preview as experimental until the feature is marked generally available.
+
+Provider snippets
+
+These are keyless: authentication belongs to the CLI you already installed. Pick the provider on your machine and copy the snippet.
+
+  Claude Code
+  Codex
+  Antigravity
+  Gemini / OpenCode
+
+  
+    shellClaude CodeCopy
+# Auto-detected from PATH — no key to configure
+axym doctor
+axym --provider claude --mode plan
+axym -p "summarize uncommitted changes"
+
+# Inside the session
+/review
+/pipeline
+
+  
+
+  
+    shellCodexCopy
+# Auto-detected from PATH
+axym --provider codex --mode plan
+/race
+/health
+
+# Headless
+axym -p "add rate limiting and tests" --provider codex
+
+  
+
+  
+    shellAntigravity (agy)Copy
+# Auto-detected from PATH
+axym --provider agy --mode plan
+/accounts
+/race
+
+# Register a private CLI if discovery misses it:
+# ~/.axym/providers.json
+
+  
+
+  
+    shellGemini / OpenCodeCopy
+# Either CLI works as a drop-in provider
+axym --provider gemini --mode plan
+axym --provider opencode -p "summarize uncommitted changes"
+
+# Switch models mid-session; the shared prefix is preserved
+/settings
+
+  
+
+  First desktop launch
+
+  Provider discovery walks you through detected CLIs — no keys needed. Then type a goal, watch the pipeline DAG, and approve or reject at each gate after inspecting the diffs.
+
+
+# Setup Guide
+
+Configure Axym providers, account pooling, trust zones, file gates and the remote bridge.
+
+Setup Guide
+
+Axym discovers the agent CLIs already on your PATH. Setup is about choosing accounts, defining trust boundaries and deciding how much the agent may do — not about pasting API keys.
+
+  ADR-0022 · zero static API keys
+
+  Provider authentication stays with the native CLI you installed. Axym shells out to it through the permission gate; it does not store or forward a static key. Register private CLIs in ~/.axym/providers.json if they are not auto-detected.
+
+Four setup topics
+
+  Multi-Account Pooling
+  Trust Zones
+  Security & /files
+  Mobile Remote · T-050
+
+  
+    One account is a starting point, not a ceiling
+
+    Axym keys accounts as provider:label — for example claude:work-1, codex:personal or agy:client-a. Each carries its own zone, model preference and quota state. When one drains, the rotation policy picks the next eligible account.
+
+    shellaccount poolingCopy
+axym doctor                       # detect provider CLIs + accounts
+axym --provider claude --mode plan   # pick a provider, read-only planning
+/accounts                            # list keys, zones, quota
+/race                                # compare providers before committing
+
+    rotationPolicy accepts sticky_drain_first (default — keep the current account until its quota is exhausted) or round_robin. pinnedAccount locks a session to one key; leave it unset for automatic selection.
+
+  
+
+  
+    Trust zones decide where work may land
+
+    A workspace declares its allowed zones in .axym/workspace.json. An account in a zone outside that list is not eligible unless allowCrossZoneSpillover is on. Tier 2 actions can optionally require an explicit approval.
+
+    
+      
+        Policy builder
+
+        Allowed trust zonesWhich account zones this workspace may use
+
+        
+          personal
+          work
+          client
+        
+
+        Pinned accountEmpty = automatic selection— none —claude:work-1codex:personalagy:client-a
+
+        Rotation policyHow the next account is chosensticky_drain_firstround_robin
+
+        Cross-zone spilloverAllow a zone outside the allow-list
+
+        Strict Tier 2 approvalRequire explicit approval for Tier 2 actions
+
+      
+
+      
+        .axym/workspace.json
+
+        Updates live as you change the policy. Copy it into your project root.
+
+        
+        Copy JSON
+      
+
+    
+
+  
+
+  
+    Every diff passes through a gate
+
+    /files is the read-only ledger of what the agent touched: stage, path, action and gate. Writes are gated by review; a Tier 3 freeze blocks egress entirely when the environment demands it. Nothing leaves the gate without evidence attached.
+
+    
+      ControlWhat it guarantees
+
+        /filesComplete, readable ledger of creates and edits with their gate status.
+
+        Approval gatesYou inspect file diffs and tool-execution requests before they touch the working tree.
+
+        Tier 3 Freeze CardEgress is blocked and the turn is interrupted; the reason is recorded on every terminal path.
+
+        Native-provider boundaryProvider CLIs keep their own credentials; Axym holds no static key.
+
+      
+    
+
+    Builds are ad-hoc signed, not notarized. On macOS, clear quarantine once with xattr -d com.apple.quarantine <binary> if Gatekeeper blocks the first launch.
+
+  
+
+  
+    Drive the TUI from your phone
+
+    The remote bridge (T-050) serves the running TUI over TLS with a PIN gate and a QR handoff. Start it from the machine that owns the project:
+
+    shellremote bridgeCopy
+axym web --host 0.0.0.0 --pin 4821   # scan the QR code from your phone
+/health                              # runtime health + connection state
+
+    The bridge is local-first: the session stays on your workstation, and the phone is a view plus an approval surface.
+
+    
+      Experimental
+
+      Mobile connectivity and the TLS preview are tracked under T-050. Treat them as experimental until the release notes mark them generally available.
+
+    
+
+  
+
+Configure a project
+
+Drop .axym.yaml at the project root to describe the stack, style guide, forbidden libraries and secret names. The same file is read by Desktop and TUI.
+
+yaml.axym.yamlCopy
+stack:
+  runtime: node
+  test: vitest
+style: "2-space indent, semicolons, explicit return types"
+forbidden_libs:
+  - "lodash"
+secrets:
+  - "AXYM_*"
+policy:
+  max_review_depth: deep
+  require_evidence: true
+
+
+# Configuration
+
+Reference for Axym project settings, workspace policy and the standing invariants enforced by the runtime.
+
+Configuration
+
+Project-level settings plus the standing invariants that no prompt, plugin or mode can override. Type below to filter the reference.
+
+Filter settings
+
+  
+    SettingWhereValuesWhat it controls
+
+    
+      providerCLI flag / sessionclaude, codex, agy, gemini, opencode, …Which installed agent CLI drives the current turn.
+
+      modeCLI flag / sessionplan, interactive, headlessRead-only planning versus editable execution.
+
+      allowedTrustZones.axym/workspace.jsonpersonal, work, clientWhich account zones may serve this workspace.
+
+      pinnedAccount.axym/workspace.jsonaccount key or nullLocks a session to one key; empty means automatic selection.
+
+      rotationPolicy.axym/workspace.jsonsticky_drain_first, round_robinHow the next eligible account is chosen.
+
+      allowCrossZoneSpillover.axym/workspace.jsontrue / falseWhether an out-of-zone account may take work.
+
+      strictTier2Approval.axym/workspace.jsontrue / falseRequires explicit approval for Tier 2 actions.
+
+      stack / style / forbidden.axym.yamlfree-form YAMLTech stack, style guide, forbidden libs and secret names shared by Desktop and TUI.
+
+      providers~/.axym/providers.jsonprovider descriptorsRegisters private or non-auto-detected agent CLIs.
+
+      cache layoutruntimeshared-prefix strategyStable prompt ordering that yields the E1.2 cache hit rate.
+
+    
+  
+
+Want to try these interactively? The Setup Guide has a live .axym/workspace.json policy builder.
+
+Project config example
+
+yaml.axym.yaml — project rootCopy
+stack:
+  runtime: node
+  test: vitest
+style: "2-space indent, semicolons, explicit return types"
+forbidden_libs:
+  - "lodash"
+secrets:
+  - "AXYM_*"
+policy:
+  max_review_depth: deep
+  require_evidence: true
+
+Standing invariants
+
+These are not preferences. They are enforced by the runtime.
+
+  
+    InvariantRuleEnforced by
+
+    
+      ADR-0021Priority task steering stays inside its boundaries; it does not silently import workflow-scope authorization.Priority queue + steering tests
+
+      ADR-0022Zero static API keys. Provider credentials stay with the native CLI behind the permission gate.Provider layer + docs gate
+
+      ADR-0007Typed command contract: idempotency keys, expected sequence numbers and explicit event shapes.Command/event contract tests
+
+    
+  
+
+  Do not widen a gate
+
+  Quality checks are ratchets — they only get stricter. A build is published only after every check passes.
+
+
+# Features
+
+One calm page, three bands: a live doctor console, a five-chapter walkthrough of one session end to end, and a scannable command index with honest limitations — every capability one row and one drawer away.
+
+Axym TUI v0.26.0 · wraps claude, codex, opencode · 0 API keys
+
+      Build with autonomy.
+Ship with confidence.
+
+      Wrap claude, codex and opencode with zero extra API keys — adding parallel worktrees, live mux panes, a local MCP firewall, mobile QA and verifiable proof.
+
+      
+        
+          Describe the problem you need solved
+          
+          Find the layer 
+        
+        
+          Run 3 agents without branch conflicts
+          Test my iOS / Android app with Maestro
+          Stop silent hangs & runaway retries
+          Block untrusted MCP tools
+          Ship a PR with verifiable proof
+        
+
+      
+
+      
+        
+          shellverify your machineCopy
+
+          $ axym doctor
+  claude     detected   stream-json   preferred
+  keys       0 static · telemetry none
+
+        
+
+        One governed turn, five layers: walk the machine ↓ · install all platforms
+
+      
+
+      
+        axym — live consoleILLUSTRATIVE
+
+        Live console preview: axym doctor detects the agent CLIs you already have; axym ship runs the governed plan-to-approval pipeline; parallel runs and council merge results with recorded evidence.
+
+        axym — live console
+        Illustrative schematic · TUI v0.26.0 — every line mirrors documented behaviour; capture a real recording with scripts/capture-proof.sh.
+
+      
+
+      
+         curated capabilities
+         governed turn layers
+        0 API keys
+        TELEMETRY · NONE
+        Desktop v12.17.0 · Linux & Win v12.16.0
+      
+
+      
+    
+
+  
+
+  
+    
+      1 · Ask a problem
+      2 · The machine
+      3 · Command index
+    
+
+  
+
+  
+    
+      
+        How it works
+
+        One session, end to end.
+
+        Five chapters follow a single engineering session — from a plain-English goal to independently verified proof — and weave in all twelve flagship pillars in the order you would actually meet them.
+
+      
+
+      Loading the walkthrough…
+
+    
+
+  
+
+  
+    
+      
+        Command index
+
+        Every capability, one crisp row.
+
+        Search by name, command or outcome, or jump straight to the job you are doing. The twelve flagship pillars show by default — any search or tab queries the full index — and every row opens a detail drawer with the honest limitations included.
+
+      
+
+      
+        
+          Search commands or outcomes
+          
+        
+
+        
+
+        
+          Surface
+          All
+          TUI
+          Mobile
+          Desktop
+          CLI / Runtime
+          ↑ ↓ step · C copy · ⌘K jump
+        
+
+        Loading the capability index…
+
+      
+
+      Loading the capability index…
+
+      
+        Expand full index ↓
+      
+
+      Stable ships in v0.26.0  ·  Experimental limited surfaces, tracked (T-050)  ·  Roadmap not yet shipped
+
+    
+
+  
+
+  
+    
+      
+        Two minutes, five moves
+
+        Start here.
+
+        You do not need to read every capability to begin. These five moves cover the common path from a fresh download to a verified change — with the exact commands written out so you can copy them.
+
+      
+
+      
+        - 1Confirm your toolsaxym doctor detects the agent CLIs you already have installed. Axym needs no API key of its own.
+
+        - 2Start a sessionRun axym in your project and type / to see every command with tab completion.
+
+        - 3Choose how much freedom to giveShift+Tab cycles Plan → Ask → Edit → Auto. Start in Plan when you want to read before writing.
+
+        - 4Verify the resultUse /review, /security and /test; the Result Ledger records what actually ran and marks unverified work honestly.
+
+        - 5Scale out when neededUse /runs start "<goal>" --worktree for parallel features, then /runs switch to move between them safely.
+
+      
+      shellfirst sessionCopy
+axym doctor
+cd /path/to/your/project
+axym
+# inside the session
+/health
+/mode plan
+/review
+
+    
+
+  
+
+  
+    
+      
+        
+          Try one feature in the next five minutes
+
+          Install the TUI, run axym doctor, then type / inside a session. Every capability on this page is one command away — no Axym account, no hosted service, with multi-account provider slots ready via /accounts.
+
+        
+
+        
+          Quick start 
+          Download
+
+
+# Releases & Downloads
+
+Download Axym TUI and Desktop builds with published SHA-256 checksums, support matrix and verified release history.
+
+Releases & Downloads
+
+Versions and checksums below are read from the published release manifest. If a platform has no published asset, you see an explicit “Pending release build” badge — never a dead URL or an invented hash.
+
+Downloads
+
+Standalone TUI archives and the Desktop app. The table further down carries full SHA-256 values and direct links.
+
+Loading verified release artifacts…
+
+Version & support matrix
+
+  
+    ProductLatestPlatformsStatus
+
+    
+      Axym TUIv0.26.0macOS (arm64 + x64), Linux x86_64, Windows x86_64active · 2026-11-30
+
+      Axym Desktopv12.17.0macOS universal (.dmg)active · 2026-11-04
+
+      Axym Desktop · cross-OSv12.16.0Linux x86_64, Windows x86_64latest cross-platform build
+
+      Supported range12.13.x – 12.17.x—supported
+
+      End of life12.12.x and earlier—EOL
+
+    
+  
+
+Desktop 12.17.0 ships macOS-only this cycle; Linux and Windows desktop artifacts remain at 12.16.0 until the next cross-platform build.
+
+Desktop · macOS install
+
+The macOS installer is published with v12.17.0. Pin the version shown below so you always get the matching build.
+
+shellDesktop · macOSCopy
+curl -fsSL https://github.com/irshadpc/axym-release/releases/download/desktop-v12.17.0/install-macos.sh | bash
+
+The script downloads the universal .dmg, installs to /Applications, and clears the Gatekeeper quarantine flag. Builds are ad-hoc signed, not notarized.
+
+Verify a download
+
+Every release carries SHA256SUMS.txt; TUI releases also include a machine-readable release-manifest.json with version, build metadata and per-file hashes. Put the checksum file beside your download and run:
+
+shellverifyCopy
+shasum -a 256 -c --ignore-missing SHA256SUMS.txt
+
+# Or check a single file directly
+shasum -a 256 axym-0.26.0-macos.tar.gz
+
+Published artifacts
+
+Hashes and links below come straight from the release manifests. Copy a full SHA-256 value with the button in each row.
+
+Loading published artifacts…
+
+Release history
+
+Published releases, newest first.
+
+  - tui-v0.24.02026-11-26
+Parallel isolated runs, the /ship governed pipeline, Flow OS, a zero-trust MCP firewall and calm, anti-hang resilience.
+
+
+# Operations
+
+Troubleshoot first launch, provider discovery and platform dependencies.
+
+Operations
+
+Every published build passes local verification before release. No hosted CI dependency.
+
+Troubleshooting
+
+  
+    macOS says the app “is damaged” or “unknown publisher”
+    Builds are ad-hoc signed, not notarized. Clear quarantine once with sudo xattr -dr com.apple.quarantine /Applications/Axym.app, then on Sequoia/Tahoe open System Settings → Privacy & Security → Open Anyway. For the TUI binary, use xattr -d com.apple.quarantine axym-macos-arm64.
+
+  
+
+  
+    No provider detected by axym doctor
+    The TUI needs at least one agent CLI on your PATH. Install one of claude, opencode, codex, gemini, cursor-agent, copilot or agy. Private CLIs can be registered in ~/.axym/providers.json. No API key is required by Axym itself.
+
+  
+
+  
+    Desktop Linux fails to launch
+    Minimal and server images need a system-tray library: sudo apt install libayatana-appindicator3-1 (Fedora: sudo dnf install libayatana-appindicator-gtk3). Ubuntu Desktop already includes it. For older AppImage builds, sudo apt install libfuse2.
+
+  
+
+  
+    Desktop Windows shows a WebView2 error
+    Install the WebView2 runtime. It ships with Windows 10 (1803+) and Windows 11, but stripped or enterprise images may need the standalone installer.
+
+  
+
+  
+    A gate failed locally — what do I trust?
+    Trust the gate, not the claim. Re-run the smallest failing check, read the real output, and only then claim the change is verified. A report without an executed command behind it is not evidence.
+
+  
+
+Platform scope
+
+The terminal build is the primary target: new features, fixes and QA land there first. Desktop and mobile parity is follow-up work — a terminal verification claim is never widened into a cross-platform claim.
+
+
+# Axym for coding agents
+
+Hand this page to Claude, Codex, opencode, agy or any coding agent: it sets Axym up, drives it and orchestrates it without breaking the rules. Every command is version-pinned to the current release and every step states its done criteria.
+
+Axym for coding agents
+
+Axym is built to be set up and driven by coding agents — Claude Code, Codex, opencode, agy, or anything that can run a shell command and parse JSON. This page is the playbook: install with checksums, verify with the doctor, run governed sessions, and never bypass the gates. Follow it top to bottom.
+
+Machine-readable endpoints
+
+Everything on this portal has a static twin — no auth, no login wall, no JavaScript evaluation. Resolve these URLs relative to https://www.irshadpc.in/axym-release/. An agent that reads nothing else should read agents.json and llms.txt first.
+
+EndpointFormatWhat an agent does with it
+
+agents.jsonJSONIndex of every consumable endpoint with format and description. Start here.
+
+llms.txttextAgent-discovery index: what Axym is, every page and data endpoint.
+
+llms-full.txttextAll documentation pages as plain text in one fetch.
+
+data/capabilities.manifest.jsonJSONEvery user-facing capability: what it is, why it matters, commands, surfaces, limitations. Match the task to a capability, then run its commands.
+
+data/releases.jsonJSONCurrent versions, dates and the version-pinned install commands. Never hardcode a version — read it from here.
+
+data/pages.jsonJSONEvery documentation page as pure JSON (title, description, text).
+
+pages/<id>.mdmarkdownPer-page twin of each docs page, including this one.
+
+shellagent discovery, no browser
+
+BASE=https://www.irshadpc.in/axym-release
+curl -fsSL $BASE/agents.json | python3 -m json.tool | head -30
+# find a capability by keyword, then read its entry
+curl -fsSL $BASE/data/capabilities.manifest.json \
+  | python3 -c "import json,sys; d=json.load(sys.stdin); print([c['id'] for c in d['capabilities'] if 'rsi' in c['id']])"
+
+Set Axym up from scratch
+
+Four steps, each with a done criterion. Do not skip the checksum — a release whose archive does not verify is a release you must not run.
+
+- Install — take the commands from data/releases.json (field tui.install, keyed by platform). The block below is correct for the current release; when in doubt, re-fetch it.
+
+- Verify — shasum -a 256 -c --ignore-missing SHA256SUMS.txt from the same release must report OK for the archive before anything executes.
+
+- Confirm providers — axym doctor must detect at least one agent CLI (claude, codex, opencode, agy, gemini, cursor-agent, copilot). Authentication stays with each CLI; Axym stores no static key. If none are detected, install and authenticate one CLI first, then re-run.
+
+- Start — run axym in a project directory; /health inside the session must show a live runtime.
+
+shellmacOS · Apple Silicon · verified archive
+
+# 1 — read the CURRENT install commands (never hardcode a version)
+curl -fsSL https://www.irshadpc.in/axym-release/data/releases.json \
+  | python3 -c "import json,sys; print(json.load(sys.stdin)['tui']['install']['macos_arm'])"
+# then run them:
+curl -fLO https://github.com/irshadpc/axym-release/releases/download/tui-v0.26.0/axym-0.26.0-macos.tar.gz
+tar -xzf axym-0.26.0-macos.tar.gz
+./axym-macos-arm64 --install
+# 2 — verify before first run
+curl -fLO https://github.com/irshadpc/axym-release/releases/download/tui-v0.26.0/SHA256SUMS.txt
+shasum -a 256 -c --ignore-missing SHA256SUMS.txt
+# 3 — confirm providers (done when at least one provider is detected)
+axym doctor
+# 4 — first governed session (done when /health shows runtime live)
+cd /path/to/your/project && axym
+
+Drive Axym and orchestrate it
+
+Inside a session, type / for the command palette; /pipeline runs the full gated pipeline (design → code → security → review → QA), /health shows runtime state. Headless automation uses the same commands through the CLI surface.
+
+Providers are chosen with an environment variable — useful when one provider is rate-limited:
+
+shellprovider selection
+
+# default provider order is configurable; pin one explicitly when needed
+AXYM_RSI_PROVIDER=codex axym rsi --tier 1 --budget 1 --candidates 2
+AXYM_RSI_PROVIDER=opencode axym rsi --tier 1 --budget 1 --candidates 2
+AXYM_RSI_PROVIDER=agy axym rsi --tier 1 --budget 1 --candidates 2
+# user preferences live in .axym/rsi-settings.json — run: axym rsi setup
+
+Known failure modes and fixes
+
+These are observed in real runs, not hypothetical. An agent that hits one of these should apply the fix, not improvise.
+
+SymptomCauseFix
+
+Download 404s or checksum failsHardcoded asset version drifted past the release tagRe-read tui.install from data/releases.json and use those exact commands
+
+axym: command not found after installInstaller copied the binary to the user path; the shell has not picked it upOpen a new shell or hash -r; confirm with which axym
+
+Doctor detects no providersAgent CLI missing from PATH or not authenticatedInstall and authenticate one CLI (e.g. claude, codex, opencode), then re-run axym doctor
+
+Cycle log says provider "did not accept"Provider quota exhausted (e.g. daily/weekly usage limit)Switch provider with AXYM_RSI_PROVIDER or wait for the quota window; run axym rsi doctor to confirm readiness before retrying
+
+Headless turn stalls on egressThe governed fence holds or freezes unknown hosts pending human approval — correct behavior, wrong context for unattended runsKill the stalled run; re-run interactively to approve the host, or use a provider whose endpoints are already allowlisted
+
+Old build still answering after a releaseInstalled binary predates the releaseRe-run --install from the new archive, or use the built-in self-update (checksum-verified)
+
+Orchestration rules — do not bypass
+
+Axym is governed on purpose. These rules are what make an agent's work provable; breaking them voids the proof.
+
+- Gates are gates. Approval fences, egress allowlists and QA stages hold work until they pass. An agent must never bypass a fence to "get unstuck" — fix the cause or stop.
+
+- Review branches merge by a human. Autonomous improvements land on axym/rsi/* branches; the human review gate is absolute.
+
+- Trust receipts, not prose. An accepted improvement carries an Ed25519-signed receipt with the exact statistical proof. Check the receipt before repeating or extending the claim.
+
+- Ground every claim. "Done" means the verification command ran green — not that the plan looked right. If you cannot name the command that verified it, the claim is unverified.
+
+- Prefer the JSON twins. Read data/pages.json and the capability manifest instead of scraping HTML; they are audited to be current and placeholder-free.
+
+Raw markdown for every page
+
+Every documentation page has a markdown twin at pages/<id>.md — fetch it directly when a plain-text read is enough. This page's twin: pages/agents.md. The twins regenerate from the same source as the site on every deploy, so they can never drift from what you are reading.
+

@@ -6,6 +6,7 @@ on:
     paths:
       - 'site/**'
       - 'scripts/sync-releases.mjs'
+      - 'scripts/generate-agent-content.mjs'
       - 'scripts/verify-manifest-sync.mjs'
       - 'scripts/verify-site.mjs'
       - '.github/workflows/deploy-docs.yml'
@@ -41,6 +42,15 @@ jobs:
 
       - name: Manifest sync & drift prevention
         run: node scripts/verify-manifest-sync.mjs
+
+      - name: Regenerate agent content — fail on drift
+        run: |
+          node scripts/generate-agent-content.mjs
+          if ! git diff --quiet -- site; then
+            echo "::error::site agent content is stale — run: node scripts/generate-agent-content.mjs, then commit the output"
+            git diff --stat -- site
+            exit 1
+          fi
 
       - name: Pre-deploy audit
         run: node scripts/verify-site.mjs

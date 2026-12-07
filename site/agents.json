@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "site": "https://www.irshadpc.in/axym-release/",
+  "description": "Machine-readable companions for the Axym documentation portal. All endpoints are static files — no auth, no JS evaluation required.",
+  "endpoints": [
+    {
+      "path": "data/capabilities.manifest.json",
+      "format": "json",
+      "description": "Every user-facing capability: what_it_is, why_it_matters, use_it, commands, surfaces, limitations per entry."
+    },
+    {
+      "path": "data/releases.json",
+      "format": "json",
+      "description": "Released versions, dates, platforms, SHA-256 digests."
+    },
+    {
+      "path": "data/pages.json",
+      "format": "json",
+      "description": "Every documentation page as pure JSON (title, description, text)."
+    },
+    {
+      "path": "data/proofs.manifest.json",
+      "format": "json",
+      "description": "Captured proof sequences (story chapters) for the verified races."
+    },
+    {
+      "path": "llms-full.txt",
+      "format": "text",
+      "description": "All documentation pages as plain text."
+    },
+    {
+      "path": "llms.txt",
+      "format": "text",
+      "description": "Agent-discovery index (this file lists pages and data endpoints)."
+    },
+    {
+      "path": "pages/home.md",
+      "format": "markdown",
+      "description": "Axym — Build with autonomy. Ship with confidence."
+    },
+    {
+      "path": "pages/architecture.md",
+      "format": "markdown",
+      "description": "Architecture — Axym"
+    },
+    {
+      "path": "pages/quickstart.md",
+      "format": "markdown",
+      "description": "Quick Start"
+    },
+    {
+      "path": "pages/setup.md",
+      "format": "markdown",
+      "description": "Setup Guide"
+    },
+    {
+      "path": "pages/configuration.md",
+      "format": "markdown",
+      "description": "Configuration"
+    },
+    {
+      "path": "pages/features.md",
+      "format": "markdown",
+      "description": "Features"
+    },
+    {
+      "path": "pages/releases.md",
+      "format": "markdown",
+      "description": "Releases & Downloads"
+    },
+    {
+      "path": "pages/operations.md",
+      "format": "markdown",
+      "description": "Operations"
+    },
+    {
+      "path": "pages/agents.md",
+      "format": "markdown",
+      "description": "Axym for coding agents"
+    }
+  ],
+  "notes": "content.js is the human SPA data (JS assignment); prefer the JSON endpoints for machine reads."
+}

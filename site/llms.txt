@@ -1,0 +1,36 @@
+# Axym — local-first autonomous engineering system
+
+Axym is a local-first autonomous engineering system: give it a goal in plain
+English and it plans, implements, reviews, secures and tests the work under
+governed approval gates, on your machine. The TUI is a standalone terminal
+agent; the Desktop app is the full engineering pipeline.
+
+This portal documents the released TUI and the governed RSI
+(recursive self-improvement) capability: autonomous improvement cycles with
+provider choice, private holdouts, statistical acceptance proof and
+Ed25519-signed receipts.
+
+## Machine-readable data
+
+- [Capabilities manifest](data/capabilities.manifest.json): every user-facing capability with what/why/how/commands/surfaces/limitations per entry (pure JSON).
+- [Releases](data/releases.json): released versions, dates, platforms, SHA-256 digests (pure JSON).
+- [Page content](data/pages.json): every documentation page as pure JSON (title, description, text).
+- [Full pages](llms-full.txt): all documentation pages as plain text.
+
+## Documentation pages
+
+- [Axym — Build with autonomy. Ship with confidence.](pages/home.md): Axym is a local-first autonomous engineering system. Give it a goal in plain English; it plans, implements, re
+- [Architecture — Axym](pages/architecture.md): How Axym coordinates a governed engineering run: six stages, approval gates, provider routing, local evidence 
+- [Quick Start](pages/quickstart.md): Install Axym, verify the archive, confirm a provider CLI and start a governed session in five steps.
+- [Setup Guide](pages/setup.md): Configure Axym providers, account pooling, trust zones, file gates and the remote bridge.
+- [Configuration](pages/configuration.md): Reference for Axym project settings, workspace policy and the standing invariants enforced by the runtime.
+- [Features](pages/features.md): One calm page, three bands: a live doctor console, a five-chapter walkthrough of one session end to end, and a
+- [Releases & Downloads](pages/releases.md): Download Axym TUI and Desktop builds with published SHA-256 checksums, support matrix and verified release his
+- [Operations](pages/operations.md): Troubleshoot first launch, provider discovery and platform dependencies.
+- [Axym for coding agents](pages/agents.md): Hand this page to Claude, Codex, opencode, agy or any coding agent: it sets Axym up, drives it and orchestrate
+
+## How to verify a download
+
+Each release publishes SHA256SUMS.txt; verify archives before running them.
+The TUI is a single static binary — no installer, no Node.js required.
+

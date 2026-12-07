@@ -14,7 +14,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = join(ROOT, 'site');
 const BASE = 'https://www.irshadpc.in/axym-release/';
-const ROUTES = ['home', 'architecture', 'quickstart', 'setup', 'configuration', 'features', 'releases', 'operations'];
+const ROUTES = ['home', 'architecture', 'quickstart', 'setup', 'configuration', 'features', 'agents', 'releases', 'operations'];
 
 let failures = 0;
 let passes = 0;
@@ -49,6 +49,7 @@ process.stdout.write('\n[a] Required files\n');
 const required = [
   'site/index.html', 'site/404.html', 'site/assets/styles.css',
   'site/assets/app.js', 'site/assets/content.js', 'site/data/releases.json',
+  'site/data/pages.json', 'site/agents.json', 'site/llms.txt', 'site/llms-full.txt',
   'site/favicon.svg', 'site/assets/brand/og-image.png',
   'site/assets/brand/apple-touch-icon.png', 'site/assets/brand/favicon-32.png',
   'site/assets/brand/logo-mark.svg', 'site/assets/brand/logo-mark-frost.svg',
@@ -223,6 +224,62 @@ check('workflow runs sync + verify before deploy',
   workflow.indexOf('node scripts/verify-site.mjs') < workflow.indexOf('actions/upload-pages-artifact@v3'));
 check('workflow uses upload-pages-artifact@v3 and deploy-pages@v4',
   workflow.includes('actions/upload-pages-artifact@v3') && workflow.includes('actions/deploy-pages@v4'));
+
+/* [j] agent content — machine-readable twins */
+process.stdout.write('\n[j] Agent content — machine twins\n');
+let pagesJson = null;
+try { pagesJson = JSON.parse(text('site/data/pages.json')); }
+catch (e) { check('pages.json parses as JSON', false, e.message); }
+if (pagesJson) {
+  for (const route of ROUTES) {
+    const p = pagesJson.pages?.[route];
+    check(`pages.json twin for #${route} has title and non-empty text`,
+      !!p && !!p.title && !!p.text && p.text.length > 100);
+  }
+}
+let agentsIdx = null;
+try { agentsIdx = JSON.parse(text('site/agents.json')); }
+catch (e) { check('agents.json parses as JSON', false, e.message); }
+if (agentsIdx) {
+  const missing = agentsIdx.endpoints.filter((e) => !existsSync(join(SITE, e.path)));
+  check('every agents.json endpoint exists under site/', missing.length === 0,
+    missing.length ? `missing: ${missing.map((e) => e.path).join(', ')}` : '');
+  check('agents.json lists the capabilities manifest and releases data',
+    agentsIdx.endpoints.some((e) => e.path === 'data/capabilities.manifest.json') &&
+    agentsIdx.endpoints.some((e) => e.path === 'data/releases.json'));
+}
+const llmsIdx = text('site/llms.txt');
+check('llms.txt links a markdown twin for every route',
+  ROUTES.every((r) => llmsIdx.includes(`pages/${r}.md`)));
+const llmsFull = text('site/llms-full.txt');
+check('llms-full.txt contains every page title',
+  ROUTES.every((r) => {
+    const t = pagesJson?.pages?.[r]?.title;
+    return t && llmsFull.includes(t);
+  }));
+check('agents route declares layout: docs', /agents:\s*\{[\s\S]{0,120}layout:\s*'docs'/.test(content));
+
+/* [k] version drift — copy-paste surfaces must match the current release */
+process.stdout.write('\n[k] Version drift — copy-paste surfaces\n');
+const currentVer = manifest?.tui?.version?.replace(/^v/, '');
+if (currentVer) {
+  const installPre = content.match(/id="install-command"[\s\S]*?<\/pre>/);
+  check('quickstart install snippet pins the current release asset',
+    !!installPre && installPre[0].includes(`axym-${currentVer}-`));
+  check('no stale release assets in copy commands',
+    ![...content.matchAll(/id="(install-command|verify-cmd|agent-install)"[\s\S]*?<\/pre>/g)]
+      .some((m) => new RegExp(`axym-(?!${currentVer}\\b)\\d+\\.\\d+\\.\\d+-`).test(m[0])));
+  const fallbackVer = app.match(/version:\s*'(v\d+\.\d+\.\d+)',\s*releaseDate/);
+  check('app.js fallback release matches releases.json',
+    !!fallbackVer && fallbackVer[1] === manifest.tui.version,
+    fallbackVer ? `fallback: ${fallbackVer[1]} | releases.json: ${manifest.tui.version}` : 'no fallback version found');
+  check('app.js side-version badge matches releases.json',
+    !app.match(/side-version">v(\d+\.\d+\.\d+)/) ||
+    app.match(/side-version">(v\d+\.\d+\.\d+)/)[1] === manifest.tui.version);
+  check('index.html version pill matches releases.json',
+    !index.match(/TUI v\d+\.\d+\.\d+/) ||
+    index.match(/TUI (v\d+\.\d+\.\d+)/)[1] === manifest.tui.version);
+}
 
 process.stdout.write(`\n============================\n${passes} passed, ${failures} failed\n`);
 if (failures) process.exit(1);
