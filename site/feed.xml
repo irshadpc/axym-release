@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Axym releases</title>
+  <id>https://www.irshadpc.in/axym-release/</id>
+  <updated>2026-12-06T00:00:00Z</updated>
+  <link rel="self" href="https://www.irshadpc.in/axym-release/feed.xml"/>
+  <link rel="alternate" href="https://www.irshadpc.in/axym-release/#releases"/>
+  <entry>
+    <id>https://www.irshadpc.in/axym-release/#releases-tui-v0.26.0</id>
+    <title>Axym TUI 0.26.0</title>
+    <updated>2026-12-06T00:00:00Z</updated>
+    <link rel="alternate" href="https://www.irshadpc.in/axym-release/#releases"/>
+    <summary>First accepted governed RSI cycle (pass@1 0-&gt;1, McNemar p=0.03125, Lyapunov +1.84, signed receipt); axym rsi setup for user-preferred configuration; provider choice across agy/codex/opencode; RSI gate-failure diagnostics.</summary>
+  </entry>
+  <entry>
+    <id>https://www.irshadpc.in/axym-release/#releases-tui-v0.25.0</id>
+    <title>Axym TUI 0.25.0</title>
+    <updated>2026-11-30T00:00:00Z</updated>
+    <link rel="alternate" href="https://www.irshadpc.in/axym-release/#releases"/>
+    <summary>Stratified 30-task offline benchmark with pass^k, exact McNemar and trajectory grading; decoupled EIEF with Brier/ECE/Wilson; read-only axym eval summary and a five-scenario PTY interruption simulator.</summary>
+  </entry>
+  <entry>
+    <id>https://www.irshadpc.in/axym-release/#releases-tui-v0.24.0</id>
+    <title>Axym TUI 0.24.0</title>
+    <updated>2026-11-26T00:00:00Z</updated>
+    <link rel="alternate" href="https://www.irshadpc.in/axym-release/#releases"/>
+    <summary>Parallel isolated runs with real mux pane adapters, the /ship governed pipeline, declarative Flow OS, a zero-trust MCP firewall and calm, anti-hang terminal resilience.</summary>
+  </entry>
+  <entry>
+    <id>https://www.irshadpc.in/axym-release/#releases-tui-v0.23.0</id>
+    <title>Axym TUI 0.23.0</title>
+    <updated>2026-11-05T00:00:00Z</updated>
+    <link rel="alternate" href="https://www.irshadpc.in/axym-release/#releases"/>
+    <summary>Terminal capability probing, a fullscreen inline-image viewer, and mouse/focus handling that restores terminal state on exit.</summary>
+  </entry>
+  <entry>
+    <id>https://www.irshadpc.in/axym-release/#releases-desktop-v12.17.0</id>
+    <title>Axym Desktop 12.17.0</title>
+    <updated>2026-11-04T00:00:00Z</updated>
+    <link rel="alternate" href="https://www.irshadpc.in/axym-release/#releases"/>
+    <summary>Runtime correctness fixes, fresh-context review, multi-provider orchestration, the remote tunnel and the plugin system. macOS build this cycle.</summary>
+  </entry>
+  <entry>
+    <id>https://www.irshadpc.in/axym-release/#releases-tui-v0.22.0</id>
+    <title>Axym TUI 0.22.0</title>
+    <updated>2026-11-04T00:00:00Z</updated>
+    <link rel="alternate" href="https://www.irshadpc.in/axym-release/#releases"/>
+    <summary>Standalone TUI binaries for macOS, Linux x86_64 and Windows x86_64.</summary>
+  </entry>
+  <entry>
+    <id>https://www.irshadpc.in/axym-release/#releases-tui-v0.21.1</id>
+    <title>Axym TUI 0.21.1</title>
+    <updated>2026-10-30T00:00:00Z</updated>
+    <link rel="alternate" href="https://www.irshadpc.in/axym-release/#releases"/>
+    <summary>Patch release with standalone TUI binaries for macOS, Linux x86_64 and Windows x86_64.</summary>
+  </entry>
+  <entry>
+    <id>https://www.irshadpc.in/axym-release/#releases-tui-v0.21.0</id>
+    <title>Axym TUI 0.21.0</title>
+    <updated>2026-10-27T00:00:00Z</updated>
+    <link rel="alternate" href="https://www.irshadpc.in/axym-release/#releases"/>
+    <summary>Standalone TUI binaries for macOS, Linux x86_64 and Windows x86_64.</summary>
+  </entry>
+  <entry>
+    <id>https://www.irshadpc.in/axym-release/#releases-desktop-v12.16.0</id>
+    <title>Axym Desktop 12.16.0</title>
+    <updated>2026-10-26T00:00:00Z</updated>
+    <link rel="alternate" href="https://www.irshadpc.in/axym-release/#releases"/>
+    <summary>Desktop packages for macOS, Linux and Windows. This remains the newest cross-platform desktop build.</summary>
+  </entry>
+</feed>

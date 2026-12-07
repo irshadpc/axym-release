@@ -84,8 +84,11 @@ check('zero legacy irshadpc/axym-community references', allSiteText.indexOf('irs
 check('zero private irshadpc/axym links', allSiteText.search(/github\.com\/irshadpc\/axym(?!-release)/) === -1);
 const PUBLIC_REPO_URL = 'https://github.com/irshadpc/axym-release';
 const ghUrls = [...allSiteText.matchAll(/https:\/\/github\.com\/irshadpc\/axym-release[^\s"'<)\\]*/g)].map((m) => m[0]);
-const strayGhUrls = ghUrls.filter((u) => u !== PUBLIC_REPO_URL && !u.startsWith(`${PUBLIC_REPO_URL}/releases/download/`));
-check('only the public repo URL and direct download URLs remain', strayGhUrls.length === 0, strayGhUrls.join(', '));
+const strayGhUrls = ghUrls.filter((u) => u !== PUBLIC_REPO_URL &&
+  !u.startsWith(`${PUBLIC_REPO_URL}/releases/download/`) &&
+  !u.startsWith(`${PUBLIC_REPO_URL}/issues`) &&
+  !u.startsWith(`${PUBLIC_REPO_URL}/security/advisories/`));
+check('only the public repo URL, direct downloads and security contacts remain', strayGhUrls.length === 0, strayGhUrls.join(', '));
 check('zero source-repository / build-from-source references',
   !/build from source|source repositor|source commit|git clone|local ci|command deck|repository|report an issue|report issues|discussions|feature catalog on github|private repo|core engine repo/i.test(allSiteText));
 check('index.html loads self-hosted ./assets/styles.css', index.indexOf('href="./assets/styles.css"') !== -1);
@@ -280,6 +283,41 @@ if (currentVer) {
     !index.match(/TUI v\d+\.\d+\.\d+/) ||
     index.match(/TUI (v\d+\.\d+\.\d+)/)[1] === manifest.tui.version);
 }
+
+/* [l] multi-audience surfaces — interaction tiers, feed, security, 404 recovery */
+process.stdout.write('\n[l] Multi-audience surfaces\n');
+let caps = null;
+try { caps = JSON.parse(text('site/data/capabilities.manifest.json')).capabilities; }
+catch (e) { check('capabilities manifest parses as JSON', false, e.message); }
+const RO_CMD = /^axym\s+(--features\b|--help\b|-h\b|--version\b|-v\b|doctor\b|rsi\s+doctor\b)/;
+if (caps) {
+  const badTier = caps.filter((c) => !['read-only', 'action'].includes(c.interaction));
+  check('every capability carries an interaction tier', badTier.length === 0,
+    badTier.length ? `missing: ${badTier.map((c) => c.id).join(', ')}` : `${caps.filter((c) => c.interaction === 'read-only').length} read-only of ${caps.length}`);
+  const unsafeRO = caps.filter((c) => c.interaction === 'read-only' &&
+    [...(c.commands ?? []), ...(c.command ? [c.command] : [])].some((cmd) => {
+      const s = String(cmd).trim();
+      return /^axym\s/.test(s) && !RO_CMD.test(s);
+    }));
+  check('read-only tier never contains an action command', unsafeRO.length === 0,
+    unsafeRO.length ? `violations: ${unsafeRO.map((c) => c.id).join(', ')}` : '');
+  check('at least one capability is safely explorable (read-only)',
+    caps.some((c) => c.interaction === 'read-only'));
+}
+const feedXml = text('site/feed.xml');
+const feedEntries = (feedXml.match(/<entry>/g) || []).length;
+check('feed.xml is an Atom feed with release entries',
+  /<feed[^>]*xmlns="http:\/\/www\.w3\.org\/2005\/Atom"/.test(feedXml) && feedEntries >= 3,
+  `${feedEntries} entries`);
+const feedLinks = [...feedXml.matchAll(/<link[^>]*href="([^"]+)"/g)].map((m) => m[1]);
+check('feed links are canonical', feedLinks.length > 0 && feedLinks.every((l) => l.startsWith(BASE)));
+check('feed updated timestamp parses', !Number.isNaN(Date.parse((feedXml.match(/<updated>([^<]+)<\/updated>/) || [])[1] ?? '')));
+check('404.html routes machine readers to the endpoint index',
+  notFound.includes('agents.json') && notFound.includes('llms-full.txt'));
+const secTxt = text('site/.well-known/security.txt');
+const secExp = (secTxt.match(/Expires:\s*(\S+)/) || [])[1];
+check('security.txt has Contact and a future Expires',
+  secTxt.includes('Contact:') && secExp && !Number.isNaN(Date.parse(secExp)) && Date.parse(secExp) > Date.now());
 
 process.stdout.write(`\n============================\n${passes} passed, ${failures} failed\n`);
 if (failures) process.exit(1);

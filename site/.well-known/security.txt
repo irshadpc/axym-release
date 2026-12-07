@@ -1,0 +1,5 @@
+Contact: https://github.com/irshadpc/axym-release/security/advisories/new
+Contact: https://github.com/irshadpc/axym-release/issues
+Expires: 2027-06-30T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://www.irshadpc.in/axym-release/.well-known/security.txt

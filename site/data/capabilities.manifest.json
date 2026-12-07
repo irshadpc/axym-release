@@ -37,8 +37,8 @@
       "introduced_in": "0.23.0",
       "problem": "Every agent CLI ships its own interface, so switching models means re-learning a tool and losing the thread mid-problem.",
       "what_it_is": "One terminal session that drives Claude Code, OpenCode, Codex, Gemini CLI, Cursor Agent, GitHub Copilot CLI and Antigravity through a single consistent interface with zero static API keys.",
-      "why_it_matters": "You keep one conversation and one set of habits while choosing the model that fits the task \u2014 credentials stay with each CLI, never with Axym.",
-      "use_it": "axym --provider claude \u00b7 /provider \u00b7 /model",
+      "why_it_matters": "You keep one conversation and one set of habits while choosing the model that fits the task — credentials stay with each CLI, never with Axym.",
+      "use_it": "axym --provider claude · /provider · /model",
       "surfaces": [
         "TUI"
       ],
@@ -54,14 +54,15 @@
         "TUI"
       ],
       "title": "One session, any agent CLI",
-      "user_problem": "Every agent CLI ships its own interface, so switching models means re-learning a tool and losing the thread mid-problem."
+      "user_problem": "Every agent CLI ships its own interface, so switching models means re-learning a tool and losing the thread mid-problem.",
+      "interaction": "action"
     },
     {
       "id": "feat-provider-discovery-and-defaults",
       "name": "Provider discovery and defaults",
       "group": "sessions",
       "icon": "search",
-      "summary": "Setup is detection, not configuration \u2014 installed CLIs are found automatically.",
+      "summary": "Setup is detection, not configuration — installed CLIs are found automatically.",
       "commands": [
         "axym doctor"
       ],
@@ -70,12 +71,12 @@
       "introduced_in": "0.23.0",
       "what_it_is": "Finds installed CLIs on PATH and in common install directories, accepts ids, aliases and display names, and suggests the closest match on a typo.",
       "why_it_matters": "Setup stays a detection step, not a config-file exercise: Axym finds what you installed and suggests the closest match when you mistype an id.",
-      "use_it": "axym doctor \u00b7 ~/.axym/config.yaml (default-coder) \u00b7 ~/.axym/provider_paths.json",
+      "use_it": "axym doctor · ~/.axym/config.yaml (default-coder) · ~/.axym/provider_paths.json",
       "surfaces": [
         "TUI"
       ],
       "limitations": "Private or uncommonly located CLIs may need a one-time registration in ~/.axym/providers.json.",
-      "one_liner": "Setup is detection, not configuration \u2014 installed CLIs are found automatically.",
+      "one_liner": "Setup is detection, not configuration — installed CLIs are found automatically.",
       "command": "axym doctor",
       "tab": "core",
       "story_chapter": 1,
@@ -84,7 +85,8 @@
       "is_new_24": false,
       "surface": [
         "TUI"
-      ]
+      ],
+      "interaction": "read-only"
     },
     {
       "id": "feat-mid-session-provider-model-and-effort-switching",
@@ -101,8 +103,8 @@
       "maturity": "stable",
       "introduced_in": "0.23.0",
       "what_it_is": "Change the agent, model or reasoning effort without losing the conversation or restarting the session.",
-      "why_it_matters": "A provider that is wrong for one step no longer costs the conversation \u2014 you switch and continue with the same context.",
-      "use_it": "/provider \u00b7 /model \u00b7 /models \u00b7 /effort",
+      "why_it_matters": "A provider that is wrong for one step no longer costs the conversation — you switch and continue with the same context.",
+      "use_it": "/provider · /model · /models · /effort",
       "surfaces": [
         "TUI"
       ],
@@ -116,7 +118,8 @@
       "is_new_24": false,
       "surface": [
         "TUI"
-      ]
+      ],
+      "interaction": "action"
     },
     {
       "id": "feat-automatic-failover-and-provider-cooldowns",
@@ -132,7 +135,7 @@
       "introduced_in": "0.23.0",
       "what_it_is": "Classifies failures as immediate, after-reset or never; benches quota walls until their reset time and policy walls for 24h; a circuit breaker stops repeated sub-minute failures.",
       "why_it_matters": "A quota wall or flaky CLI no longer ends the run: the failure is classified, the provider is benched until reset, and the next provider receives a handoff.",
-      "use_it": "Automatic on a failed turn \u00b7 /priority shows the resolution order",
+      "use_it": "Automatic on a failed turn · /priority shows the resolution order",
       "surfaces": [
         "TUI"
       ],
@@ -146,7 +149,8 @@
       "is_new_24": false,
       "surface": [
         "TUI"
-      ]
+      ],
+      "interaction": "action"
     },
     {
       "id": "feat-persistent-claude-connection",
@@ -176,14 +180,15 @@
       "is_new_24": false,
       "surface": [
         "TUI"
-      ]
+      ],
+      "interaction": "action"
     },
     {
       "id": "feat-sessions-resume-and-git-reconciliation",
       "name": "Sessions, resume & reconciliation",
       "group": "sessions",
       "icon": "clock",
-      "summary": "Come back tomorrow \u2014 it restores the session and reports what changed.",
+      "summary": "Come back tomorrow — it restores the session and reports what changed.",
       "commands": [
         "axym -c",
         "/resume"
@@ -193,12 +198,12 @@
       "introduced_in": "0.23.0",
       "what_it_is": "Saves every finished turn as JSONL, restores the provider's own session id, and tells you what changed in the workspace since the session was last active.",
       "why_it_matters": "Coming back later is safe: the provider's own session id is restored and you are told what changed in the workspace while you were away.",
-      "use_it": "/sessions \u00b7 /resume \u00b7 /continue \u00b7 axym -c",
+      "use_it": "/sessions · /resume · /continue · axym -c",
       "surfaces": [
         "TUI"
       ],
       "limitations": "Provider-side session retention policies still apply; very old provider sessions may no longer be restorable by the CLI itself.",
-      "one_liner": "Come back tomorrow \u2014 it restores the session and reports what changed.",
+      "one_liner": "Come back tomorrow — it restores the session and reports what changed.",
       "command": "axym -c",
       "tab": "core",
       "story_chapter": 1,
@@ -207,7 +212,8 @@
       "is_new_24": false,
       "surface": [
         "TUI"
-      ]
+      ],
+      "interaction": "action"
     },
     {
       "id": "feat-self-healing-doctor",
@@ -223,7 +229,7 @@
       "introduced_in": "0.24.0",
       "what_it_is": "A non-destructive onboarding path: axym doctor detects installed agent CLIs, verifies the runtime, repairs common setup problems itself, and locally verified scar rules can block edits that already failed the same way before.",
       "why_it_matters": "Setup stays a detection step that can heal itself, and mistakes the organisation has already made once are not repeated silently.",
-      "use_it": "axym doctor \u00b7 axym doctor --mobile",
+      "use_it": "axym doctor · axym doctor --mobile",
       "surfaces": [
         "TUI"
       ],
@@ -237,7 +243,8 @@
       "is_new_24": true,
       "surface": [
         "TUI"
-      ]
+      ],
+      "interaction": "read-only"
     },
     {
       "id": "feat-multi-account-provider-slots-and-isolation",
@@ -253,8 +260,8 @@
       "maturity": "stable",
       "introduced_in": "0.23.0",
       "what_it_is": "Configure and switch between multiple accounts per provider (personal, work, sandbox) with trust-zone policies, pinned-account enforcement, per-account health and cooldown tracking, and kernel-isolated credential directories (macOS Seatbelt / Linux Landlock) with egress-proxy canary protection.",
-      "why_it_matters": "You can keep personal, client and sandbox credentials strictly separated \u2014 when one account hits a rate limit or trust-zone rule, Axym never leaks credentials across slots.",
-      "use_it": "/accounts \u00b7 axym accounts [list|add|test] \u00b7 ~/.axym/providers.json",
+      "why_it_matters": "You can keep personal, client and sandbox credentials strictly separated — when one account hits a rate limit or trust-zone rule, Axym never leaks credentials across slots.",
+      "use_it": "/accounts · axym accounts [list|add|test] · ~/.axym/providers.json",
       "surfaces": [
         "TUI"
       ],
@@ -268,7 +275,8 @@
       "is_new_24": false,
       "surface": [
         "TUI"
-      ]
+      ],
+      "interaction": "action"
     },
     {
       "id": "feat-openai-compatible-local-inference",
@@ -284,7 +292,7 @@
       "introduced_in": "0.24.0",
       "what_it_is": "Connect local or self-hosted OpenAI-compatible inference servers (Ollama, LM Studio, vLLM, llama.cpp) through the same TUI session, tool loop and Result Ledger with no cloud CLI required.",
       "why_it_matters": "Air-gapped, private or local-GPU workflows get the exact same permissions, diffing and verification harness as cloud CLIs.",
-      "use_it": "axym --provider local \u00b7 AXYM_LOCAL_BASE_URL \u00b7 AXYM_LOCAL_MODEL",
+      "use_it": "axym --provider local · AXYM_LOCAL_BASE_URL · AXYM_LOCAL_MODEL",
       "surfaces": [
         "TUI"
       ],
@@ -298,7 +306,8 @@
       "is_new_24": true,
       "surface": [
         "TUI"
-      ]
+      ],
+      "interaction": "action"
     },
     {
       "id": "feat-session-outcome-profiles",
@@ -328,7 +337,8 @@
       "is_new_24": false,
       "surface": [
         "TUI"
-      ]
+      ],
+      "interaction": "action"
     },
     {
       "id": "feat-streaming-chat-and-tool-activity",
@@ -358,7 +368,8 @@
       "is_new_24": false,
       "surface": [
         "TUI"
-      ]
+      ],
+      "interaction": "action"
     },
     {
       "id": "feat-result-ledger",
@@ -373,8 +384,8 @@
       "maturity": "stable",
       "introduced_in": "0.23.0",
       "what_it_is": "Each turn ends with an outcome banner (OK, FAIL, VER, UNV), modified files, verification checks, blockers or risks, a concise summary and contextual next actions.",
-      "why_it_matters": "A turn ends with an inspectable outcome instead of a vibe \u2014 files touched, checks run, blockers and next actions are explicit.",
-      "use_it": "Automatic at turn completion \u00b7 Ctrl+O expands detail",
+      "why_it_matters": "A turn ends with an inspectable outcome instead of a vibe — files touched, checks run, blockers and next actions are explicit.",
+      "use_it": "Automatic at turn completion · Ctrl+O expands detail",
       "surfaces": [
         "TUI"
       ],
@@ -388,14 +399,15 @@
       "is_new_24": false,
       "surface": [
         "TUI"
-      ]
+      ],
+      "interaction": "action"
     },
     {
       "id": "feat-markdown-and-syntax-highlighting",
       "name": "Markdown & syntax highlighting",
       "group": "chat",
       "icon": "book",
-      "summary": "Answers render as documents and code as code \u2014 no external dependency.",
+      "summary": "Answers render as documents and code as code — no external dependency.",
       "commands": [
         "Automatic"
       ],
@@ -409,7 +421,7 @@
         "TUI"
       ],
       "limitations": "Very long fenced blocks collapse for scroll performance; expand with Ctrl+O.",
-      "one_liner": "Answers render as documents and code as code \u2014 no external dependency.",
+      "one_liner": "Answers render as documents and code as code — no external dependency.",
       "command": "Automatic",
       "tab": "core",
       "story_chapter": 1,
@@ -418,14 +430,15 @@
       "is_new_24": false,
       "surface": [
         "TUI"
-      ]
+      ],
+      "interaction": "action"
     },
     {
       "id": "feat-message-queueing",
       "name": "Message queueing",
       "group": "chat",
       "icon": "command",
-      "summary": "Keep typing while it works \u2014 instructions drain in order, never lost.",
+      "summary": "Keep typing while it works — instructions drain in order, never lost.",
       "commands": [
         "Type ahead"
       ],
@@ -439,7 +452,7 @@
         "TUI"
       ],
       "limitations": "Governed workstreams deliberately refuse submission while a run is busy instead of queueing behind it.",
-      "one_liner": "Keep typing while it works \u2014 instructions drain in order, never lost.",
+      "one_liner": "Keep typing while it works — instructions drain in order, never lost.",
       "command": "Type ahead",
       "tab": "core",
       "story_chapter": 2,
@@ -448,7 +461,8 @@
       "is_new_24": false,
       "surface": [
         "TUI"
-      ]
+      ],
+      "interaction": "action"
     },
     {
       "id": "feat-transcript-search-and-turn-jump",
@@ -465,7 +479,7 @@
       "introduced_in": "0.23.0",
       "what_it_is": "Search the current session, open a scrollable hit preview, or jump directly to an earlier conversational turn.",
       "why_it_matters": "Long sessions stay navigable: find a decision by text and jump straight back to the turn where it was made.",
-      "use_it": "Ctrl+F \u00b7 /find \u00b7 /turns",
+      "use_it": "Ctrl+F · /find · /turns",
       "surfaces": [
         "TUI"
       ],
@@ -479,7 +493,8 @@
       "is_new_24": false,
       "surface": [
         "TUI"
-      ]
+      ],
+      "interaction": "action"
     },
     {
       "id": "feat-copy-and-export",
@@ -496,7 +511,7 @@
       "introduced_in": "0.23.0",
       "what_it_is": "Copy the latest or an earlier response to the system clipboard, or save the full transcript as markdown.",
       "why_it_matters": "Results move into a note, ticket or PR without retyping, and the whole transcript can be kept as markdown.",
-      "use_it": "/copy \u00b7 /export",
+      "use_it": "/copy · /export",
       "surfaces": [
         "TUI"
       ],
@@ -510,7 +525,8 @@
       "is_new_24": false,
       "surface": [
         "TUI"
-      ]
+      ],
+      "interaction": "action"
     },
     {
       "id": "feat-calm-status",
@@ -540,14 +556,15 @@
       "is_new_24": true,
       "surface": [
         "TUI"
-      ]
+      ],
+      "interaction": "action"
     },
     {
       "id": "feat-multi-line-composer-with-readline-keys",
       "name": "Multi-line composer",
       "group": "editor",
       "icon": "terminal",
-      "summary": "Readline keys your fingers already know \u2014 motion, kill/yank, undo.",
+      "summary": "Readline keys your fingers already know — motion, kill/yank, undo.",
       "commands": [
         "Ctrl+A/E/U/K/W"
       ],
@@ -556,12 +573,12 @@
       "introduced_in": "0.23.0",
       "what_it_is": "Cursor motion, word jump, kill/yank, undo, history navigation and a hinted footer work across single-line and multi-line input.",
       "why_it_matters": "The composer behaves like an editor, so long prompts and pasted context are comfortable to shape in a terminal.",
-      "use_it": "Shift+Enter or Ctrl+J for a newline \u00b7 Ctrl+A/E/U/K/W for editing",
+      "use_it": "Shift+Enter or Ctrl+J for a newline · Ctrl+A/E/U/K/W for editing",
       "surfaces": [
         "TUI"
       ],
       "limitations": "Key handling follows standard readline conventions; terminal-specific key reporting gaps may remap a few chords.",
-      "one_liner": "Readline keys your fingers already know \u2014 motion, kill/yank, undo.",
+      "one_liner": "Readline keys your fingers already know — motion, kill/yank, undo.",
       "command": "Ctrl+A/E/U/K/W",
       "tab": "core",
       "story_chapter": 1,
@@ -570,7 +587,8 @@
       "is_new_24": false,
       "surface": [
         "TUI"
-      ]
+      ],
+      "interaction": "action"
     },
     {
       "id": "feat-vim-mode-and-external-editor",
@@ -587,7 +605,7 @@
       "introduced_in": "0.23.0",
       "what_it_is": "Persistent Vim keybindings for the prompt, or open the current prompt in your own $VISUAL/$EDITOR.",
       "why_it_matters": "Your existing editing muscle memory works in the prompt, and $EDITOR handles anything you would rather write in a full editor.",
-      "use_it": "/vim \u00b7 Ctrl+G",
+      "use_it": "/vim · Ctrl+G",
       "surfaces": [
         "TUI"
       ],
@@ -601,14 +619,15 @@
       "is_new_24": false,
       "surface": [
         "TUI"
-      ]
+      ],
+      "interaction": "action"
     },
     {
       "id": "feat--file-completion",
       "name": "@file completion",
       "group": "editor",
       "icon": "file-check",
-      "summary": "Attach any file with a fuzzy @ mention \u2014 a few keystrokes, not a path.",
+      "summary": "Attach any file with a fuzzy @ mention — a few keystrokes, not a path.",
       "commands": [
         "@src/app"
       ],
@@ -622,7 +641,7 @@
         "TUI"
       ],
       "limitations": "Outside git, the directory walk is deliberately bounded; very large untracked trees may need an explicit path.",
-      "one_liner": "Attach any file with a fuzzy @ mention \u2014 a few keystrokes, not a path.",
+      "one_liner": "Attach any file with a fuzzy @ mention — a few keystrokes, not a path.",
       "command": "@src/app",
       "tab": "core",
       "story_chapter": 1,
@@ -631,14 +650,15 @@
       "is_new_24": false,
       "surface": [
         "TUI"
-      ]
+      ],
+      "interaction": "action"
     },
     {
       "id": "feat-prompt-history-and-reverse-search",
       "name": "Prompt history & reverse search",
       "group": "editor",
       "icon": "clock",
-      "summary": "Your last 500 prompts, searchable \u2014 good prompts stay reusable.",
+      "summary": "Your last 500 prompts, searchable — good prompts stay reusable.",
       "commands": [
         "Up/Down",
         "Ctrl+R"
@@ -648,12 +668,12 @@
       "introduced_in": "0.23.0",
       "what_it_is": "Keeps the last 500 prompts and offers bash-style reverse search over them.",
       "why_it_matters": "Useful prompts stay reusable; reverse search finds them without scrolling the transcript.",
-      "use_it": "Up/Down \u00b7 Ctrl+R",
+      "use_it": "Up/Down · Ctrl+R",
       "surfaces": [
         "TUI"
       ],
       "limitations": "History is local to your machine and capped at the last 500 prompts.",
-      "one_liner": "Your last 500 prompts, searchable \u2014 good prompts stay reusable.",
+      "one_liner": "Your last 500 prompts, searchable — good prompts stay reusable.",
       "command": "Up/Down",
       "tab": "core",
       "story_chapter": 1,
@@ -662,7 +682,8 @@
       "is_new_24": false,
       "surface": [
         "TUI"
-      ]
+      ],
+      "interaction": "action"
     },
     {
       "id": "feat-paste-formatting-and-image-attachments",
@@ -679,7 +700,7 @@
       "introduced_in": "0.23.0",
       "what_it_is": "Formats large pasted text into a collapsible prompt, and attaches screenshots or image files as [Image #n] inputs.",
       "why_it_matters": "Large pastes and screenshots become structured inputs the provider can actually use, rather than a wall of text.",
-      "use_it": "Ctrl+Shift+F \u00b7 Ctrl+V \u00b7 Ctrl+I \u00b7 Ctrl+Shift+S",
+      "use_it": "Ctrl+Shift+F · Ctrl+V · Ctrl+I · Ctrl+Shift+S",
       "surfaces": [
         "TUI"
       ],
@@ -693,7 +714,8 @@
       "is_new_24": false,
       "surface": [
         "TUI"
-      ]
+      ],
+      "interaction": "action"
     },
     {
       "id": "feat-plan-ask-edit-and-auto-modes",
@@ -710,7 +732,7 @@
       "introduced_in": "0.23.0",
       "what_it_is": "Plan is read-only, Ask never edits, Edit auto-accepts file edits, and Auto bypasses permission prompts; each maps to the provider's native permission mode.",
       "why_it_matters": "You choose how much authority the agent has for this task with a visible mode, not an implicit trust decision.",
-      "use_it": "Shift+Tab \u00b7 /mode plan|ask|edit|auto",
+      "use_it": "Shift+Tab · /mode plan|ask|edit|auto",
       "surfaces": [
         "TUI"
       ],
@@ -724,7 +746,8 @@
       "is_new_24": false,
       "surface": [
         "TUI"
-      ]
+      ],
+      "interaction": "action"
     },
     {
       "id": "feat-inline-permission-gate",
@@ -740,7 +763,7 @@
       "introduced_in": "0.23.0",
       "what_it_is": "Permission-requiring tool calls are relayed to the TUI and answered there: allow or deny with the real command or path shown. Gate errors and interrupts deny by default.",
       "why_it_matters": "Dangerous commands are decided where you are, with the real command shown; errors and interrupts deny by default.",
-      "use_it": "Answer y or n when a gate appears \u00b7 AXYM_TUI_NO_RELAY=1 opts out",
+      "use_it": "Answer y or n when a gate appears · AXYM_TUI_NO_RELAY=1 opts out",
       "surfaces": [
         "TUI"
       ],
@@ -754,7 +777,8 @@
       "is_new_24": false,
       "surface": [
         "TUI"
-      ]
+      ],
+      "interaction": "action"
     },
     {
       "id": "feat-always-allow-command-list",
@@ -770,11 +794,11 @@
       "introduced_in": "0.23.0",
       "what_it_is": "Review or clear exact commands you have chosen to always allow, so repeated safe commands stop asking.",
       "why_it_matters": "Repeated safe commands stop interrupting you, while the list stays reviewable and exact instead of becoming a blanket bypass.",
-      "use_it": "/permissions \u00b7 /permissions clear",
+      "use_it": "/permissions · /permissions clear",
       "surfaces": [
         "TUI"
       ],
-      "limitations": "Matches are exact strings, not globs \u2014 a changed command asks again.",
+      "limitations": "Matches are exact strings, not globs — a changed command asks again.",
       "one_liner": "Pre-approve exact commands you trust; everything else still asks.",
       "command": "/permissions",
       "tab": "security",
@@ -784,14 +808,15 @@
       "is_new_24": false,
       "surface": [
         "TUI"
-      ]
+      ],
+      "interaction": "action"
     },
     {
       "id": "feat-explicit-yolo-mode",
       "name": "Explicit YOLO mode",
       "group": "modes",
       "icon": "alert",
-      "summary": "Full autonomy exists \u2014 you must ask for it by name.",
+      "summary": "Full autonomy exists — you must ask for it by name.",
       "commands": [
         "axym --yolo"
       ],
@@ -805,7 +830,7 @@
         "TUI"
       ],
       "limitations": "Not recommended outside disposable sandboxes; governed runtime gates still apply.",
-      "one_liner": "Full autonomy exists \u2014 you must ask for it by name.",
+      "one_liner": "Full autonomy exists — you must ask for it by name.",
       "command": "axym --yolo",
       "tab": "security",
       "story_chapter": 1,
@@ -814,7 +839,8 @@
       "is_new_24": false,
       "surface": [
         "TUI"
-      ]
+      ],
+      "interaction": "action"
     },
     {
       "id": "feat-crash-safe-terminal-handling",
@@ -844,30 +870,31 @@
       "is_new_24": false,
       "surface": [
         "TUI"
-      ]
+      ],
+      "interaction": "action"
     },
     {
       "id": "feat-anti-hang-guard",
       "name": "Anti-hang guard",
       "group": "modes",
       "icon": "shield",
-      "summary": "A hung tool call is classified, drained and escalated \u2014 it can never wedge the session.",
+      "summary": "A hung tool call is classified, drained and escalated — it can never wedge the session.",
       "commands": [
         "Automatic"
       ],
       "search": "anti-hang guard calm-ux hung tool prompt killer lock classifier orphan drain stall escalation circuit breaker linucb cost router failover",
       "maturity": "stable",
       "introduced_in": "0.24.0",
-      "problem": "Silent hangs and runaway retry loops burn tokens and terminal patience \u2014 the session looks alive while nothing progresses.",
-      "what_it_is": "The Calm-UX layer: tool calls run in a non-interactive command environment with a prompt killer, a lock classifier, an orphan drain and verified-idle process-group escalation, surfacing as a typed ToolStallError instead of a silent hang \u2014 alongside an identical-failure circuit breaker and, on the daemon, LinUCB cost/failover routing that moves work off a stalling provider.",
-      "why_it_matters": "A hung tool call is classified, drained and escalated \u2014 it can never wedge the session, loop on the same failure, or burn quota on a provider that stopped answering.",
-      "use_it": "Automatic \u00b7 pair with AXYM_AUTO_ROUTE=cost on axym serve for cost-aware failover",
+      "problem": "Silent hangs and runaway retry loops burn tokens and terminal patience — the session looks alive while nothing progresses.",
+      "what_it_is": "The Calm-UX layer: tool calls run in a non-interactive command environment with a prompt killer, a lock classifier, an orphan drain and verified-idle process-group escalation, surfacing as a typed ToolStallError instead of a silent hang — alongside an identical-failure circuit breaker and, on the daemon, LinUCB cost/failover routing that moves work off a stalling provider.",
+      "why_it_matters": "A hung tool call is classified, drained and escalated — it can never wedge the session, loop on the same failure, or burn quota on a provider that stopped answering.",
+      "use_it": "Automatic · pair with AXYM_AUTO_ROUTE=cost on axym serve for cost-aware failover",
       "surfaces": [
         "TUI",
         "Desktop"
       ],
       "limitations": "Cost routing (LinUCB + economic governor) needs the axym serve daemon; in a plain TUI session the anti-hang and circuit-breaker guards apply but routing decisions stay manual.",
-      "one_liner": "A hung tool call is classified, drained and escalated \u2014 it can never wedge the session.",
+      "one_liner": "A hung tool call is classified, drained and escalated — it can never wedge the session.",
       "command": "Automatic",
       "tab": "security",
       "story_chapter": 3,
@@ -879,7 +906,8 @@
         "Desktop"
       ],
       "title": "Anti-hang guard",
-      "user_problem": "Silent hangs and runaway retry loops burn tokens and terminal patience \u2014 the session looks alive while nothing progresses."
+      "user_problem": "Silent hangs and runaway retry loops burn tokens and terminal patience — the session looks alive while nothing progresses.",
+      "interaction": "action"
     },
     {
       "id": "feat-failure-circuit-breaker",
@@ -909,7 +937,8 @@
       "is_new_24": true,
       "surface": [
         "TUI"
-      ]
+      ],
+      "interaction": "action"
     },
     {
       "id": "feat-adaptive-workspaces",
@@ -924,7 +953,7 @@
       "maturity": "stable",
       "introduced_in": "0.23.0",
       "what_it_is": "Switch the session between explore, execute, investigate, review and approval modes so the header, hints and available actions match the job.",
-      "why_it_matters": "The interface matches the job \u2014 exploring, implementing, investigating, reviewing or approving \u2014 so the relevant actions are near at hand.",
+      "why_it_matters": "The interface matches the job — exploring, implementing, investigating, reviewing or approving — so the relevant actions are near at hand.",
       "use_it": "/workspace explore|execute|investigate|review|approval",
       "surfaces": [
         "TUI"
@@ -939,14 +968,15 @@
       "is_new_24": false,
       "surface": [
         "TUI"
-      ]
+      ],
+      "interaction": "action"
     },
     {
       "id": "feat-pipeline-view",
       "name": "Pipeline view",
       "group": "workspaces",
       "icon": "layers",
-      "summary": "A run, stage by stage with its files and checks \u2014 not one green checkmark.",
+      "summary": "A run, stage by stage with its files and checks — not one green checkmark.",
       "commands": [
         "/pipeline [run-id]"
       ],
@@ -961,7 +991,7 @@
         "Desktop"
       ],
       "limitations": "Runtime-backed: needs a connected axym-runtime daemon.",
-      "one_liner": "A run, stage by stage with its files and checks \u2014 not one green checkmark.",
+      "one_liner": "A run, stage by stage with its files and checks — not one green checkmark.",
       "command": "/pipeline [run-id]",
       "tab": "core",
       "story_chapter": 1,
@@ -971,7 +1001,8 @@
       "surface": [
         "TUI",
         "Desktop"
-      ]
+      ],
+      "interaction": "action"
     },
     {
       "id": "feat-execution-graph",
@@ -1003,7 +1034,8 @@
       "surface": [
         "TUI",
         "Desktop"
-      ]
+      ],
+      "interaction": "action"
     },
     {
       "id": "feat-evidence-browser",
@@ -1035,7 +1067,8 @@
       "surface": [
         "TUI",
         "Desktop"
-      ]
+      ],
+      "interaction": "action"
     },
     {
       "id": "feat-health-intelligence-and-observatory",
@@ -1052,7 +1085,7 @@
       "introduced_in": "0.23.0",
       "what_it_is": "Read the daemon self-report and provider cooldowns, the decision ledger with estimates and measured outcomes, and active skills with evaluation candidates.",
       "why_it_matters": "Runtime health, measured routing decisions and active skills are readable without leaving the terminal.",
-      "use_it": "/health \u00b7 /intel \u00b7 /observatory",
+      "use_it": "/health · /intel · /observatory",
       "surfaces": [
         "TUI",
         "Desktop"
@@ -1068,7 +1101,8 @@
       "surface": [
         "TUI",
         "Desktop"
-      ]
+      ],
+      "interaction": "action"
     },
     {
       "id": "feat-handover-and-work-passport",
@@ -1085,7 +1119,7 @@
       "introduced_in": "0.23.0",
       "what_it_is": "See session state, unresolved tasks and uncommitted work, or show and export the durable passport (product brief, acceptance criteria, execution truth, recovery context).",
       "why_it_matters": "The next session or person receives the brief, criteria, execution truth and recovery context instead of a blank chat.",
-      "use_it": "/handover \u00b7 /passport",
+      "use_it": "/handover · /passport",
       "surfaces": [
         "TUI"
       ],
@@ -1099,14 +1133,15 @@
       "is_new_24": false,
       "surface": [
         "TUI"
-      ]
+      ],
+      "interaction": "action"
     },
     {
       "id": "feat-settings-themes-and-density",
       "name": "Settings, themes & density",
       "group": "workspaces",
       "icon": "sliders",
-      "summary": "Graphite, classic or contrast \u2014 comfort settings persist.",
+      "summary": "Graphite, classic or contrast — comfort settings persist.",
       "commands": [
         "/theme graphite"
       ],
@@ -1115,12 +1150,12 @@
       "introduced_in": "0.23.0",
       "what_it_is": "Toggle Vim editing, verbose tool output and a compact header, or switch between graphite, classic and high-contrast themes.",
       "why_it_matters": "Comfort settings persist, so the terminal fits your screen and reading preference across sessions.",
-      "use_it": "/settings \u00b7 /theme graphite|classic|contrast",
+      "use_it": "/settings · /theme graphite|classic|contrast",
       "surfaces": [
         "TUI"
       ],
       "limitations": "Themes affect the TUI only; each surface keeps its own appearance settings.",
-      "one_liner": "Graphite, classic or contrast \u2014 comfort settings persist.",
+      "one_liner": "Graphite, classic or contrast — comfort settings persist.",
       "command": "/theme graphite",
       "tab": "security",
       "story_chapter": 1,
@@ -1129,14 +1164,15 @@
       "is_new_24": false,
       "surface": [
         "TUI"
-      ]
+      ],
+      "interaction": "action"
     },
     {
       "id": "feat-mux-pane-adapters",
       "name": "Real mux pane adapters",
       "group": "workspaces",
       "icon": "monitor",
-      "summary": "Live panes in tmux, zellij and wezterm \u2014 argv-safe launchers, kill-before-close.",
+      "summary": "Live panes in tmux, zellij and wezterm — argv-safe launchers, kill-before-close.",
       "commands": [
         "--mux tmux|zellij|wezterm"
       ],
@@ -1145,12 +1181,12 @@
       "introduced_in": "0.24.0",
       "what_it_is": "A mux viewer contract with a strict pane-ID sanitizer and prober, argv-safe launchers for tmux, zellij and wezterm (psmux runs through the tmux adapter), and a tiled wave layout manager with manual close and kill-before-close semantics (ADR-0018).",
       "why_it_matters": "Runs can drive real terminal panes in the multiplexer you already use, without unsafe argument handling or orphaned processes.",
-      "use_it": "/runs start --mux tmux|zellij|wezterm \u00b7 axym-pane-exec",
+      "use_it": "/runs start --mux tmux|zellij|wezterm · axym-pane-exec",
       "surfaces": [
         "TUI"
       ],
       "limitations": "Requires the named multiplexer installed; without one, runs stay in the TUI's own layout.",
-      "one_liner": "Live panes in tmux, zellij and wezterm \u2014 argv-safe launchers, kill-before-close.",
+      "one_liner": "Live panes in tmux, zellij and wezterm — argv-safe launchers, kill-before-close.",
       "command": "/runs start --mux tmux",
       "tab": "parallel",
       "story_chapter": 2,
@@ -1159,7 +1195,8 @@
       "is_new_24": true,
       "surface": [
         "TUI"
-      ]
+      ],
+      "interaction": "action"
     },
     {
       "id": "feat-blast-radius-and-root-cause-investigation",
@@ -1176,7 +1213,7 @@
       "introduced_in": "0.23.0",
       "what_it_is": "Inspect changed symbols, their callers and compiler diagnostics before approving edits, or run structured failure investigations over execution traces and logs.",
       "why_it_matters": "You see the downstream impact of an edit or the root cause of a failure before committing.",
-      "use_it": "/blast \u00b7 /investigate",
+      "use_it": "/blast · /investigate",
       "surfaces": [
         "TUI"
       ],
@@ -1190,7 +1227,8 @@
       "is_new_24": false,
       "surface": [
         "TUI"
-      ]
+      ],
+      "interaction": "action"
     },
     {
       "id": "feat-agent-activity-inspector-and-receipts",
@@ -1207,7 +1245,7 @@
       "introduced_in": "0.23.0",
       "what_it_is": "Inspect live tool and file transparency (NOW, FILES, SAFETY, OUTCOME, WHY), per-turn file audit records, and harness-authored evidence receipts with verification checksums.",
       "why_it_matters": "Every file read, write and shell touch is auditable with a verifiable receipt.",
-      "use_it": "/activity \u00b7 /footprint \u00b7 /receipt \u00b7 /files",
+      "use_it": "/activity · /footprint · /receipt · /files",
       "surfaces": [
         "TUI"
       ],
@@ -1221,7 +1259,8 @@
       "is_new_24": false,
       "surface": [
         "TUI"
-      ]
+      ],
+      "interaction": "action"
     },
     {
       "id": "tui-code-intelligence",
@@ -1237,8 +1276,8 @@
       "maturity": "stable",
       "introduced_in": "0.24.0",
       "what_it_is": "The inspection family: /investigate for focused failure analysis, /blast for change impact, /proof for offline evidence verification and /scars for the organisation's recorded rules.",
-      "why_it_matters": "You can answer what broke, what else it touches, and whether the claim is provable \u2014 before you approve or roll back.",
-      "use_it": "/investigate \u00b7 /blast \u00b7 /proof \u00b7 /scars",
+      "why_it_matters": "You can answer what broke, what else it touches, and whether the claim is provable — before you approve or roll back.",
+      "use_it": "/investigate · /blast · /proof · /scars",
       "surfaces": [
         "TUI"
       ],
@@ -1252,7 +1291,8 @@
       "is_new_24": true,
       "surface": [
         "TUI"
-      ]
+      ],
+      "interaction": "action"
     },
     {
       "id": "feat-code-review-and-qa",
@@ -1269,7 +1309,7 @@
       "introduced_in": "0.23.0",
       "what_it_is": "Runs a code-quality pass for hidden assumptions, simplicity, surgical diffs, edge cases and test completeness, with file and line references.",
       "why_it_matters": "A second pass finds hidden assumptions and weak tests before they reach your branch, with file and line references.",
-      "use_it": "/review [goal] \u00b7 /qa [goal]",
+      "use_it": "/review [goal] · /qa [goal]",
       "surfaces": [
         "TUI"
       ],
@@ -1283,7 +1323,8 @@
       "is_new_24": false,
       "surface": [
         "TUI"
-      ]
+      ],
+      "interaction": "action"
     },
     {
       "id": "feat-security-review",
@@ -1298,15 +1339,15 @@
       "search": "security threat model audit vulnerabilities remediation evidence masvs web check posture scan store preflight",
       "maturity": "stable",
       "introduced_in": "0.23.0",
-      "problem": "\"Is this safe?\" usually gets a vibe-answer \u2014 you need threat modelling with cited evidence, and mobile work needs a store-grade pass, not a promise.",
+      "problem": "\"Is this safe?\" usually gets a vibe-answer — you need threat modelling with cited evidence, and mobile work needs a store-grade pass, not a promise.",
       "what_it_is": "Threat-models the target, reviews code and configuration with captured evidence, and returns a prioritized remediation plan. On mobile targets, /security --masvs adds an OWASP MASVS-aligned pass and a store preflight gate runs before submission.",
       "why_it_matters": "Evidence-cited findings turn \"is this safe?\" into a prioritized, reviewable list, and store submission is gated rather than hoped for.",
-      "use_it": "/security [goal] \u00b7 /audit \u00b7 /security --masvs",
+      "use_it": "/security [goal] · /audit · /security --masvs",
       "surfaces": [
         "TUI",
         "Mobile"
       ],
-      "limitations": "Web posture scanning runs against URLs you point it at from your machine; MASVS depth on real devices depends on the device bridge connection (T-050 hardware journey partial \u2014 see the device bridge entry).",
+      "limitations": "Web posture scanning runs against URLs you point it at from your machine; MASVS depth on real devices depends on the device bridge connection (T-050 hardware journey partial — see the device bridge entry).",
       "one_liner": "Threat modelling with evidence-cited findings and a remediation plan.",
       "command": "/security",
       "tab": "security",
@@ -1317,7 +1358,8 @@
       "surface": [
         "TUI",
         "Mobile"
-      ]
+      ],
+      "interaction": "action"
     },
     {
       "id": "feat-background-test-runner",
@@ -1347,14 +1389,15 @@
       "is_new_24": false,
       "surface": [
         "TUI"
-      ]
+      ],
+      "interaction": "action"
     },
     {
       "id": "feat-diff-pull-undo-and-bisect",
       "name": "Diff, pull, undo & bisect",
       "group": "verification",
       "icon": "git-branch",
-      "summary": "Every change visible and reversible \u2014 down to binary-searching a regression.",
+      "summary": "Every change visible and reversible — down to binary-searching a regression.",
       "commands": [
         "/diff",
         "/undo",
@@ -1365,12 +1408,12 @@
       "introduced_in": "0.23.0",
       "what_it_is": "Inspect uncommitted changes with interactive hunk review, pull the remote tracking branch, shelve work into a reversible stash, or binary-search checkpoints for the turn that introduced a regression.",
       "why_it_matters": "Edits are reversible and reviewable hunk by hunk: inspect changes, pull updates, undo a turn, or binary-search checkpoints to find the regression.",
-      "use_it": "/diff \u00b7 /pull \u00b7 /undo \u00b7 /bisect",
+      "use_it": "/diff · /pull · /undo · /bisect",
       "surfaces": [
         "TUI"
       ],
       "limitations": "Undo covers Axym-recorded turns; manual edits between turns are outside its checkpoints.",
-      "one_liner": "Every change visible and reversible \u2014 down to binary-searching a regression.",
+      "one_liner": "Every change visible and reversible — down to binary-searching a regression.",
       "command": "/diff",
       "tab": "core",
       "story_chapter": 1,
@@ -1379,7 +1422,8 @@
       "is_new_24": false,
       "surface": [
         "TUI"
-      ]
+      ],
+      "interaction": "action"
     },
     {
       "id": "feat-reusable-workflows",
@@ -1395,7 +1439,7 @@
       "introduced_in": "0.23.0",
       "what_it_is": "Define a named sequence of prompts once, then replay it on any provider. Four starter workflows cover engineering, product discovery, security review and QA.",
       "why_it_matters": "A sequence that worked once becomes a repeatable procedure you can run on any provider.",
-      "use_it": "/workflow new|run|save|edit|delete|list \u00b7 /workflows",
+      "use_it": "/workflow new|run|save|edit|delete|list · /workflows",
       "surfaces": [
         "TUI"
       ],
@@ -1409,14 +1453,15 @@
       "is_new_24": false,
       "surface": [
         "TUI"
-      ]
+      ],
+      "interaction": "action"
     },
     {
       "id": "feat-project-setup",
       "name": "Project setup",
       "group": "verification",
       "icon": "download",
-      "summary": "One command wires a project into Axym's conventions \u2014 never overwriting.",
+      "summary": "One command wires a project into Axym's conventions — never overwriting.",
       "commands": [
         "/init"
       ],
@@ -1431,7 +1476,7 @@
         "Desktop"
       ],
       "limitations": "Refuses to overwrite; existing configuration always wins.",
-      "one_liner": "One command wires a project into Axym's conventions \u2014 never overwriting.",
+      "one_liner": "One command wires a project into Axym's conventions — never overwriting.",
       "command": "/init",
       "tab": "core",
       "story_chapter": 1,
@@ -1441,14 +1486,15 @@
       "surface": [
         "TUI",
         "Desktop"
-      ]
+      ],
+      "interaction": "action"
     },
     {
       "id": "feat-proof-carrying-races-and-offline-verification",
       "name": "Proof-carrying races & scars",
       "group": "verification",
       "icon": "shield",
-      "summary": "Lock a failing invariant, race solutions in worktrees and verify signed RED\u2192GREEN proofs.",
+      "summary": "Lock a failing invariant, race solutions in worktrees and verify signed RED→GREEN proofs.",
       "commands": [
         "/race",
         "/proof",
@@ -1460,14 +1506,14 @@
       "maturity": "stable",
       "introduced_in": "0.24.0",
       "problem": "\"Tests passed\" claims are unverifiable after the fact, and speculative work has no way to prove it exercised a real failing baseline.",
-      "what_it_is": "Lock a failing test invariant on HEAD, race candidate implementations in isolated worktrees, verify non-vacuous RED\u2192GREEN proofs with Ed25519 signatures, and enforce organization scar rules that block recurring mistakes. Speculative shadow evidence runs verification while approval gates hold, and offline replay (axym bench --reproduce, the T-048 cassette path) re-checks recorded runs without live CLIs.",
-      "why_it_matters": "Fixes are backed by cryptographic proof against a real failing baseline \u2014 never a vacuous pass \u2014 and recorded runs can be re-verified offline.",
-      "use_it": "/race \u00b7 /proof \u00b7 /scars \u00b7 axym solve \u00b7 axym verify-proof \u00b7 axym bench --reproduce",
+      "what_it_is": "Lock a failing test invariant on HEAD, race candidate implementations in isolated worktrees, verify non-vacuous RED→GREEN proofs with Ed25519 signatures, and enforce organization scar rules that block recurring mistakes. Speculative shadow evidence runs verification while approval gates hold, and offline replay (axym bench --reproduce, the T-048 cassette path) re-checks recorded runs without live CLIs.",
+      "why_it_matters": "Fixes are backed by cryptographic proof against a real failing baseline — never a vacuous pass — and recorded runs can be re-verified offline.",
+      "use_it": "/race · /proof · /scars · axym solve · axym verify-proof · axym bench --reproduce",
       "surfaces": [
         "TUI"
       ],
-      "limitations": "Race worktree brackets need git; offline replay covers recorded cassette runs only \u2014 it cannot conjure evidence for turns that were never recorded.",
-      "one_liner": "Lock a failing invariant, race solutions in worktrees and verify signed RED\u2192GREEN proofs.",
+      "limitations": "Race worktree brackets need git; offline replay covers recorded cassette runs only — it cannot conjure evidence for turns that were never recorded.",
+      "one_liner": "Lock a failing invariant, race solutions in worktrees and verify signed RED→GREEN proofs.",
       "command": "/race",
       "tab": "core",
       "story_chapter": 5,
@@ -1476,7 +1522,8 @@
       "is_new_24": true,
       "surface": [
         "TUI"
-      ]
+      ],
+      "interaction": "action"
     },
     {
       "id": "tui-flow-os",
@@ -1494,8 +1541,8 @@
       "introduced_in": "0.24.0",
       "problem": "Trusted multi-step procedures live in people's heads or in fragile shell scripts, with no bound on cost, outputs or resume behaviour.",
       "what_it_is": "/flow [list|run|resume|status|inspect|capture] runs workflows stored under .axym/workflows. They compile to least-privilege lockfiles with safe-output caps, execute in DAG order under turn, cost and wall-clock limits, resume durably, and capture the session for inspection.",
-      "why_it_matters": "A procedure you trust becomes a bounded, reviewable unit of work instead of a prompt you hope behaves \u2014 with role starter packs and signed organisation packs.",
-      "use_it": "/flow list \u00b7 /flow run <name> \u00b7 /flow resume \u00b7 axym flow",
+      "why_it_matters": "A procedure you trust becomes a bounded, reviewable unit of work instead of a prompt you hope behaves — with role starter packs and signed organisation packs.",
+      "use_it": "/flow list · /flow run <name> · /flow resume · axym flow",
       "surfaces": [
         "TUI"
       ],
@@ -1511,14 +1558,15 @@
         "TUI"
       ],
       "title": "Declarative Flow OS",
-      "user_problem": "Trusted multi-step procedures live in people's heads or in fragile shell scripts, with no bound on cost, outputs or resume behaviour."
+      "user_problem": "Trusted multi-step procedures live in people's heads or in fragile shell scripts, with no bound on cost, outputs or resume behaviour.",
+      "interaction": "action"
     },
     {
       "id": "feat-bundled-skills",
       "name": "Bundled skills",
       "group": "skills",
       "icon": "sparkles",
-      "summary": "Four expert personas ship inside the binary \u2014 product, eng, QA and reverse engineering.",
+      "summary": "Four expert personas ship inside the binary — product, eng, QA and reverse engineering.",
       "commands": [
         "/po",
         "/aei"
@@ -1528,13 +1576,13 @@
       "introduced_in": "0.23.0",
       "what_it_is": "Product-Owner Intelligence, Axym Engineering Intelligence, reverse engineering and break-it QA ship inside the binary and work in any project.",
       "why_it_matters": "Four experts ship inside the binary, so product, engineering, QA and reverse-engineering work is available in every project.",
-      "use_it": "/skills \u00b7 /skill <name> [task] \u00b7 /po \u00b7 /aei",
+      "use_it": "/skills · /skill <name> [task] · /po · /aei",
       "surfaces": [
         "TUI",
         "Desktop"
       ],
       "limitations": "Installed same-name skills take precedence over bundled ones.",
-      "one_liner": "Four expert personas ship inside the binary \u2014 product, eng, QA and reverse engineering.",
+      "one_liner": "Four expert personas ship inside the binary — product, eng, QA and reverse engineering.",
       "command": "/po",
       "tab": "core",
       "story_chapter": 1,
@@ -1544,14 +1592,15 @@
       "surface": [
         "TUI",
         "Desktop"
-      ]
+      ],
+      "interaction": "action"
     },
     {
       "id": "feat-project-and-user-skills",
       "name": "Project & user skills",
       "group": "skills",
       "icon": "book",
-      "summary": "Your SKILL.md files behave like built-ins \u2014 project copies win collisions.",
+      "summary": "Your SKILL.md files behave like built-ins — project copies win collisions.",
       "commands": [
         "/skills"
       ],
@@ -1560,13 +1609,13 @@
       "introduced_in": "0.23.0",
       "what_it_is": "Discovers SKILL.md definitions from .agents, .claude, .codex and compatible project or user folders, with mode support.",
       "why_it_matters": "Your team's SKILL.md files work like built-ins, and project copies win when names collide.",
-      "use_it": "/skills \u00b7 /skill <name> [task]",
+      "use_it": "/skills · /skill <name> [task]",
       "surfaces": [
         "TUI",
         "Desktop"
       ],
       "limitations": "Skill format follows SKILL.md conventions; undeclared modes error instead of silently falling back.",
-      "one_liner": "Your SKILL.md files behave like built-ins \u2014 project copies win collisions.",
+      "one_liner": "Your SKILL.md files behave like built-ins — project copies win collisions.",
       "command": "/skills",
       "tab": "core",
       "story_chapter": 1,
@@ -1576,7 +1625,8 @@
       "surface": [
         "TUI",
         "Desktop"
-      ]
+      ],
+      "interaction": "action"
     },
     {
       "id": "feat-slash-command-plugins",
@@ -1591,7 +1641,7 @@
       "maturity": "stable",
       "introduced_in": "0.23.0",
       "what_it_is": "External modules can register narrow slash commands; built-in commands always win.",
-      "why_it_matters": "Narrow extensions add commands without taking over views, keybindings or state \u2014 and built-in commands always win.",
+      "why_it_matters": "Narrow extensions add commands without taking over views, keybindings or state — and built-in commands always win.",
       "use_it": "See the plugin API in the TUI docs",
       "surfaces": [
         "TUI"
@@ -1606,7 +1656,8 @@
       "is_new_24": false,
       "surface": [
         "TUI"
-      ]
+      ],
+      "interaction": "action"
     },
     {
       "id": "feat-project-configuration",
@@ -1638,7 +1689,8 @@
       "surface": [
         "TUI",
         "Desktop"
-      ]
+      ],
+      "interaction": "action"
     },
     {
       "id": "feat-plugin-trust-and-lifecycle",
@@ -1655,7 +1707,7 @@
       "introduced_in": "0.24.0",
       "what_it_is": "Scaffold, validate, trust and list repo-local verifier and command plugins with fail-closed treeSha256 tamper revocation.",
       "why_it_matters": "Untrusted or modified plugins cannot execute silently in your workspace.",
-      "use_it": "/plugins \u00b7 axym plugin init|validate|trust|list",
+      "use_it": "/plugins · axym plugin init|validate|trust|list",
       "surfaces": [
         "TUI"
       ],
@@ -1669,7 +1721,8 @@
       "is_new_24": true,
       "surface": [
         "TUI"
-      ]
+      ],
+      "interaction": "action"
     },
     {
       "id": "feat-living-repo-brain-and-memory",
@@ -1685,9 +1738,9 @@
       "maturity": "stable",
       "introduced_in": "0.24.0",
       "problem": "Every turn re-pays to re-orient in a large codebase, and lessons the organisation already learned are forgotten by the next session.",
-      "what_it_is": "A zero-rescan three-layer context pyramid (ECS fingerprints, depth-2 import cone, co-change slice) with causal lessons closed-loop from /race, feeding a stable shared prompt prefix whose cache hit rate is measured \u2014 in a repeated ~40k-token prompt, $0.161 cold versus $0.008 warm (91% cached).",
+      "what_it_is": "A zero-rescan three-layer context pyramid (ECS fingerprints, depth-2 import cone, co-change slice) with causal lessons closed-loop from /race, feeding a stable shared prompt prefix whose cache hit rate is measured — in a repeated ~40k-token prompt, $0.161 cold versus $0.008 warm (91% cached).",
       "why_it_matters": "Large repos stay fast and cheap to orient in: the prefix the provider cache exploits is preserved across providers and turns instead of being rebuilt.",
-      "use_it": "/memory \u00b7 axym memory status|explain|refresh",
+      "use_it": "/memory · axym memory status|explain|refresh",
       "surfaces": [
         "TUI"
       ],
@@ -1703,7 +1756,8 @@
         "TUI"
       ],
       "title": "Living Repo Brain & memory",
-      "user_problem": "Every turn re-pays to re-orient in a large codebase, and lessons the organisation already learned are forgotten by the next session."
+      "user_problem": "Every turn re-pays to re-orient in a large codebase, and lessons the organisation already learned are forgotten by the next session.",
+      "interaction": "action"
     },
     {
       "id": "tui-evolve",
@@ -1719,7 +1773,7 @@
       "introduced_in": "0.24.0",
       "what_it_is": "/evolve [list|accept|dismiss|rollback <id>] reviews proposals that have passed a sequential-probability gate. Accepting updates a target file; rollback restores the pinned before-state.",
       "why_it_matters": "Improvements to the agent's own instructions are evidence-gated and reversible, not silent edits to behaviour.",
-      "use_it": "/evolve list \u00b7 /evolve accept <id> \u00b7 /evolve rollback <id>",
+      "use_it": "/evolve list · /evolve accept <id> · /evolve rollback <id>",
       "surfaces": [
         "TUI"
       ],
@@ -1733,7 +1787,8 @@
       "is_new_24": true,
       "surface": [
         "TUI"
-      ]
+      ],
+      "interaction": "action"
     },
     {
       "id": "feat-council-mode",
@@ -1749,9 +1804,9 @@
       "maturity": "stable",
       "introduced_in": "0.23.0",
       "problem": "Getting a genuine second opinion means babysitting two sessions, and overnight work dies when a quota resets at 2am.",
-      "what_it_is": "Runs the same prompt across two or more providers in parallel and merges their answers into one synthesized response; on a governed run, Borda-ranked consensus with anonymous ballots and a decision record. Overnight work parks through quota walls: benched providers resume at their reset time and hand the next provider a \u22642 KB warm delta, and axym queue submits governed work without blocking the terminal.",
+      "what_it_is": "Runs the same prompt across two or more providers in parallel and merges their answers into one synthesized response; on a governed run, Borda-ranked consensus with anonymous ballots and a decision record. Overnight work parks through quota walls: benched providers resume at their reset time and hand the next provider a ≤2 KB warm delta, and axym queue submits governed work without blocking the terminal.",
       "why_it_matters": "You get cross-checked answers and a decision record without managing sessions, and work keeps moving across quota resets instead of dying at a 401.",
-      "use_it": "/council <prompt> \u00b7 /council --governed \"<goal>\" \u00b7 axym queue",
+      "use_it": "/council <prompt> · /council --governed \"<goal>\" · axym queue",
       "surfaces": [
         "TUI",
         "Desktop"
@@ -1769,14 +1824,15 @@
         "Desktop"
       ],
       "title": "Council mode",
-      "user_problem": "Getting a genuine second opinion means babysitting two sessions, and overnight work dies when a quota resets at 2am."
+      "user_problem": "Getting a genuine second opinion means babysitting two sessions, and overnight work dies when a quota resets at 2am.",
+      "interaction": "action"
     },
     {
       "id": "feat-cross-provider-verification",
       "name": "Cross-provider verification",
       "group": "fleet",
       "icon": "check-circle",
-      "summary": "The reviewer can be a different AI than the author \u2014 honestly labelled.",
+      "summary": "The reviewer can be a different AI than the author — honestly labelled.",
       "commands": [
         "Per-stage AI system"
       ],
@@ -1785,13 +1841,13 @@
       "introduced_in": "0.23.0",
       "what_it_is": "Run review or security on a different provider than the coder; the run labels whether the verifier was independent of the code author or shared its provider and model.",
       "why_it_matters": "Review by a different provider than the author is labelled honestly, so independence is a fact you can check rather than a claim.",
-      "use_it": "Desktop \u2192 Expert options \u2192 AI system per stage",
+      "use_it": "Desktop → Expert options → AI system per stage",
       "surfaces": [
         "TUI",
         "Desktop"
       ],
       "limitations": "True independence requires a second installed provider; otherwise the shared-provider label is shown.",
-      "one_liner": "The reviewer can be a different AI than the author \u2014 honestly labelled.",
+      "one_liner": "The reviewer can be a different AI than the author — honestly labelled.",
       "command": "Per-stage AI system",
       "tab": "core",
       "story_chapter": 1,
@@ -1801,14 +1857,15 @@
       "surface": [
         "TUI",
         "Desktop"
-      ]
+      ],
+      "interaction": "action"
     },
     {
       "id": "feat-agent-hub-and-fleet-overview",
       "name": "Agent Hub & fleet overview",
       "group": "fleet",
       "icon": "fleet",
-      "summary": "A live roster of every run \u2014 attach to the right one instead of guessing.",
+      "summary": "A live roster of every run — attach to the right one instead of guessing.",
       "commands": [
         "Alt+A",
         "/fleet"
@@ -1818,13 +1875,13 @@
       "introduced_in": "0.23.0",
       "what_it_is": "Toggle a live roster of runtime runs, select and attach to one, or read configured capacity, active runs, oldest in-flight work and recent failures.",
       "why_it_matters": "A live roster shows what the runtime is doing, so you can attach to the right run instead of guessing.",
-      "use_it": "Alt+A \u00b7 /agents \u00b7 /fleet",
+      "use_it": "Alt+A · /agents · /fleet",
       "surfaces": [
         "TUI",
         "Desktop"
       ],
       "limitations": "Runtime-backed: needs a connected axym-runtime daemon.",
-      "one_liner": "A live roster of every run \u2014 attach to the right one instead of guessing.",
+      "one_liner": "A live roster of every run — attach to the right one instead of guessing.",
       "command": "/fleet",
       "tab": "parallel",
       "story_chapter": 2,
@@ -1834,14 +1891,15 @@
       "surface": [
         "TUI",
         "Desktop"
-      ]
+      ],
+      "interaction": "action"
     },
     {
       "id": "feat-run-comparison-and-stage-costs",
       "name": "Run comparison & stage costs",
       "group": "fleet",
       "icon": "git-branch",
-      "summary": "Why one run beat another \u2014 commits, configs and per-stage spend.",
+      "summary": "Why one run beat another — commits, configs and per-stage spend.",
       "commands": [
         "/compare",
         "/cost"
@@ -1851,13 +1909,13 @@
       "introduced_in": "0.23.0",
       "what_it_is": "Compare what two runtime runs actually ran against (commit, dependencies, config), and read per-stage token, spend and call-count evidence.",
       "why_it_matters": "Comparing commit, dependencies, configuration and per-stage spend explains why one run beat another.",
-      "use_it": "/compare [run-a run-b] \u00b7 /pipeline \u00b7 /cost [run-id]",
+      "use_it": "/compare [run-a run-b] · /pipeline · /cost [run-id]",
       "surfaces": [
         "TUI",
         "Desktop"
       ],
       "limitations": "Runtime-backed: needs a connected axym-runtime daemon.",
-      "one_liner": "Why one run beat another \u2014 commits, configs and per-stage spend.",
+      "one_liner": "Why one run beat another — commits, configs and per-stage spend.",
       "command": "/compare",
       "tab": "parallel",
       "story_chapter": 3,
@@ -1867,14 +1925,15 @@
       "surface": [
         "TUI",
         "Desktop"
-      ]
+      ],
+      "interaction": "action"
     },
     {
       "id": "feat-cost-routing",
       "name": "LinUCB cost routing",
       "group": "fleet",
       "icon": "target",
-      "summary": "Model choice learns from real cost data \u2014 a dated local rate card backs every decision.",
+      "summary": "Model choice learns from real cost data — a dated local rate card backs every decision.",
       "commands": [
         "AXYM_AUTO_ROUTE=cost",
         "/cost"
@@ -1884,13 +1943,13 @@
       "introduced_in": "0.24.0",
       "what_it_is": "A LinUCB cost/failover router unifies the keyless cloud CLIs, adds queue arbitrage, and backs decisions with a dated local rate card via the daemon's AXYM_AUTO_ROUTE=cost setting, inside the economic governor's Normal/Restricted/Blocked spend states.",
       "why_it_matters": "Model choice learns from measured cost and queue data instead of guesses, and the reasoning stays inspectable on your machine.",
-      "use_it": "axym serve with AXYM_AUTO_ROUTE=cost \u00b7 /cost \u00b7 /priority",
+      "use_it": "axym serve with AXYM_AUTO_ROUTE=cost · /cost · /priority",
       "surfaces": [
         "TUI",
         "Desktop"
       ],
       "limitations": "Requires the axym serve daemon; rate cards are dated local files, not live pricing feeds.",
-      "one_liner": "Model choice learns from real cost data \u2014 a dated local rate card backs every decision.",
+      "one_liner": "Model choice learns from real cost data — a dated local rate card backs every decision.",
       "command": "/cost",
       "tab": "security",
       "story_chapter": 3,
@@ -1900,7 +1959,8 @@
       "surface": [
         "TUI",
         "Desktop"
-      ]
+      ],
+      "interaction": "action"
     },
     {
       "id": "feat-headless-mode",
@@ -1916,7 +1976,7 @@
       "introduced_in": "0.23.0",
       "what_it_is": "Run one prompt from the shell or stdin with text or JSONL output and stable exit codes for scripts and CI.",
       "why_it_matters": "The same engine runs in scripts and CI with text or JSONL output and stable exit codes.",
-      "use_it": "axym -p \"prompt\" \u00b7 --format json \u00b7 exit 0/1/2/130",
+      "use_it": "axym -p \"prompt\" · --format json · exit 0/1/2/130",
       "surfaces": [
         "TUI"
       ],
@@ -1930,14 +1990,15 @@
       "is_new_24": false,
       "surface": [
         "TUI"
-      ]
+      ],
+      "interaction": "action"
     },
     {
       "id": "feat-live-run-steering-and-queueing",
       "name": "Live steering & queueing",
       "group": "fleet",
       "icon": "sliders",
-      "summary": "Change course mid-run at the next safe boundary \u2014 or queue guidance.",
+      "summary": "Change course mid-run at the next safe boundary — or queue guidance.",
       "commands": [
         "/steer",
         "/queue"
@@ -1947,12 +2008,12 @@
       "introduced_in": "0.23.0",
       "what_it_is": "Change course mid-turn at the next safe boundary on the governed runtime, or queue guidance for later without interrupting the run.",
       "why_it_matters": "You can change course at a safe boundary or queue guidance for later without interrupting a long run.",
-      "use_it": "/steer <instruction> \u00b7 /queue <instruction>",
+      "use_it": "/steer <instruction> · /queue <instruction>",
       "surfaces": [
         "TUI"
       ],
       "limitations": "Steering lands at safe boundaries, not mid-edit; it never bypasses gates.",
-      "one_liner": "Change course mid-run at the next safe boundary \u2014 or queue guidance.",
+      "one_liner": "Change course mid-run at the next safe boundary — or queue guidance.",
       "command": "/steer",
       "tab": "parallel",
       "story_chapter": 2,
@@ -1961,7 +2022,8 @@
       "is_new_24": false,
       "surface": [
         "TUI"
-      ]
+      ],
+      "interaction": "action"
     },
     {
       "id": "feat-follow-fork-and-compare-runtime-runs",
@@ -1979,7 +2041,7 @@
       "introduced_in": "0.23.0",
       "what_it_is": "Attach to a Desktop or Mobile run with durable replay and live updates, fork it into a child lineage, or open a second read-only viewer.",
       "why_it_matters": "Runs have lineage: attach for live replay, fork a child experiment, or open a read-only viewer.",
-      "use_it": "/attach \u00b7 /view \u00b7 /fork",
+      "use_it": "/attach · /view · /fork",
       "surfaces": [
         "TUI",
         "Desktop"
@@ -1995,14 +2057,15 @@
       "surface": [
         "TUI",
         "Desktop"
-      ]
+      ],
+      "interaction": "action"
     },
     {
       "id": "feat-parallel-isolated-runs",
       "name": "Parallel isolated runs",
       "group": "fleet",
       "icon": "fleet",
-      "summary": "Many goals at once \u2014 each in its own worktree, merged only by you.",
+      "summary": "Many goals at once — each in its own worktree, merged only by you.",
       "commands": [
         "/runs list|start|switch|integrate",
         "/runs start --worktree --mux tmux"
@@ -2011,15 +2074,15 @@
       "maturity": "stable",
       "introduced_in": "0.23.0",
       "problem": "Parallel agents collide on one working tree: staged files mix, events interleave, and a close can orphan live panes.",
-      "what_it_is": "Start several governed pipeline runs in isolated linked worktrees, switch the visible run without mixing events or staged files, and preview or explicitly apply a finished run's worktree integration \u2014 with live panes in tmux, zellij or wezterm via argv-safe adapters and kill-before-close semantics (ADR-0018).",
+      "what_it_is": "Start several governed pipeline runs in isolated linked worktrees, switch the visible run without mixing events or staged files, and preview or explicitly apply a finished run's worktree integration — with live panes in tmux, zellij or wezterm via argv-safe adapters and kill-before-close semantics (ADR-0018).",
       "why_it_matters": "Several features progress at once without fighting over one working tree; each run keeps its own events and staged files, integration is a separate explicit decision, and closing never orphans a pane.",
-      "use_it": "/runs list \u00b7 /runs start \"<goal>\" --worktree [--mux tmux|zellij|wezterm] \u00b7 /runs switch <id> \u00b7 /runs integrate [id] [--apply]",
+      "use_it": "/runs list · /runs start \"<goal>\" --worktree [--mux tmux|zellij|wezterm] · /runs switch <id> · /runs integrate [id] [--apply]",
       "surfaces": [
         "TUI",
         "Desktop"
       ],
       "limitations": "Structural worktree creation is gated by AXYM_PERSISTENT_RUNTIME=1 on the daemon (the error is shown verbatim); mux panes need the named multiplexer installed.",
-      "one_liner": "Many goals at once \u2014 each in its own worktree, merged only by you.",
+      "one_liner": "Many goals at once — each in its own worktree, merged only by you.",
       "command": "/runs start",
       "tab": "parallel",
       "story_chapter": 2,
@@ -2031,7 +2094,8 @@
         "Desktop"
       ],
       "title": "Parallel isolated runs",
-      "user_problem": "Parallel agents collide on one working tree: staged files mix, events interleave, and a close can orphan live panes."
+      "user_problem": "Parallel agents collide on one working tree: staged files mix, events interleave, and a close can orphan live panes.",
+      "interaction": "action"
     },
     {
       "id": "feat-controlled-delegation-and-worker-control",
@@ -2048,7 +2112,7 @@
       "introduced_in": "0.23.0",
       "what_it_is": "Delegate tasks to isolated workers, inspect fencing tokens and progress, wait for acceptance, land verified work or recover stalled sessions.",
       "why_it_matters": "Parallel worker delegation stays fenced and recoverable even if a worker stalls.",
-      "use_it": "/delegate \u00b7 /workers",
+      "use_it": "/delegate · /workers",
       "surfaces": [
         "TUI"
       ],
@@ -2062,7 +2126,8 @@
       "is_new_24": false,
       "surface": [
         "TUI"
-      ]
+      ],
+      "interaction": "action"
     },
     {
       "id": "tui-shell-surfaces",
@@ -2078,9 +2143,9 @@
       "search": "shell entry points non-interactive scripts ci solve queue ship pr flow aei memory plugin export passport relay team scars verify-proof web bench fitness",
       "maturity": "stable",
       "introduced_in": "0.24.0",
-      "what_it_is": "Everything the interactive TUI can do has a non-interactive form: axym solve, axym queue, axym ship, axym flow, axym verify-proof, axym accounts/files/plugin/memory, axym export-session/passport, axym relay/team, axym scars/pr, axym web \u2014 plus the engineering gates (axym fitness --json, axym bench --reproduce) used by the repo's own CI.",
-      "why_it_matters": "Scripts and CI drive the same governed engine, policy and evidence store as the interactive session \u2014 no parallel implementation to drift.",
-      "use_it": "axym solve \"<goal>\" \u00b7 axym queue \u00b7 axym ship \u00b7 axym flow \u00b7 axym verify-proof",
+      "what_it_is": "Everything the interactive TUI can do has a non-interactive form: axym solve, axym queue, axym ship, axym flow, axym verify-proof, axym accounts/files/plugin/memory, axym export-session/passport, axym relay/team, axym scars/pr, axym web — plus the engineering gates (axym fitness --json, axym bench --reproduce) used by the repo's own CI.",
+      "why_it_matters": "Scripts and CI drive the same governed engine, policy and evidence store as the interactive session — no parallel implementation to drift.",
+      "use_it": "axym solve \"<goal>\" · axym queue · axym ship · axym flow · axym verify-proof",
       "surfaces": [
         "TUI"
       ],
@@ -2094,7 +2159,8 @@
       "is_new_24": true,
       "surface": [
         "TUI"
-      ]
+      ],
+      "interaction": "action"
     },
     {
       "id": "feat-share-and-read-only-viewing",
@@ -2111,7 +2177,7 @@
       "introduced_in": "0.23.0",
       "what_it_is": "Share a session or live run with collaborators; viewers follow an isolated read-only event stream and cannot steer, approve or write.",
       "why_it_matters": "Collaborators can follow without write authority, so observation never becomes an accidental change.",
-      "use_it": "/share [viewer|contributor|approver|admin|stop] \u00b7 /view <run-id>",
+      "use_it": "/share [viewer|contributor|approver|admin|stop] · /view <run-id>",
       "surfaces": [
         "TUI"
       ],
@@ -2125,7 +2191,8 @@
       "is_new_24": false,
       "surface": [
         "TUI"
-      ]
+      ],
+      "interaction": "action"
     },
     {
       "id": "feat-phone-pairing",
@@ -2141,12 +2208,12 @@
       "introduced_in": "0.23.0",
       "what_it_is": "Continue the live session from a phone over the same Wi-Fi, Tailscale or a Cloudflare tunnel, with a QR pairing card, PIN or scoped access and a revocable link.",
       "why_it_matters": "A QR code and scoped link let you approve or steer from a phone while the session stays on your workstation.",
-      "use_it": "/remote \u00b7 /remote tunnel \u00b7 /remote status \u00b7 /remote stop",
+      "use_it": "/remote · /remote tunnel · /remote status · /remote stop",
       "surfaces": [
         "TUI",
         "Mobile"
       ],
-      "limitations": "T-050 real-phone journey is partial: Wi-Fi cert-pinning and closed-app Web Push delivery are not yet certified \u2014 treat mobile connectivity and the TLS preview as experimental until the release notes mark them GA.",
+      "limitations": "T-050 real-phone journey is partial: Wi-Fi cert-pinning and closed-app Web Push delivery are not yet certified — treat mobile connectivity and the TLS preview as experimental until the release notes mark them GA.",
       "one_liner": "Approve gates and steer from your phone via a QR-paired, revocable link.",
       "command": "/remote qr",
       "tab": "mobile",
@@ -2157,7 +2224,8 @@
       "surface": [
         "TUI",
         "Mobile"
-      ]
+      ],
+      "interaction": "action"
     },
     {
       "id": "feat-browser-bridge",
@@ -2189,7 +2257,8 @@
       "surface": [
         "TUI",
         "Mobile"
-      ]
+      ],
+      "interaction": "action"
     },
     {
       "id": "feat-detach-and-attach",
@@ -2206,7 +2275,7 @@
       "introduced_in": "0.23.0",
       "what_it_is": "Free the terminal while the session keeps running, then return from any terminal or SSH login with the transcript redrawn at the new size.",
       "why_it_matters": "Close the terminal or lose SSH and the work continues; reattach from anywhere with the transcript redrawn at that size.",
-      "use_it": "/detach \u00b7 axym attach \u00b7 axym -c",
+      "use_it": "/detach · axym attach · axym -c",
       "surfaces": [
         "TUI"
       ],
@@ -2220,14 +2289,15 @@
       "is_new_24": false,
       "surface": [
         "TUI"
-      ]
+      ],
+      "interaction": "action"
     },
     {
       "id": "feat-push-notifications",
       "name": "Push notifications",
       "group": "collab",
       "icon": "alert",
-      "summary": "Told when a turn finishes, fails or stalls \u2014 stop polling the terminal.",
+      "summary": "Told when a turn finishes, fails or stalls — stop polling the terminal.",
       "commands": [
         "/notify on"
       ],
@@ -2236,13 +2306,13 @@
       "introduced_in": "0.23.0",
       "what_it_is": "Send a push when a turn finishes, fails, or every provider is cooling, through ntfy.sh or a self-hosted topic.",
       "why_it_matters": "Long runs tell you when they finish, fail or stall, so you are not polling a terminal for news.",
-      "use_it": "/notify \u00b7 ~/.axym/tui/notify.json",
+      "use_it": "/notify · ~/.axym/tui/notify.json",
       "surfaces": [
         "TUI",
         "Mobile"
       ],
       "limitations": "Delivery uses ntfy or a self-hosted topic; closed-app Web Push on iOS is part of the uncertified T-050 hardware journey.",
-      "one_liner": "Told when a turn finishes, fails or stalls \u2014 stop polling the terminal.",
+      "one_liner": "Told when a turn finishes, fails or stalls — stop polling the terminal.",
       "command": "/notify on",
       "tab": "mobile",
       "story_chapter": 1,
@@ -2252,7 +2322,8 @@
       "surface": [
         "TUI",
         "Mobile"
-      ]
+      ],
+      "interaction": "action"
     },
     {
       "id": "feat-session-and-run-handoff",
@@ -2268,7 +2339,7 @@
       "introduced_in": "0.23.0",
       "what_it_is": "Export or import a session, or move a multi-machine run checkpoint with offer, export, accept, status and retract actions.",
       "why_it_matters": "Work moves between surfaces and machines with explicit offer, accept and retract steps instead of copy-pasted state.",
-      "use_it": "/handoff \u00b7 /run-handoff",
+      "use_it": "/handoff · /run-handoff",
       "surfaces": [
         "TUI"
       ],
@@ -2282,14 +2353,15 @@
       "is_new_24": false,
       "surface": [
         "TUI"
-      ]
+      ],
+      "interaction": "action"
     },
     {
       "id": "tui-device-bridge",
       "name": "Mobile developer platform (iOS & Android)",
       "group": "collab",
       "icon": "phone",
-      "summary": "Simulators, journeys, screenshots and design diffs \u2014 store-grade mobile QA from the terminal.",
+      "summary": "Simulators, journeys, screenshots and design diffs — store-grade mobile QA from the terminal.",
       "commands": [
         "/sim",
         "/device",
@@ -2302,14 +2374,14 @@
       "introduced_in": "0.24.0",
       "problem": "Mobile verification means manual simulator dances and \"it looked fine on my device\" claims that no one can inspect later.",
       "what_it_is": "A device platform driven from the terminal: /devices and /device inventory simulators and connected hardware with a unified driver, /sim drives a simulator session, /mobile runs multi-turn journeys with crash/ANR harvesting, /mobile-proof captures screenshot, hierarchy and schema-v2 visual diff evidence, /qa --maestro adds Maestro store-grade QA and /security --masvs the MASVS pass, while /bg keeps work running in the background and axym doctor --mobile reports readiness.",
-      "why_it_matters": "A visual change is proven with captures and a design diff \u2014 not a claim \u2014 and store submission is gated, not hoped for.",
-      "use_it": "/devices \u00b7 /device <id> \u00b7 /sim \u00b7 /mobile \u00b7 /mobile-proof \u00b7 /qa --maestro \u00b7 /security --masvs \u00b7 /bg",
+      "why_it_matters": "A visual change is proven with captures and a design diff — not a claim — and store submission is gated, not hoped for.",
+      "use_it": "/devices · /device <id> · /sim · /mobile · /mobile-proof · /qa --maestro · /security --masvs · /bg",
       "surfaces": [
         "TUI",
         "Mobile"
       ],
       "limitations": "Certified today on iOS/Android simulators; the real-phone journey (cert-pinned Wi-Fi, closed-app push, physical-device visual diff fidelity) is partial under T-050 and stated as experimental, not GA.",
-      "one_liner": "Simulators, journeys, screenshots and design diffs \u2014 store-grade mobile QA from the terminal.",
+      "one_liner": "Simulators, journeys, screenshots and design diffs — store-grade mobile QA from the terminal.",
       "command": "/sim",
       "tab": "mobile",
       "story_chapter": 4,
@@ -2321,7 +2393,8 @@
         "Mobile"
       ],
       "title": "Mobile developer platform (iOS & Android)",
-      "user_problem": "Mobile verification means manual simulator dances and \"it looked fine on my device\" claims that no one can inspect later."
+      "user_problem": "Mobile verification means manual simulator dances and \"it looked fine on my device\" claims that no one can inspect later.",
+      "interaction": "action"
     },
     {
       "id": "feat-team-collaboration",
@@ -2338,7 +2411,7 @@
       "introduced_in": "0.24.0",
       "what_it_is": "/team [status|key|peers|templates|profiles|deployments|settings], /peers and /relay <message> manage team signing keys, discover peers, share templates, profiles and settings, and send encrypted relay messages.",
       "why_it_matters": "A team can share working conventions and coordinate across sessions without moving the run or handing out blanket write authority.",
-      "use_it": "/team status \u00b7 /peers \u00b7 /relay <message>",
+      "use_it": "/team status · /peers · /relay <message>",
       "surfaces": [
         "TUI"
       ],
@@ -2352,14 +2425,15 @@
       "is_new_24": true,
       "surface": [
         "TUI"
-      ]
+      ],
+      "interaction": "action"
     },
     {
       "id": "feat-governed-runtime-connection",
       "name": "Governed runtime connection",
       "group": "runtime",
       "icon": "cpu",
-      "summary": "Durable runs, evidence and approvals in a daemon \u2014 the TUI is the control surface.",
+      "summary": "Durable runs, evidence and approvals in a daemon — the TUI is the control surface.",
       "commands": [
         "axym --provider axym-runtime"
       ],
@@ -2368,13 +2442,13 @@
       "introduced_in": "0.23.0",
       "what_it_is": "Use axym-runtime for durable runs, evidence, approvals, fleet views and run replay while keeping the same terminal interface.",
       "why_it_matters": "Durable runs, evidence and approvals live in the runtime, so long work survives terminal restarts.",
-      "use_it": "axym --provider axym-runtime \u00b7 axym serve \u00b7 /attach \u00b7 /pipeline",
+      "use_it": "axym --provider axym-runtime · axym serve · /attach · /pipeline",
       "surfaces": [
         "TUI",
         "Desktop"
       ],
       "limitations": "Daemon-backed features degrade to local-session behaviour when no runtime is connected; the error is shown, not hidden.",
-      "one_liner": "Durable runs, evidence and approvals in a daemon \u2014 the TUI is the control surface.",
+      "one_liner": "Durable runs, evidence and approvals in a daemon — the TUI is the control surface.",
       "command": "axym --provider axym-runtime",
       "tab": "security",
       "story_chapter": 1,
@@ -2384,14 +2458,15 @@
       "surface": [
         "TUI",
         "Desktop"
-      ]
+      ],
+      "interaction": "action"
     },
     {
       "id": "feat-ship-governed-pipeline",
       "name": "/ship governed pipeline",
       "group": "runtime",
       "icon": "layers",
-      "summary": "One command runs the full governed pipeline \u2014 nothing reaches the repo without an explicit, reversible apply.",
+      "summary": "One command runs the full governed pipeline — nothing reaches the repo without an explicit, reversible apply.",
       "commands": [
         "/ship \"<goal>\"",
         "/ship apply",
@@ -2401,15 +2476,15 @@
       "maturity": "stable",
       "introduced_in": "0.24.0",
       "problem": "A fuzzy request usually goes straight to an edit; you want it scoped, staged, verified and reversible before it touches the repo.",
-      "what_it_is": "/ship \"<goal>\" (with /po scoping up front) submits a plan \u2192 design \u2192 code \u2192 security \u2192 review \u2192 qa run to the axym serve daemon with journaled human gate decisions (/approve, /revise, /reject, /cancel). Changes stage in .axym/edit-staging/run-<id> and reach your project only through /ship apply, which is checkpointed so /undo covers it. Speculative shadow evidence is gathered while gates hold, and each closed run leaves a hash-chained verification receipt trail.",
-      "why_it_matters": "The whole governed pipeline is one command, and nothing touches your project without an explicit, reversible apply \u2014 with receipts you can re-verify offline.",
-      "use_it": "/po \"<problem>\" \u00b7 /ship \"<goal>\" \u00b7 /ship apply \u00b7 /approve \u00b7 /undo",
+      "what_it_is": "/ship \"<goal>\" (with /po scoping up front) submits a plan → design → code → security → review → qa run to the axym serve daemon with journaled human gate decisions (/approve, /revise, /reject, /cancel). Changes stage in .axym/edit-staging/run-<id> and reach your project only through /ship apply, which is checkpointed so /undo covers it. Speculative shadow evidence is gathered while gates hold, and each closed run leaves a hash-chained verification receipt trail.",
+      "why_it_matters": "The whole governed pipeline is one command, and nothing touches your project without an explicit, reversible apply — with receipts you can re-verify offline.",
+      "use_it": "/po \"<problem>\" · /ship \"<goal>\" · /ship apply · /approve · /undo",
       "surfaces": [
         "TUI",
         "Desktop"
       ],
-      "limitations": "Requires the axym serve daemon; hash-chained receipts record what ran \u2014 they certify verification, not product correctness.",
-      "one_liner": "One command runs the full governed pipeline \u2014 nothing reaches the repo without an explicit, reversible apply.",
+      "limitations": "Requires the axym serve daemon; hash-chained receipts record what ran — they certify verification, not product correctness.",
+      "one_liner": "One command runs the full governed pipeline — nothing reaches the repo without an explicit, reversible apply.",
       "command": "/ship \"<goal>\"",
       "tab": "core",
       "story_chapter": 5,
@@ -2421,7 +2496,8 @@
         "Desktop"
       ],
       "title": "/ship governed pipeline",
-      "user_problem": "A fuzzy request usually goes straight to an edit; you want it scoped, staged, verified and reversible before it touches the repo."
+      "user_problem": "A fuzzy request usually goes straight to an edit; you want it scoped, staged, verified and reversible before it touches the repo.",
+      "interaction": "action"
     },
     {
       "id": "feat-laya-decisions-and-vibe-mode",
@@ -2438,7 +2514,7 @@
       "introduced_in": "0.23.0",
       "what_it_is": "Classify low-risk decisions, announce and record them, or ask the runtime for the smallest honest pipeline it can justify.",
       "why_it_matters": "Low-risk decisions are classified and recorded, and you can ask for the smallest honest pipeline instead of a default heavy one.",
-      "use_it": "/laya on|off|status \u00b7 /vibe on|off|status",
+      "use_it": "/laya on|off|status · /vibe on|off|status",
       "surfaces": [
         "TUI"
       ],
@@ -2452,14 +2528,15 @@
       "is_new_24": false,
       "surface": [
         "TUI"
-      ]
+      ],
+      "interaction": "action"
     },
     {
       "id": "feat-provider-priority",
       "name": "Provider priority",
       "group": "runtime",
       "icon": "git-branch",
-      "summary": "See exactly how the default provider was chosen \u2014 failover stops being mysterious.",
+      "summary": "See exactly how the default provider was chosen — failover stops being mysterious.",
       "commands": [
         "/priority"
       ],
@@ -2473,7 +2550,7 @@
         "TUI"
       ],
       "limitations": "Priority explains the resolution; changing it is a config change, not a runtime override.",
-      "one_liner": "See exactly how the default provider was chosen \u2014 failover stops being mysterious.",
+      "one_liner": "See exactly how the default provider was chosen — failover stops being mysterious.",
       "command": "/priority",
       "tab": "security",
       "story_chapter": 1,
@@ -2482,7 +2559,8 @@
       "is_new_24": false,
       "surface": [
         "TUI"
-      ]
+      ],
+      "interaction": "action"
     },
     {
       "id": "feat-self-update-with-checksum-verification",
@@ -2498,7 +2576,7 @@
       "introduced_in": "0.23.0",
       "what_it_is": "Checks the release channel, downloads the platform asset, verifies its SHA-256 against SHA256SUMS.txt and installs atomically.",
       "why_it_matters": "Updates verify SHA-256 before installing atomically, so a corrupted or substituted asset cannot be silently installed.",
-      "use_it": "/update \u00b7 axym --update \u00b7 --update-force",
+      "use_it": "/update · axym --update · --update-force",
       "surfaces": [
         "TUI"
       ],
@@ -2512,14 +2590,15 @@
       "is_new_24": false,
       "surface": [
         "TUI"
-      ]
+      ],
+      "interaction": "action"
     },
     {
       "id": "feat-keep-awake-during-long-runs",
       "name": "Keep-awake during long runs",
       "group": "runtime",
       "icon": "bolt",
-      "summary": "Idle sleep cannot suspend a long run \u2014 released the moment the turn ends.",
+      "summary": "Idle sleep cannot suspend a long run — released the moment the turn ends.",
       "commands": [
         "Automatic"
       ],
@@ -2528,12 +2607,12 @@
       "introduced_in": "0.23.0",
       "what_it_is": "Holds a power assertion while a turn runs so idle sleep cannot suspend the work; opt out with a marker file.",
       "why_it_matters": "Idle sleep cannot suspend long work; the assertion is released when the turn ends and can be opted out.",
-      "use_it": "Automatic \u00b7 ~/.axym/tui/no-keep-awake to disable",
+      "use_it": "Automatic · ~/.axym/tui/no-keep-awake to disable",
       "surfaces": [
         "TUI"
       ],
       "limitations": "Applies to OS idle sleep; explicit shutdowns or battery-kill policies still interrupt work.",
-      "one_liner": "Idle sleep cannot suspend a long run \u2014 released the moment the turn ends.",
+      "one_liner": "Idle sleep cannot suspend a long run — released the moment the turn ends.",
       "command": "Automatic",
       "tab": "security",
       "story_chapter": 2,
@@ -2542,7 +2621,8 @@
       "is_new_24": false,
       "surface": [
         "TUI"
-      ]
+      ],
+      "interaction": "action"
     },
     {
       "id": "feat-atomic-local-state",
@@ -2572,30 +2652,31 @@
       "is_new_24": false,
       "surface": [
         "TUI"
-      ]
+      ],
+      "interaction": "action"
     },
     {
       "id": "feat-aide-run-diagnosis-and-event-inspection",
       "name": "AIDE run diagnosis",
       "group": "runtime",
       "icon": "search",
-      "summary": "Inspect a misbehaving run \u2014 events, integrity, replay \u2014 without destroying it.",
+      "summary": "Inspect a misbehaving run — events, integrity, replay — without destroying it.",
       "commands": [
         "/debug [run-id]"
       ],
       "search": "debug aide diagnosis event integrity replay inspect pause resume evidence sentinel adversarial fitness require-context ci gate",
       "maturity": "stable",
       "introduced_in": "0.23.0",
-      "problem": "When a run misbehaves, the usual fix is to kill it and lose the evidence \u2014 you need adversarial inspection and a CI gate that refuses vacuous passes.",
-      "what_it_is": "On a connected runtime run, inspect failure evidence, event integrity, bounded pipeline replay and run-scoped effect counts; pause, investigate or resume diagnosis while retaining the original run and its permissions. The same evidence discipline backs the headless axym fitness [--json] [--require-context] gate, which exits non-zero on a blocker and treats an absent context as a failure \u2014 never a vacuous pass.",
+      "problem": "When a run misbehaves, the usual fix is to kill it and lose the evidence — you need adversarial inspection and a CI gate that refuses vacuous passes.",
+      "what_it_is": "On a connected runtime run, inspect failure evidence, event integrity, bounded pipeline replay and run-scoped effect counts; pause, investigate or resume diagnosis while retaining the original run and its permissions. The same evidence discipline backs the headless axym fitness [--json] [--require-context] gate, which exits non-zero on a blocker and treats an absent context as a failure — never a vacuous pass.",
       "why_it_matters": "You can interrogate a misbehaving run without destroying it, and CI can require real, present evidence instead of trusting a green check.",
-      "use_it": "/debug [run-id] \u00b7 /debug [run-id] inspect \u00b7 axym fitness --json --require-context",
+      "use_it": "/debug [run-id] · /debug [run-id] inspect · axym fitness --json --require-context",
       "surfaces": [
         "TUI",
         "Desktop"
       ],
-      "limitations": "Observations do not certify a repair \u2014 retest stays a separate, explicit step; the fitness gate needs the committed engineering context (.axym/engineering/architecture.json) to be present.",
-      "one_liner": "Inspect a misbehaving run \u2014 events, integrity, replay \u2014 without destroying it.",
+      "limitations": "Observations do not certify a repair — retest stays a separate, explicit step; the fitness gate needs the committed engineering context (.axym/engineering/architecture.json) to be present.",
+      "one_liner": "Inspect a misbehaving run — events, integrity, replay — without destroying it.",
       "command": "/debug [run-id]",
       "tab": "security",
       "story_chapter": 5,
@@ -2605,7 +2686,8 @@
       "surface": [
         "TUI",
         "Desktop"
-      ]
+      ],
+      "interaction": "action"
     },
     {
       "id": "feat-zero-trust-mcp-tool-access",
@@ -2619,10 +2701,10 @@
       "search": "mcp firewall capability lattice taint stdio http audited tool zero-trust delegated read edit write grep",
       "maturity": "stable",
       "introduced_in": "0.24.0",
-      "problem": "MCP tools run with whatever power your session has \u2014 a hostile or over-scoped server can read, write or exfiltrate far beyond its job.",
+      "problem": "MCP tools run with whatever power your session has — a hostile or over-scoped server can read, write or exfiltrate far beyond its job.",
       "what_it_is": "A local MCP stdio/HTTP firewall with scoped capability-lattice admission and untrusted-output tainting; delegated file tools (Read/Edit/Write/Grep) stay behind the audited route, and /mcp shows tool scopes plus the admission ledger.",
-      "why_it_matters": "External MCP tools operate under least privilege with every call audited \u2014 untrusted output is tainted, not trusted because a tool produced it.",
-      "use_it": "/mcp \u00b7 /activity \u00b7 /footprint",
+      "why_it_matters": "External MCP tools operate under least privilege with every call audited — untrusted output is tainted, not trusted because a tool produced it.",
+      "use_it": "/mcp · /activity · /footprint",
       "surfaces": [
         "TUI",
         "Desktop"
@@ -2640,7 +2722,8 @@
         "Desktop"
       ],
       "title": "Zero-trust MCP firewall",
-      "user_problem": "MCP tools run with whatever power your session has \u2014 a hostile or over-scoped server can read, write or exfiltrate far beyond its job."
+      "user_problem": "MCP tools run with whatever power your session has — a hostile or over-scoped server can read, write or exfiltrate far beyond its job.",
+      "interaction": "action"
     },
     {
       "id": "tui-run-controls",
@@ -2659,7 +2742,7 @@
       "introduced_in": "0.24.0",
       "what_it_is": "The human-loop controls for governed runs: /inbox collects approvals, revisions and rejections across gates into one queue; /mission shows the objective and constraints; /preview shows the proposed plan with per-provider badges before execution; /goldfish reviews drift between the agreed spec and the produced change; /revise reopens a run with new instructions and /cancel stops it with the reason recorded.",
       "why_it_matters": "You decide from a single queue instead of hunting through transcripts, and drift is reviewed before anything ships rather than discovered after.",
-      "use_it": "/inbox \u00b7 /mission \u00b7 /preview \u00b7 /goldfish \u00b7 /revise \u00b7 /cancel",
+      "use_it": "/inbox · /mission · /preview · /goldfish · /revise · /cancel",
       "surfaces": [
         "TUI",
         "Desktop"
@@ -2675,7 +2758,8 @@
       "surface": [
         "TUI",
         "Desktop"
-      ]
+      ],
+      "interaction": "action"
     },
     {
       "id": "feat-po-thinking",
@@ -2700,14 +2784,15 @@
       "one_liner": "Turn an ambiguous one-liner into an evidence-backed decision before any code is written.",
       "command": "/po \"<request>\"",
       "problem": "Vague one-liner requests produce confident but wrong implementations.",
-      "what_it_is": "The bundled Product-Owner Intelligence skill (/po) turns an ambiguous request into an evidence-backed decision, shaped scope, implementation-ready requirements and measurable outcomes \u2014 with strict evidence labels and a never-fabricate rule.",
+      "what_it_is": "The bundled Product-Owner Intelligence skill (/po) turns an ambiguous request into an evidence-backed decision, shaped scope, implementation-ready requirements and measurable outcomes — with strict evidence labels and a never-fabricate rule.",
       "why_it_matters": "Scope is decided before code: the agent works from acceptance criteria instead of guessing at intent.",
       "use_it": "Start with /po and answer its evidence questions; feed the shaped scope to /ship or a plan session.",
-      "limitations": "Skill output is decision support \u2014 humans still approve scope; strict evidence labels mean sparse input yields explicit unknowns, not guesses.",
+      "limitations": "Skill output is decision support — humans still approve scope; strict evidence labels mean sparse input yields explicit unknowns, not guesses.",
       "surface": [
         "TUI"
       ],
-      "story_chapter": 1
+      "story_chapter": 1,
+      "interaction": "action"
     },
     {
       "id": "feat-shadow-evidence",
@@ -2729,10 +2814,10 @@
         "TUI",
         "CLI / Runtime"
       ],
-      "one_liner": "Speculative steps leave a full evidence shadow \u2014 promoted to the ledger only when you apply.",
+      "one_liner": "Speculative steps leave a full evidence shadow — promoted to the ledger only when you apply.",
       "command": "/evidence",
-      "problem": "You cannot judge a speculative step until it commits \u2014 by then a wrong assumption is already in the tree.",
-      "what_it_is": "Speculative stages record shadow evidence \u2014 the inspection records, command outputs and proof drafts they would produce \u2014 before anything lands. On apply, shadow records are promoted into the run\u2019s hash-chained evidence; on reject, they leave no residue.",
+      "problem": "You cannot judge a speculative step until it commits — by then a wrong assumption is already in the tree.",
+      "what_it_is": "Speculative stages record shadow evidence — the inspection records, command outputs and proof drafts they would produce — before anything lands. On apply, shadow records are promoted into the run’s hash-chained evidence; on reject, they leave no residue.",
       "why_it_matters": "Review happens with the full evidence trail visible while every speculative artifact stays reversible.",
       "use_it": "Shadow records are labelled in /evidence and the Result Ledger; promotion follows the explicit apply gate.",
       "limitations": "Shadow records certify nothing on their own; they promote to evidence only through an explicit apply, and stay marked speculative until then.",
@@ -2741,15 +2826,16 @@
         "CLI / Runtime"
       ],
       "title": "Speculative Shadow Evidence (E14)",
-      "user_problem": "You cannot judge a speculative step until it commits \u2014 by then a wrong assumption is already in the tree.",
-      "story_chapter": 3
+      "user_problem": "You cannot judge a speculative step until it commits — by then a wrong assumption is already in the tree.",
+      "story_chapter": 3,
+      "interaction": "action"
     },
     {
       "id": "feat-sentinel-qa",
       "name": "Sentinel QA, AIDE & axym fitness",
       "group": "verification",
       "icon": "shield",
-      "summary": "Adversarial QA, run diagnosis and a runtime context fitness check \u2014 quality is attacked, not assumed.",
+      "summary": "Adversarial QA, run diagnosis and a runtime context fitness check — quality is attacked, not assumed.",
       "commands": [
         "/skill axym-break-it-qa",
         "/debug <run-id> inspect",
@@ -2769,17 +2855,18 @@
       "one_liner": "Adversarial QA attacks the change, AIDE diagnoses the run, axym fitness measures the context.",
       "command": "/skill axym-break-it-qa",
       "problem": "Green checkmarks hide adversarial gaps, misdiagnosed failures and prompts that quietly lost context.",
-      "what_it_is": "Sentinel adversarial QA attacks a change with grounded personas, invariants and seeded-fault detection; AIDE inspects a misbehaving run\u2019s events with bounded replay; axym fitness audits the session against its declared context (repo-brain freshness, active skills, provider health) and reports fitness as JSON.",
-      "why_it_matters": "Quality is attacked, diagnosed and measured \u2014 a green dot is the beginning of the review, not the end of it.",
+      "what_it_is": "Sentinel adversarial QA attacks a change with grounded personas, invariants and seeded-fault detection; AIDE inspects a misbehaving run’s events with bounded replay; axym fitness audits the session against its declared context (repo-brain freshness, active skills, provider health) and reports fitness as JSON.",
+      "why_it_matters": "Quality is attacked, diagnosed and measured — a green dot is the beginning of the review, not the end of it.",
       "use_it": "Run /skill axym-break-it-qa before review, /debug on any suspicious run, and axym fitness --require-context to gate delivery on a passing report.",
-      "limitations": "Adversarial personas are grounded in the project\u2019s own documented behaviour; novel attack classes remain human review territory. Fitness reflects the runtime\u2019s own model of context.",
+      "limitations": "Adversarial personas are grounded in the project’s own documented behaviour; novel attack classes remain human review territory. Fitness reflects the runtime’s own model of context.",
       "surface": [
         "TUI",
         "CLI / Runtime"
       ],
       "title": "Sentinel QA, AIDE & axym fitness",
       "user_problem": "Green checkmarks hide adversarial gaps, misdiagnosed failures and prompts that quietly lost context.",
-      "story_chapter": 5
+      "story_chapter": 5,
+      "interaction": "action"
     },
     {
       "id": "feat-web-check",
@@ -2804,17 +2891,18 @@
       "one_liner": "Web and Electron surfaces get the same evidence-backed security scrutiny as backend code.",
       "command": "/security",
       "problem": "Web and Electron layers ship without anyone checking their security posture.",
-      "what_it_is": "Web Check inspects the web/Electron surface \u2014 content-security posture, context isolation, navigation and permission defaults \u2014 and records findings as evidence in the run, per ADR-0007.",
-      "why_it_matters": "Desktop and web layers stop being a security blind spot: their posture is checked, cited and shipped with the run\u2019s evidence.",
+      "what_it_is": "Web Check inspects the web/Electron surface — content-security posture, context isolation, navigation and permission defaults — and records findings as evidence in the run, per ADR-0007.",
+      "why_it_matters": "Desktop and web layers stop being a security blind spot: their posture is checked, cited and shipped with the run’s evidence.",
       "use_it": "Run /security with a web or Electron target in scope; findings land in the same ledger as code review.",
-      "limitations": "Coverage follows ADR-0007\u2019s documented scope; exotic embedding hosts may still need manual review. Experimental: tracked separately from the stable core.",
+      "limitations": "Coverage follows ADR-0007’s documented scope; exotic embedding hosts may still need manual review. Experimental: tracked separately from the stable core.",
       "surface": [
         "TUI",
         "Desktop"
       ],
       "title": "Web Check & Electron posture (ADR-0007)",
       "user_problem": "Web and Electron layers ship without anyone checking their security posture.",
-      "story_chapter": 5
+      "story_chapter": 5,
+      "interaction": "action"
     },
     {
       "id": "feat-golden-cassettes",
@@ -2835,7 +2923,7 @@
       "surfaces": [
         "CLI / Runtime"
       ],
-      "one_liner": "Record a governed run once, replay it forever \u2014 regressions become provable diffs.",
+      "one_liner": "Record a governed run once, replay it forever — regressions become provable diffs.",
       "command": "axym bench --reproduce",
       "problem": "Regression benchmarks drift because each run starts from a slightly different state.",
       "what_it_is": "Golden Cassettes record governed runs as replayable benchmarks: axym bench --reproduce replays a recorded cassette against the current build and diffs the outcome against the golden baseline (E12).",
@@ -2845,7 +2933,8 @@
       "surface": [
         "CLI / Runtime"
       ],
-      "story_chapter": 5
+      "story_chapter": 5,
+      "interaction": "action"
     },
     {
       "id": "feat-axym-fitness",
@@ -2868,18 +2957,19 @@
         "TUI",
         "CLI / Runtime"
       ],
-      "one_liner": "Measure whether the session still holds the context it claims \u2014 before you ship.",
+      "one_liner": "Measure whether the session still holds the context it claims — before you ship.",
       "command": "axym fitness --json",
       "problem": "A long session can quietly lose the context it claims to hold.",
-      "what_it_is": "axym fitness audits the running session against its declared context \u2014 repo-brain freshness, active skills, provider health \u2014 and reports a fitness result as JSON. --require-context gates delivery on a passing report.",
+      "what_it_is": "axym fitness audits the running session against its declared context — repo-brain freshness, active skills, provider health — and reports a fitness result as JSON. --require-context gates delivery on a passing report.",
       "why_it_matters": "Claims about context are measured, not assumed: scripts and gates can require a passing fitness report.",
       "use_it": "Run axym fitness --json for the report; add --require-context to make a failing report block the ship.",
-      "limitations": "Fitness reflects the runtime\u2019s own model of context; it is evidence about state, not a substitute for review.",
+      "limitations": "Fitness reflects the runtime’s own model of context; it is evidence about state, not a substitute for review.",
       "surface": [
         "TUI",
         "CLI / Runtime"
       ],
-      "story_chapter": 5
+      "story_chapter": 5,
+      "interaction": "action"
     },
     {
       "id": "feat-rsi-governed-cycles",
@@ -2900,12 +2990,12 @@
       "introduced_in": "0.26.0",
       "problem": "Systems drift and regress between releases; improvement attempts were unverifiable and could silently make things worse.",
       "what_it_is": "Bounded improvement cycles: a provider proposes a fix, a sandboxed worktree verifies it against the project quality gates, a private holdout, an exact McNemar improvement test and a Lyapunov potential check; accepted candidates land on a review branch with an Ed25519-signed receipt.",
-      "why_it_matters": "Improvement becomes provable and reversible \u2014 every accepted change carries statistical evidence and a signed receipt; every rejection carries named reasons.",
-      "use_it": "axym rsi --tier 1 --budget 1 --candidates 2 \u00b7 axym rsi doctor",
+      "why_it_matters": "Improvement becomes provable and reversible — every accepted change carries statistical evidence and a signed receipt; every rejection carries named reasons.",
+      "use_it": "axym rsi --tier 1 --budget 1 --candidates 2 · axym rsi doctor",
       "surfaces": [
         "TUI"
       ],
-      "limitations": "Acceptance requires candidates that pass every gate \u2014 strict by design; provider quotas bound cycle frequency.",
+      "limitations": "Acceptance requires candidates that pass every gate — strict by design; provider quotas bound cycle frequency.",
       "command": "axym rsi --tier 1",
       "tab": "core",
       "node_id": 5,
@@ -2915,7 +3005,8 @@
         "TUI"
       ],
       "title": "Governed RSI cycles",
-      "user_problem": "Improvements to my system were unverifiable \u2014 I could not tell a real fix from a regression."
+      "user_problem": "Improvements to my system were unverifiable — I could not tell a real fix from a regression.",
+      "interaction": "action"
     },
     {
       "id": "feat-rsi-setup",
@@ -2937,11 +3028,11 @@
       "problem": "Configuring governed self-improvement required manual setup across many files.",
       "what_it_is": "One command configures RSI to your setup: provider, tier, budget, candidates and Lyapunov weights; scaffolds the evaluator contract, backlog item and a private holdout template in your vault; prints the exact next step.",
       "why_it_matters": "The full governed loop becomes available in minutes with a readiness checklist that names the exact fix for every gate.",
-      "use_it": "axym rsi setup --provider codex --tier 1 --budget 1 --candidates 2 --write-settings \u00b7 axym rsi setup --scaffold --cluster <id> --check <argv> \u00b7 axym backlog approve-plan",
+      "use_it": "axym rsi setup --provider codex --tier 1 --budget 1 --candidates 2 --write-settings · axym rsi setup --scaffold --cluster <id> --check <argv> · axym backlog approve-plan",
       "surfaces": [
         "TUI"
       ],
-      "limitations": "The scaffold is a starting point \u2014 evaluator checks and the private holdout must encode your real quality bar.",
+      "limitations": "The scaffold is a starting point — evaluator checks and the private holdout must encode your real quality bar.",
       "command": "axym rsi setup",
       "tab": "core",
       "node_id": 5,
@@ -2951,7 +3042,8 @@
         "TUI"
       ],
       "title": "axym rsi setup",
-      "user_problem": "I wanted my preferred provider and strictness as defaults without hand-editing config files."
+      "user_problem": "I wanted my preferred provider and strictness as defaults without hand-editing config files.",
+      "interaction": "action"
     },
     {
       "id": "feat-rsi-provider-choice",
@@ -2969,10 +3061,10 @@
       "maturity": "stable",
       "search": "rsi provider choice codex agy opencode quota fallback rotation AXYM_RSI_PROVIDER",
       "introduced_in": "0.26.0",
-      "problem": "Provider quotas hit at the worst time \u2014 improvement cycles stalled with no alternative.",
+      "problem": "Provider quotas hit at the worst time — improvement cycles stalled with no alternative.",
       "what_it_is": "Choose which installed CLI proposes improvements; AXYM_RSI_PROVIDER or the settings file selects it, with automatic fallback to the next provider when quotas hit.",
-      "why_it_matters": "Improvement cycles keep running across provider quota windows \u2014 proven live: agy quota \u2192 codex accepted.",
-      "use_it": "AXYM_RSI_PROVIDER=codex axym rsi --tier 1 \u00b7 .axym/rsi-settings.json provider \u00b7 axym accounts test",
+      "why_it_matters": "Improvement cycles keep running across provider quota windows — proven live: agy quota → codex accepted.",
+      "use_it": "AXYM_RSI_PROVIDER=codex axym rsi --tier 1 · .axym/rsi-settings.json provider · axym accounts test",
       "surfaces": [
         "TUI"
       ],
@@ -2986,7 +3078,8 @@
         "TUI"
       ],
       "title": "RSI provider choice & fallback",
-      "user_problem": "When one provider hit its quota, my improvement cycle stalled."
+      "user_problem": "When one provider hit its quota, my improvement cycle stalled.",
+      "interaction": "action"
     },
     {
       "id": "feat-rsi-gate-diagnostics",
@@ -2999,15 +3092,15 @@
         ".axym/rsi-last-proposal.txt",
         ".axym/rsi-last-candidate.diff"
       ],
-      "one_liner": "No invisible gate failures \u2014 every rejection carries its evidence.",
+      "one_liner": "No invisible gate failures — every rejection carries its evidence.",
       "story_chapter": 5,
       "maturity": "stable",
       "search": "rsi gate diagnostics verify-last proposal candidate diff evidence holdout rejection",
       "introduced_in": "0.26.0",
-      "problem": "A rejected improvement used to be invisible \u2014 no record of why it failed.",
+      "problem": "A rejected improvement used to be invisible — no record of why it failed.",
       "what_it_is": "Every gate failure persists evidence: failing CI step + output tail, the full unextractable proposal text, the rejected candidate patch, and the candidate workflow when the holdout rejects it.",
-      "why_it_matters": "A gate failure is never a mystery \u2014 you read the evidence and fix the named cause.",
-      "use_it": ".axym/rsi-verify-last.log \u00b7 .axym/rsi-last-proposal.txt \u00b7 .axym/rsi-last-candidate.diff",
+      "why_it_matters": "A gate failure is never a mystery — you read the evidence and fix the named cause.",
+      "use_it": ".axym/rsi-verify-last.log · .axym/rsi-last-proposal.txt · .axym/rsi-last-candidate.diff",
       "surfaces": [
         "TUI"
       ],
@@ -3021,7 +3114,35 @@
         "TUI"
       ],
       "title": "RSI gate diagnostics",
-      "user_problem": "When a candidate was rejected I could not tell whether the system or the fix was at fault."
+      "user_problem": "When a candidate was rejected I could not tell whether the system or the fix was at fault.",
+      "interaction": "action"
+    },
+    {
+      "id": "feat-agent-docs",
+      "name": "Agent-native documentation",
+      "group": "runtime",
+      "icon": "book",
+      "summary": "Every page of the documentation portal has a machine twin: agents.json endpoint index, llms.txt discovery file, pages.json, per-page markdown, Atom release feed — all static, no auth, no browser, no JavaScript evaluation.",
+      "commands": [
+        "curl -fsSL https://www.irshadpc.in/axym-release/agents.json",
+        "curl -fsSL https://www.irshadpc.in/axym-release/data/capabilities.manifest.json",
+        "curl -fsSL https://www.irshadpc.in/axym-release/pages/agents.md",
+        "axym --features",
+        "axym doctor"
+      ],
+      "one_liner": "Agents read the portal as data: endpoint index, discovery file, markdown twins, release feed.",
+      "maturity": "stable",
+      "search": "agents machine readable llms.txt json markdown feed atom endpoint index documentation portal curl discovery self-serve explore",
+      "introduced_in": "0.26.0",
+      "problem": "Agents had to scrape HTML or evaluate JavaScript to learn what Axym can do and how to set it up.",
+      "what_it_is": "Machine-readable twins for every portal page and release: agents.json (endpoint index), llms.txt and llms-full.txt (discovery and full text), data/pages.json, pages/<id>.md, feed.xml (Atom), plus this manifest. All static files, audited fail-closed before every deploy.",
+      "why_it_matters": "An agent can discover capabilities, verify versions and follow the guarded setup playbook without a browser, a login wall or JavaScript evaluation — and every command it should not run blind is labeled with an interaction tier.",
+      "use_it": "curl agents.json for the endpoint index · read llms.txt for discovery · fetch pages/agents.md for the setup playbook",
+      "surfaces": [
+        "Portal"
+      ],
+      "limitations": "Twins mirror the released version — compare with axym --features locally to detect drift.",
+      "interaction": "read-only"
     }
   ],
   "tabs": {

@@ -89,6 +89,48 @@ writeFileSync(join(DATA_DIR, 'pages.json'), JSON.stringify({
 // llms.txt — agent discovery index
 const capabilityManifest = JSON.parse(readFileSync(join(DATA_DIR, 'capabilities.manifest.json'), 'utf8'));
 const releases = JSON.parse(readFileSync(join(DATA_DIR, 'releases.json'), 'utf8'));
+
+// Interaction tiers — exploration safety. A capability is `read-only` only when
+// every runnable `axym …` command is a whitelisted non-mutating invocation;
+// anything else (and by default) is `action`. The audit fail-closes on
+// over-labelling: a read-only capability must never contain an action command.
+const MANIFEST_PATH = join(DATA_DIR, 'capabilities.manifest.json');
+const READ_ONLY_CMD = /^axym\s+(--features\b|--help\b|-h\b|--version\b|-v\b|doctor\b|rsi\s+doctor\b)/;
+function classifyInteraction(cap) {
+  const cmds = [...(cap.commands ?? []), ...(cap.command ? [cap.command] : [])].map((c) => String(c).trim());
+  const axymCmds = cmds.filter((c) => /^axym\s/.test(c));
+  if (axymCmds.length === 0) return 'action';
+  return axymCmds.every((c) => READ_ONLY_CMD.test(c)) ? 'read-only' : 'action';
+}
+for (const cap of capabilityManifest.capabilities ?? []) {
+  cap.interaction = classifyInteraction(cap);
+}
+writeFileSync(MANIFEST_PATH, JSON.stringify(capabilityManifest, null, 2) + '\n');
+
+// Atom release feed — for feed readers, notification bots and anything that
+// wants releases pushed rather than polled.
+const SITE_BASE = 'https://www.irshadpc.in/axym-release/';
+const escXml = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const history = (releases.history ?? []).slice(0, 20);
+const feedEntries = history.map((h) => `  <entry>
+    <id>${SITE_BASE}#releases-${escXml(h.tag ?? h.version)}</id>
+    <title>${escXml(h.name ?? h.tag ?? h.version)}</title>
+    <updated>${escXml(h.date)}T00:00:00Z</updated>
+    <link rel="alternate" href="${SITE_BASE}#releases"/>
+    <summary>${escXml(h.note ?? '')}</summary>
+  </entry>`).join('\n');
+const feedXml = `<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Axym releases</title>
+  <id>${SITE_BASE}</id>
+  <updated>${escXml(history[0]?.date ?? releases.generatedAt?.slice(0, 10) ?? '1970-01-01')}T00:00:00Z</updated>
+  <link rel="self" href="${SITE_BASE}feed.xml"/>
+  <link rel="alternate" href="${SITE_BASE}#releases"/>
+${feedEntries}
+</feed>
+`;
+writeFileSync(join(ROOT, 'site', 'feed.xml'), feedXml);
+
 const llmsTxt = [
   '# Axym — local-first autonomous engineering system',
   '',
@@ -104,10 +146,12 @@ const llmsTxt = [
   '',
   '## Machine-readable data',
   '',
-  '- [Capabilities manifest](data/capabilities.manifest.json): every user-facing capability with what/why/how/commands/surfaces/limitations per entry (pure JSON).',
+  '- [Capabilities manifest](data/capabilities.manifest.json): every user-facing capability with what/why/how/commands/surfaces/limitations and an interaction tier (read-only vs action) per entry (pure JSON).',
   '- [Releases](data/releases.json): released versions, dates, platforms, SHA-256 digests (pure JSON).',
   '- [Page content](data/pages.json): every documentation page as pure JSON (title, description, text).',
   '- [Full pages](llms-full.txt): all documentation pages as plain text.',
+  '- [Release feed](feed.xml): Atom feed of published releases.',
+  '- [Security contact](.well-known/security.txt): how to report security issues.',
   '',
   '## Documentation pages',
   '',
@@ -135,6 +179,8 @@ const agentsIndex = {
     { path: 'data/proofs.manifest.json', format: 'json', description: 'Captured proof sequences (story chapters) for the verified races.' },
     { path: 'llms-full.txt', format: 'text', description: 'All documentation pages as plain text.' },
     { path: 'llms.txt', format: 'text', description: 'Agent-discovery index (this file lists pages and data endpoints).' },
+    { path: 'feed.xml', format: 'xml', description: 'Atom feed of published releases — subscribe instead of polling releases.json.' },
+    { path: '.well-known/security.txt', format: 'text', description: 'Security contact and reporting policy.' },
     ...Object.keys(pagesJson).map((id) => ({ path: `pages/${id}.md`, format: 'markdown', description: pagesJson[id]?.title ?? id })),
   ],
   notes: 'content.js is the human SPA data (JS assignment); prefer the JSON endpoints for machine reads.',

@@ -12,10 +12,12 @@ Ed25519-signed receipts.
 
 ## Machine-readable data
 
-- [Capabilities manifest](data/capabilities.manifest.json): every user-facing capability with what/why/how/commands/surfaces/limitations per entry (pure JSON).
+- [Capabilities manifest](data/capabilities.manifest.json): every user-facing capability with what/why/how/commands/surfaces/limitations and an interaction tier (read-only vs action) per entry (pure JSON).
 - [Releases](data/releases.json): released versions, dates, platforms, SHA-256 digests (pure JSON).
 - [Page content](data/pages.json): every documentation page as pure JSON (title, description, text).
 - [Full pages](llms-full.txt): all documentation pages as plain text.
+- [Release feed](feed.xml): Atom feed of published releases.
+- [Security contact](.well-known/security.txt): how to report security issues.
 
 ## Documentation pages
 

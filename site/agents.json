@@ -34,6 +34,16 @@
       "description": "Agent-discovery index (this file lists pages and data endpoints)."
     },
     {
+      "path": "feed.xml",
+      "format": "xml",
+      "description": "Atom feed of published releases — subscribe instead of polling releases.json."
+    },
+    {
+      "path": ".well-known/security.txt",
+      "format": "text",
+      "description": "Security contact and reporting policy."
+    },
+    {
       "path": "pages/home.md",
       "format": "markdown",
       "description": "Axym — Build with autonomy. Ship with confidence."
