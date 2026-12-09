@@ -2,9 +2,16 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>Axym releases</title>
   <id>https://www.irshadpc.in/axym-release/</id>
-  <updated>2026-12-06T00:00:00Z</updated>
+  <updated>2026-12-09T00:00:00Z</updated>
   <link rel="self" href="https://www.irshadpc.in/axym-release/feed.xml"/>
   <link rel="alternate" href="https://www.irshadpc.in/axym-release/#releases"/>
+  <entry>
+    <id>https://www.irshadpc.in/axym-release/#releases-tui-v0.27.0</id>
+    <title>Axym TUI 0.27.0</title>
+    <updated>2026-12-09T00:00:00Z</updated>
+    <link rel="alternate" href="https://www.irshadpc.in/axym-release/#releases"/>
+    <summary>/wrap N word-limit line jump with off clamp; provider immunity with capability-verified routing and automatic failover; OSC 7501/7577 reporters, mux escape closed inside zero-trust confinement and self-describing axym schema; opt-in local embeddings (default builds ship zero ML artifacts); Stage 1 egress redactor and prompt fencing.</summary>
+  </entry>
   <entry>
     <id>https://www.irshadpc.in/axym-release/#releases-tui-v0.26.0</id>
     <title>Axym TUI 0.26.0</title>

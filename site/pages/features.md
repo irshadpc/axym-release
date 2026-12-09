@@ -6,7 +6,7 @@ title: Features
 
 One calm page, three bands: a live doctor console, a five-chapter walkthrough of one session end to end, and a scannable command index with honest limitations — every capability one row and one drawer away.
 
-Axym TUI v0.26.0 · wraps claude, codex, opencode · 0 API keys
+Axym TUI v0.27.0 · wraps claude, codex, opencode · 0 API keys
 
       Build with autonomy.
 Ship with confidence.
@@ -49,7 +49,7 @@ Ship with confidence.
         Live console preview: axym doctor detects the agent CLIs you already have; axym ship runs the governed plan-to-approval pipeline; parallel runs and council merge results with recorded evidence.
 
         axym — live console
-        Illustrative schematic · TUI v0.26.0 — every line mirrors documented behaviour; capture a real recording with scripts/capture-proof.sh.
+        Illustrative schematic · TUI v0.27.0 — every line mirrors documented behaviour; capture a real recording with scripts/capture-proof.sh.
 
       
 
@@ -131,7 +131,7 @@ Ship with confidence.
         Expand full index ↓
       
 
-      Stable ships in v0.26.0  ·  Experimental limited surfaces, tracked (T-050)  ·  Roadmap not yet shipped
+      Stable ships in v0.27.0  ·  Experimental limited surfaces, tracked (T-050)  ·  Roadmap not yet shipped
 
     
 

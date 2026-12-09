@@ -31,7 +31,7 @@ window.AXYM_PAGES = {
         <li><span data-capability-count></span> capabilities</li>
       </ul>
       <ul class="hero-meta hero-meta-versions">
-        <li><span class="ok" aria-hidden="true">●</span> TUI <span class="mono" data-release-version="tui">v0.26.0</span></li>
+        <li><span class="ok" aria-hidden="true">●</span> TUI <span class="mono" data-release-version="tui">v0.27.0</span></li>
         <li>Desktop <span class="mono" data-release-version="desktop">v12.17.0</span> macOS · <span class="mono" data-release-version="desktop-cross">v12.16.0</span> Linux/Windows</li>
         <li>MIT licensed</li>
         <li>No Axym account required</li>
@@ -729,7 +729,7 @@ $ /handoff export
 </div>
 
 <h2 id="install">1. Download and extract</h2>
-<p>Pick your platform. Each command downloads the published archive from <code>tui-v0.26.0</code>, extracts it, and runs the optional <code>--install</code> helper that copies the binary into your user path.</p>
+<p>Pick your platform. Each command downloads the published archive from <code>tui-v0.27.0</code>, extracts it, and runs the optional <code>--install</code> helper that copies the binary into your user path.</p>
 <div class="os-bar" role="group" aria-label="Choose your operating system">
   <button type="button" class="os-tab active" data-os="macos_arm" aria-pressed="true">macOS · Apple Silicon</button>
   <button type="button" class="os-tab" data-os="macos_intel" aria-pressed="false">macOS · Intel</button>
@@ -738,8 +738,8 @@ $ /handoff export
 </div>
 <div class="code-shell">
   <div class="code-head"><span class="code-lang">shell</span><span class="code-title">TUI · verified archive</span><button type="button" class="copy-btn" data-copy="install-command"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>Copy</button></div>
-  <div class="code-body"><pre id="install-command" data-install-output="macos_arm">curl -fLO https://github.com/irshadpc/axym-release/releases/download/tui-v0.26.0/axym-0.26.0-macos.tar.gz
-tar -xzf axym-0.26.0-macos.tar.gz
+  <div class="code-body"><pre id="install-command" data-install-output="macos_arm">curl -fLO https://github.com/irshadpc/axym-release/releases/download/tui-v0.27.0/axym-0.27.0-macos.tar.gz
+tar -xzf axym-0.27.0-macos.tar.gz
 ./axym-macos-arm64 --install</pre></div>
 </div>
 <p class="small muted">The macOS archive contains both <code>axym-macos-arm64</code> and <code>axym-macos-x64</code>. Windows users can extract the zip and run <code>axym-windows-x86_64.exe --install</code>.</p>
@@ -748,7 +748,7 @@ tar -xzf axym-0.26.0-macos.tar.gz
 <p>Put <code>SHA256SUMS.txt</code> from the same release beside the archive, then check it before you run anything.</p>
 <div class="code-shell">
   <div class="code-head"><span class="code-lang">shell</span><span class="code-title">checksum verification</span><button type="button" class="copy-btn" data-copy="verify-command"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>Copy</button></div>
-  <div class="code-body"><pre id="verify-command">curl -fLO https://github.com/irshadpc/axym-release/releases/download/tui-v0.26.0/SHA256SUMS.txt
+  <div class="code-body"><pre id="verify-command">curl -fLO https://github.com/irshadpc/axym-release/releases/download/tui-v0.27.0/SHA256SUMS.txt
 shasum -a 256 -c --ignore-missing SHA256SUMS.txt</pre></div>
 </div>
 
@@ -1005,7 +1005,7 @@ policy:
 <div class="fx-progress" aria-hidden="true"><i></i></div>
 <div class="fx-hero fx-hero-calm">
     <div class="container fx-hero-inner">
-      <p class="eyebrow" data-fx-reveal><span class="dot" aria-hidden="true"></span>Axym TUI <span class="mono" data-release-version="tui">v0.26.0</span> · wraps claude, codex, opencode · 0 API keys</p>
+      <p class="eyebrow" data-fx-reveal><span class="dot" aria-hidden="true"></span>Axym TUI <span class="mono" data-release-version="tui">v0.27.0</span> · wraps claude, codex, opencode · 0 API keys</p>
       <h1 data-fx-reveal style="--fx-i:1">Build with autonomy.<br><em>Ship with confidence.</em></h1>
       <p class="fx-hero-lead" data-fx-reveal style="--fx-i:2">Wrap <code>claude</code>, <code>codex</code> and <code>opencode</code> with zero extra API keys — adding parallel worktrees, live mux panes, a local MCP firewall, mobile QA and verifiable proof.</p>
       <div class="fx-problem" data-fx-reveal style="--fx-i:3">
@@ -1035,7 +1035,7 @@ policy:
         <div class="fx-vt-bar"><i></i><i></i><i></i><span>axym — live console</span><em class="fx-live" aria-hidden="true">ILLUSTRATIVE</em></div>
         <p class="visually-hidden">Live console preview: axym doctor detects the agent CLIs you already have; axym ship runs the governed plan-to-approval pipeline; parallel runs and council merge results with recorded evidence.</p>
         <pre class="fx-boot-screen" aria-hidden="true">axym — live console</pre>
-        <p class="fx-boot-caption small muted">Illustrative schematic · TUI v0.26.0 — every line mirrors documented behaviour; capture a real recording with <code>scripts/capture-proof.sh</code>.</p>
+        <p class="fx-boot-caption small muted">Illustrative schematic · TUI v0.27.0 — every line mirrors documented behaviour; capture a real recording with <code>scripts/capture-proof.sh</code>.</p>
       </div>
       <p class="fx-meta-line" data-fx-reveal style="--fx-i:6" role="list" aria-label="Runtime facts">
         <span role="listitem"><span data-capability-count></span> curated capabilities</span>
@@ -1095,7 +1095,7 @@ policy:
       <div class="fx-expand" id="fx-expand" hidden>
         <button type="button" class="fx-expand-btn" id="fx-expand-btn">Expand full index ↓</button>
       </div>
-      <p class="fx-maturity small muted"><span class="badge badge-active">Stable</span> ships in v0.26.0 &nbsp;·&nbsp; <span class="badge badge-pending">Experimental</span> limited surfaces, tracked (T-050) &nbsp;·&nbsp; <span class="badge badge-neutral">Roadmap</span> not yet shipped</p>
+      <p class="fx-maturity small muted"><span class="badge badge-active">Stable</span> ships in v0.27.0 &nbsp;·&nbsp; <span class="badge badge-pending">Experimental</span> limited surfaces, tracked (T-050) &nbsp;·&nbsp; <span class="badge badge-neutral">Roadmap</span> not yet shipped</p>
     </div>
   </section>
 
@@ -1158,7 +1158,7 @@ axym
   <table>
     <thead><tr><th>Product</th><th>Latest</th><th>Platforms</th><th>Status</th></tr></thead>
     <tbody>
-      <tr><td>Axym TUI</td><td><code>v0.26.0</code></td><td>macOS (arm64 + x64), Linux x86_64, Windows x86_64</td><td><span class="badge badge-active">active · 2026-11-30</span></td></tr>
+      <tr><td>Axym TUI</td><td><code>v0.27.0</code></td><td>macOS (arm64 + x64), Linux x86_64, Windows x86_64</td><td><span class="badge badge-active">active · 2026-12-09</span></td></tr>
       <tr><td>Axym Desktop</td><td><code>v12.17.0</code></td><td>macOS universal (.dmg)</td><td><span class="badge badge-active">active · 2026-11-04</span></td></tr>
       <tr><td>Axym Desktop · cross-OS</td><td><code>v12.16.0</code></td><td>Linux x86_64, Windows x86_64</td><td><span class="badge badge-info">latest cross-platform build</span></td></tr>
       <tr><td>Supported range</td><td><code>12.13.x – 12.17.x</code></td><td>—</td><td><span class="badge badge-active">supported</span></td></tr>
@@ -1178,7 +1178,7 @@ axym
 <div class="code-shell"><div class="code-head"><span class="code-lang">shell</span><span class="code-title">verify</span><button type="button" class="copy-btn" data-copy="verify-cmd"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>Copy</button></div><div class="code-body"><pre id="verify-cmd">shasum -a 256 -c --ignore-missing SHA256SUMS.txt
 
 <span class="tok-com"># Or check a single file directly</span>
-shasum -a 256 axym-0.26.0-macos.tar.gz</pre></div></div>
+shasum -a 256 axym-0.27.0-macos.tar.gz</pre></div></div>
 
 <h2 id="published-artifacts">Published artifacts</h2>
 <p>Hashes and links below come straight from the release manifests. Copy a full SHA-256 value with the button in each row.</p>
@@ -1272,11 +1272,11 @@ curl -fsSL $BASE/data/capabilities.manifest.json \\
 curl -fsSL https://www.irshadpc.in/axym-release/data/releases.json \\
   | python3 -c "import json,sys; print(json.load(sys.stdin)['tui']['install']['macos_arm'])"
 # then run them:
-curl -fLO https://github.com/irshadpc/axym-release/releases/download/tui-v0.26.0/axym-0.26.0-macos.tar.gz
-tar -xzf axym-0.26.0-macos.tar.gz
+curl -fLO https://github.com/irshadpc/axym-release/releases/download/tui-v0.27.0/axym-0.27.0-macos.tar.gz
+tar -xzf axym-0.27.0-macos.tar.gz
 ./axym-macos-arm64 --install
 # 2 — verify before first run
-curl -fLO https://github.com/irshadpc/axym-release/releases/download/tui-v0.26.0/SHA256SUMS.txt
+curl -fLO https://github.com/irshadpc/axym-release/releases/download/tui-v0.27.0/SHA256SUMS.txt
 shasum -a 256 -c --ignore-missing SHA256SUMS.txt
 # 3 — confirm providers (done when at least one provider is detected)
 axym doctor

@@ -34,7 +34,7 @@ Ship with confidence.
 
       
       
-        - ● TUI v0.26.0
+        - ● TUI v0.27.0
 
         - Desktop v12.17.0 macOS · v12.16.0 Linux/Windows
 

@@ -56,11 +56,11 @@ shellmacOS · Apple Silicon · verified archive
 curl -fsSL https://www.irshadpc.in/axym-release/data/releases.json \
   | python3 -c "import json,sys; print(json.load(sys.stdin)['tui']['install']['macos_arm'])"
 # then run them:
-curl -fLO https://github.com/irshadpc/axym-release/releases/download/tui-v0.26.0/axym-0.26.0-macos.tar.gz
-tar -xzf axym-0.26.0-macos.tar.gz
+curl -fLO https://github.com/irshadpc/axym-release/releases/download/tui-v0.27.0/axym-0.27.0-macos.tar.gz
+tar -xzf axym-0.27.0-macos.tar.gz
 ./axym-macos-arm64 --install
 # 2 — verify before first run
-curl -fLO https://github.com/irshadpc/axym-release/releases/download/tui-v0.26.0/SHA256SUMS.txt
+curl -fLO https://github.com/irshadpc/axym-release/releases/download/tui-v0.27.0/SHA256SUMS.txt
 shasum -a 256 -c --ignore-missing SHA256SUMS.txt
 # 3 — confirm providers (done when at least one provider is detected)
 axym doctor

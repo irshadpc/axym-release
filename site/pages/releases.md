@@ -22,7 +22,7 @@ Version & support matrix
     ProductLatestPlatformsStatus
 
     
-      Axym TUIv0.26.0macOS (arm64 + x64), Linux x86_64, Windows x86_64active · 2026-11-30
+      Axym TUIv0.27.0macOS (arm64 + x64), Linux x86_64, Windows x86_64active · 2026-12-09
 
       Axym Desktopv12.17.0macOS universal (.dmg)active · 2026-11-04
 
@@ -54,7 +54,7 @@ shellverifyCopy
 shasum -a 256 -c --ignore-missing SHA256SUMS.txt
 
 # Or check a single file directly
-shasum -a 256 axym-0.26.0-macos.tar.gz
+shasum -a 256 axym-0.27.0-macos.tar.gz
 
 Published artifacts
 

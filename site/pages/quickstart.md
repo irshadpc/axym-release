@@ -16,7 +16,7 @@ From download to your first governed session. Both products need at least one ag
 
 1. Download and extract
 
-Pick your platform. Each command downloads the published archive from tui-v0.26.0, extracts it, and runs the optional --install helper that copies the binary into your user path.
+Pick your platform. Each command downloads the published archive from tui-v0.27.0, extracts it, and runs the optional --install helper that copies the binary into your user path.
 
   macOS · Apple Silicon
   macOS · Intel
@@ -25,8 +25,8 @@ Pick your platform. Each command downloads the published archive from tui-v0.26.
 
   shellTUI · verified archiveCopy
 
-  curl -fLO https://github.com/irshadpc/axym-release/releases/download/tui-v0.26.0/axym-0.26.0-macos.tar.gz
-tar -xzf axym-0.26.0-macos.tar.gz
+  curl -fLO https://github.com/irshadpc/axym-release/releases/download/tui-v0.27.0/axym-0.27.0-macos.tar.gz
+tar -xzf axym-0.27.0-macos.tar.gz
 ./axym-macos-arm64 --install
 
 The macOS archive contains both axym-macos-arm64 and axym-macos-x64. Windows users can extract the zip and run axym-windows-x86_64.exe --install.
@@ -37,7 +37,7 @@ Put SHA256SUMS.txt from the same release beside the archive, then check it befor
 
   shellchecksum verificationCopy
 
-  curl -fLO https://github.com/irshadpc/axym-release/releases/download/tui-v0.26.0/SHA256SUMS.txt
+  curl -fLO https://github.com/irshadpc/axym-release/releases/download/tui-v0.27.0/SHA256SUMS.txt
 shasum -a 256 -c --ignore-missing SHA256SUMS.txt
 
 3. Confirm a provider

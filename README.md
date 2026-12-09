@@ -45,22 +45,22 @@ The full engineering app: governed plan, design, code, security, review and QA r
 ## Downloads
 
 Pick your platform. Each command downloads the published archive from
-`tui-v0.26.0`, extracts it, and runs the optional `--install` helper that
+`tui-v0.27.0`, extracts it, and runs the optional `--install` helper that
 copies the binary into your user path.
 
 ### TUI — macOS & Linux
 
 ```bash
-curl -fLO https://github.com/irshadpc/axym-release/releases/download/tui-v0.26.0/axym-0.26.0-macos.tar.gz
-tar xzf axym-0.26.0-macos.tar.gz
-./axym-0.26.0-macos.tar.gz --install
+curl -fLO https://github.com/irshadpc/axym-release/releases/download/tui-v0.27.0/axym-0.27.0-macos.tar.gz
+tar xzf axym-0.27.0-macos.tar.gz
+./axym-macos-arm64 --install
 ```
 
 ### TUI — Windows
 
-Download `axym-0.26.0-windows-x86_64.zip` from the
-[release page](https://github.com/irshadpc/axym-release/releases/tag/tui-v0.26.0),
-extract, and add `axym-0.26.0-windows-x86_64.exe` to your PATH.
+Download `axym-0.27.0-windows-x86_64.zip` from the
+[release page](https://github.com/irshadpc/axym-release/releases/tag/tui-v0.27.0),
+extract, and add `axym-0.27.0-windows-x86_64.exe` to your PATH.
 
 ### Desktop — macOS (one line)
 ### Desktop — Linux & Windows (12.16.0)
@@ -74,6 +74,6 @@ from the [desktop-v12.16.0 release page](https://github.com/irshadpc/axym-releas
 curl -fLO https://github.com/irshadpc/axym-release/releases/download/desktop-v12.17.0/Axym_12.17.0_universal.dmg
 ```
 
-Verify every download against [`SHA256SUMS.txt`](https://github.com/irshadpc/axym-release/releases/download/tui-v0.26.0/SHA256SUMS.txt)
+Verify every download against [`SHA256SUMS.txt`](https://github.com/irshadpc/axym-release/releases/download/tui-v0.27.0/SHA256SUMS.txt)
 (published with each release).
 <!-- features:end -->
