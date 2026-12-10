@@ -1,0 +1,348 @@
+name: Desktop native artifact certification
+
+# Certifies the PUBLISHED desktop assets on native runners:
+#   macOS   — DMG app bundle + Info.plist version + updater manifest
+#   Linux   — tar.gz ELF binary + installers + embedded version
+#   Windows — zip exe + WebView2Loader + PE version metadata
+#
+# Scope: desktop-v* tags only. This is ARTIFACT certification, not GUI runtime
+# certification: headless runners cannot render WebKitGTK/WebView2, so the app
+# is never launched. Verified without a display:
+#   - asset presence and SHA-256 (when SHA256SUMS.txt is published)
+#   - package structure and version metadata
+#   - latest.json: version, URLs point at the tag, non-empty signatures
+# Releases that do not ship an OS asset are recorded as SKIP, never PASS.
+#
+# The TUI train is certified by os-certification.yml (tui-v*); this workflow
+# skips those releases.
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Desktop release tag to certify (e.g. desktop-v12.16.0)"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  macos:
+    name: macOS DMG
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.event.release.tag_name, 'desktop-v')
+    runs-on: macos-15
+    timeout-minutes: 15
+    steps:
+      - name: Resolve tag and version
+        id: meta
+        shell: bash
+        run: |
+          tag="${{ github.event.release.tag_name || inputs.tag }}"
+          case "$tag" in
+            desktop-v*) ;;
+            *)
+              echo "::error::this workflow certifies desktop releases only (tag must start with desktop-v): $tag"
+              exit 1
+              ;;
+          esac
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "version=${tag#desktop-v}" >> "$GITHUB_OUTPUT"
+
+      - name: Download, verify and inspect DMG
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          tag="${{ steps.meta.outputs.tag }}"
+          version="${{ steps.meta.outputs.version }}"
+          mkdir -p dl
+
+          gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name' > assets.txt
+          dmg="$(grep -E "^Axym_${version}.*\.dmg$" assets.txt | head -1 || true)"
+          if [ -z "$dmg" ]; then
+            echo "SKIP  macOS DMG (release publishes no Axym_${version}*.dmg)"
+            echo "### macOS — SKIP (no DMG asset)" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          gh release download "$tag" --repo "$GITHUB_REPOSITORY" --pattern "$dmg" --dir dl
+
+          if grep -qx "SHA256SUMS.txt" assets.txt; then
+            gh release download "$tag" --repo "$GITHUB_REPOSITORY" --pattern SHA256SUMS.txt --dir dl
+            python3 - "dl" "$dmg" "$version" <<'PY'
+          import hashlib, pathlib, re, sys
+          base, asset, version = pathlib.Path(sys.argv[1]), sys.argv[2], sys.argv[3]
+          want = None
+          for line in (base / "SHA256SUMS.txt").read_text().splitlines():
+              parts = line.split()
+              if len(parts) >= 2 and re.sub(r"^\./", "", parts[-1]) == asset:
+                  want = parts[0].lower()
+                  break
+          if want is None:
+              raise SystemExit(f"no checksum line for {asset}")
+          got = hashlib.sha256((base / asset).read_bytes()).hexdigest()
+          if got != want:
+              raise SystemExit(f"sha256 mismatch: {got} != {want}")
+          print(f"PASS  sha256 {got}")
+          PY
+          else
+            echo "SKIP  sha256 (SHA256SUMS.txt not published)"
+          fi
+
+          mnt=""
+          cleanup() { [ -z "$mnt" ] || hdiutil detach "$mnt" >/dev/null 2>&1 || true; }
+          trap cleanup EXIT
+          mnt="$(hdiutil attach -nobrowse -readonly "dl/$dmg" | sed -n 's#.*\(/Volumes/.*\)#\1#p' | tail -1)"
+          [ -n "$mnt" ] || { echo "FAIL  cannot mount $dmg" >&2; exit 1; }
+          app="$(find "$mnt" -maxdepth 2 -name 'Axym.app' -type d | head -1)"
+          [ -n "$app" ] || { echo "FAIL  Axym.app not found in DMG" >&2; exit 1; }
+          got="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$app/Contents/Info.plist" 2>/dev/null || true)"
+          if [ "$got" != "$version" ]; then
+            echo "FAIL  app version '$got' != '$version'" >&2
+            exit 1
+          fi
+          echo "PASS  app Info.plist version $got"
+          hdiutil detach "$mnt" >/dev/null 2>&1 || true
+          mnt=""
+
+          if grep -qx "latest.json" assets.txt; then
+            gh release download "$tag" --repo "$GITHUB_REPOSITORY" --pattern latest.json --dir dl
+            python3 - "dl" "$tag" "$version" <<'PY'
+          import json, pathlib, sys
+          base, tag, version = pathlib.Path(sys.argv[1]), sys.argv[2], sys.argv[3]
+          manifest = json.loads((base / "latest.json").read_text())
+          if manifest.get("version") != version:
+              raise SystemExit(f"latest.json version {manifest.get('version')} != {version}")
+          platforms = manifest.get("platforms") or {}
+          darwin = {k: v for k, v in platforms.items() if k.startswith("darwin-")}
+          if not darwin:
+              raise SystemExit("latest.json has no darwin platform entry")
+          for key, row in darwin.items():
+              if not row.get("signature"):
+                  raise SystemExit(f"{key}: empty signature")
+              if f"/releases/download/{tag}/" not in (row.get("url") or ""):
+                  raise SystemExit(f"{key}: URL does not point at {tag}: {row.get('url')}")
+          print(f"PASS  latest.json version {version}, darwin entries {len(darwin)}")
+          PY
+          else
+            echo "SKIP  latest.json (not published)"
+          fi
+
+          if grep -qx "install-macos.sh" assets.txt; then
+            gh release download "$tag" --repo "$GITHUB_REPOSITORY" --pattern install-macos.sh --dir dl
+            grep -q "hdiutil" dl/install-macos.sh
+            grep -q "Axym.app" dl/install-macos.sh
+            echo "PASS  install-macos.sh present"
+          fi
+
+          if grep -qx "Axym.app.tar.gz" assets.txt; then
+            grep -qx "Axym.app.tar.gz.sig" assets.txt || { echo "FAIL  Axym.app.tar.gz has no .sig asset" >&2; exit 1; }
+            gh release download "$tag" --repo "$GITHUB_REPOSITORY" --pattern "Axym.app.tar.gz.sig" --dir dl
+            [ -s dl/Axym.app.tar.gz.sig ] || { echo "FAIL  Axym.app.tar.gz.sig is empty" >&2; exit 1; }
+            echo "PASS  updater archive signature present"
+          fi
+
+          {
+            echo "### macOS — PASS"
+            echo ""
+            echo "- asset: \`$dmg\`"
+            echo "- version: \`$version\` (Info.plist)"
+            echo "- checksum: verified when \`SHA256SUMS.txt\` is published"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  linux:
+    name: Linux tar.gz
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.event.release.tag_name, 'desktop-v')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Resolve tag and version
+        id: meta
+        shell: bash
+        run: |
+          tag="${{ github.event.release.tag_name || inputs.tag }}"
+          case "$tag" in
+            desktop-v*) ;;
+            *)
+              echo "::error::this workflow certifies desktop releases only (tag must start with desktop-v): $tag"
+              exit 1
+              ;;
+          esac
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "version=${tag#desktop-v}" >> "$GITHUB_OUTPUT"
+
+      - name: Download, verify and inspect tar.gz
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          tag="${{ steps.meta.outputs.tag }}"
+          version="${{ steps.meta.outputs.version }}"
+          asset="axym-${version}-linux-x86_64.tar.gz"
+          mkdir -p dl
+
+          gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name' > assets.txt
+          if ! grep -qx "$asset" assets.txt; then
+            echo "SKIP  Linux tar.gz (release publishes no $asset)"
+            echo "### Linux — SKIP (no tar.gz asset)" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          gh release download "$tag" --repo "$GITHUB_REPOSITORY" --pattern "$asset" --dir dl
+
+          if grep -qx "SHA256SUMS.txt" assets.txt; then
+            gh release download "$tag" --repo "$GITHUB_REPOSITORY" --pattern SHA256SUMS.txt --dir dl
+            python3 - "dl" "$asset" <<'PY'
+          import hashlib, pathlib, re, sys
+          base, asset = pathlib.Path(sys.argv[1]), sys.argv[2]
+          want = None
+          for line in (base / "SHA256SUMS.txt").read_text().splitlines():
+              parts = line.split()
+              if len(parts) >= 2 and re.sub(r"^\./", "", parts[-1]) == asset:
+                  want = parts[0].lower()
+                  break
+          if want is None:
+              raise SystemExit(f"no checksum line for {asset}")
+          got = hashlib.sha256((base / asset).read_bytes()).hexdigest()
+          if got != want:
+              raise SystemExit(f"sha256 mismatch: {got} != {want}")
+          print(f"PASS  sha256 {got}")
+          PY
+          else
+            echo "SKIP  sha256 (SHA256SUMS.txt not published)"
+          fi
+
+          tar -xzf "dl/$asset" -C dl
+          bin="dl/axym-linux/axym"
+          [ -x "$bin" ] || { echo "FAIL  $bin missing or not executable" >&2; exit 1; }
+          file "$bin" | grep -q "ELF 64-bit"
+          file "$bin" | grep -q "x86-64"
+          echo "PASS  ELF 64-bit x86-64 binary"
+          for f in install.sh axym.sh icons/axym.png; do
+            [ -f "dl/axym-linux/$f" ] || { echo "FAIL  axym-linux/$f missing" >&2; exit 1; }
+          done
+          echo "PASS  installer layout"
+          strings -a "$bin" | grep -qF "$version"
+          echo "PASS  embedded version string $version"
+
+          if grep -qx "latest.json" assets.txt; then
+            gh release download "$tag" --repo "$GITHUB_REPOSITORY" --pattern latest.json --dir dl
+            python3 - "dl" "$tag" "$version" <<'PY'
+          import json, pathlib, sys
+          base, tag, version = pathlib.Path(sys.argv[1]), sys.argv[2], sys.argv[3]
+          manifest = json.loads((base / "latest.json").read_text())
+          if manifest.get("version") != version:
+              raise SystemExit(f"latest.json version {manifest.get('version')} != {version}")
+          for key, row in (manifest.get("platforms") or {}).items():
+              if f"/releases/download/{tag}/" not in (row.get("url") or ""):
+                  raise SystemExit(f"{key}: URL does not point at {tag}: {row.get('url')}")
+          print(f"PASS  latest.json version {version}")
+          PY
+          fi
+
+          {
+            echo "### Linux — PASS"
+            echo ""
+            echo "- asset: \`$asset\`"
+            echo "- binary: ELF 64-bit x86-64"
+            echo "- version: embedded \`$version\`"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  windows:
+    name: Windows zip
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.event.release.tag_name, 'desktop-v')
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - name: Resolve tag and version
+        id: meta
+        shell: pwsh
+        run: |
+          $tag = "${{ github.event.release.tag_name || inputs.tag }}"
+          if ($tag -notmatch '^desktop-v') {
+            throw "this workflow certifies desktop releases only (tag must start with desktop-v): $tag"
+          }
+          "tag=$tag" >> $env:GITHUB_OUTPUT
+          "version=$($tag -replace '^desktop-v','')" >> $env:GITHUB_OUTPUT
+
+      - name: Download, verify and inspect zip
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $ErrorActionPreference = "Stop"
+          $tag = "${{ steps.meta.outputs.tag }}"
+          $version = "${{ steps.meta.outputs.version }}"
+          $asset = "axym-$version-windows-x86_64.zip"
+          New-Item -ItemType Directory -Force -Path dl | Out-Null
+
+          gh release view $tag --repo $env:GITHUB_REPOSITORY --json assets --jq '.assets[].name' |
+            Set-Content assets.txt
+          if ($LASTEXITCODE -ne 0) { throw "gh release view failed" }
+          if (-not (Select-String -Path assets.txt -Pattern "^$([regex]::Escape($asset))$" -Quiet)) {
+            Write-Host "SKIP  Windows zip (release publishes no $asset)"
+            "### Windows — SKIP (no zip asset)" | Out-File -Append -Encoding utf8NoBOM $env:GITHUB_STEP_SUMMARY
+            exit 0
+          }
+          gh release download $tag --repo $env:GITHUB_REPOSITORY --pattern $asset --dir dl
+          if ($LASTEXITCODE -ne 0) { throw "gh release download failed" }
+
+          if (Select-String -Path assets.txt -Pattern '^SHA256SUMS.txt$' -Quiet) {
+            gh release download $tag --repo $env:GITHUB_REPOSITORY --pattern SHA256SUMS.txt --dir dl
+            if ($LASTEXITCODE -ne 0) { throw "checksum download failed" }
+            $want = $null
+            foreach ($line in Get-Content "dl/SHA256SUMS.txt") {
+              $parts = $line -split '\s+'
+              if ($parts.Count -ge 2 -and (($parts[-1] -replace '^\./','') -eq $asset)) {
+                $want = $parts[0].ToLower(); break
+              }
+            }
+            if (-not $want) { throw "no checksum line for $asset" }
+            $got = (Get-FileHash "dl/$asset" -Algorithm SHA256).Hash.ToLower()
+            if ($got -ne $want) { throw "sha256 mismatch: $got != $want" }
+            Write-Host "PASS  sha256 $got"
+          } else {
+            Write-Host "SKIP  sha256 (SHA256SUMS.txt not published)"
+          }
+
+          Expand-Archive -Path "dl/$asset" -DestinationPath dl -Force
+          $exe = Get-ChildItem dl -Recurse -Filter axym.exe | Select-Object -First 1
+          if (-not $exe) { throw "axym.exe missing from $asset" }
+          if (-not (Get-ChildItem dl -Recurse -Filter WebView2Loader.dll | Select-Object -First 1)) {
+            throw "WebView2Loader.dll missing from $asset"
+          }
+          $vi = $exe.VersionInfo
+          $candidates = @($vi.FileVersion, $vi.ProductVersion) | Where-Object { $_ }
+          $hit = $candidates | Where-Object { $_ -match [regex]::Escape($version) } | Select-Object -First 1
+          if (-not $hit) {
+            throw "PE version metadata does not contain $version (FileVersion='$($vi.FileVersion)', ProductVersion='$($vi.ProductVersion)')"
+          }
+          Write-Host "PASS  PE version metadata $hit"
+          Write-Host "PASS  WebView2Loader.dll present"
+
+          if (Select-String -Path assets.txt -Pattern '^latest.json$' -Quiet) {
+            gh release download $tag --repo $env:GITHUB_REPOSITORY --pattern latest.json --dir dl
+            if ($LASTEXITCODE -ne 0) { throw "latest.json download failed" }
+            $manifest = Get-Content "dl/latest.json" -Raw | ConvertFrom-Json
+            if ($manifest.version -ne $version) {
+              throw "latest.json version $($manifest.version) != $version"
+            }
+            foreach ($prop in $manifest.platforms.PSObject.Properties) {
+              if (-not $prop.Value.signature) { throw "$($prop.Name): empty signature" }
+              if ($prop.Value.url -notmatch [regex]::Escape("/releases/download/$tag/")) {
+                throw "$($prop.Name): URL does not point at $tag"
+              }
+            }
+            Write-Host "PASS  latest.json version $version"
+          }
+
+          @(
+            "### Windows — PASS",
+            "",
+            "- asset: $asset",
+            "- exe version metadata: $hit",
+            "- WebView2Loader.dll present"
+          ) | Out-File -Append -Encoding utf8NoBOM $env:GITHUB_STEP_SUMMARY
