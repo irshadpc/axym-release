@@ -1,12 +1,17 @@
-name: Native OS certification
+name: TUI native OS certification
 
 # Certifies the PUBLISHED TUI assets on their native operating systems:
 # Windows x64, Linux x64, macOS x64 and macOS arm64. This is release evidence,
 # not a build dependency — the product repo's CI remains local-first.
 #
 # Every job downloads the real GitHub release asset, verifies it against the
-# release's SHA256SUMS.txt, then executes `--version` and
-# `schema verify-proof` (parsed as JSON) on the native runner.
+# release's SHA256SUMS.txt, then executes `--version`, `--help`,
+# `schema verify-proof` (parsed as JSON) and `--features` on the native runner.
+#
+# Scope: TUI tags only (`tui-v*`). The same repository also publishes desktop
+# releases (`desktop-v*`, DMG/AppImage/deb/rpm/zip via
+# desktop/scripts/release-*.sh); those are a separate release train and are
+# deliberately skipped here instead of failing this workflow.
 
 on:
   release:
@@ -14,7 +19,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "Release tag to certify (e.g. tui-v0.27.0)"
+        description: "TUI release tag to certify (e.g. tui-v0.27.0)"
         required: true
         type: string
 
@@ -24,6 +29,7 @@ permissions:
 jobs:
   unix:
     name: ${{ matrix.label }}
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.event.release.tag_name, 'tui-v')
     runs-on: ${{ matrix.os }}
     timeout-minutes: 10
     strategy:
@@ -52,6 +58,13 @@ jobs:
             echo "no release tag supplied"
             exit 1
           fi
+          case "$tag" in
+            tui-v*) ;;
+            *)
+              echo "::error::this workflow certifies TUI releases only (tag must start with tui-v): $tag"
+              exit 1
+              ;;
+          esac
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
           echo "version=${tag#tui-v}" >> "$GITHUB_OUTPUT"
 
@@ -114,6 +127,7 @@ jobs:
 
   windows:
     name: Windows x86_64
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.event.release.tag_name, 'tui-v')
     runs-on: windows-latest
     timeout-minutes: 10
     steps:
@@ -123,6 +137,7 @@ jobs:
         run: |
           $tag = "${{ github.event.release.tag_name || inputs.tag }}"
           if ([string]::IsNullOrWhiteSpace($tag)) { throw "no release tag supplied" }
+          if ($tag -notmatch '^tui-v') { throw "this workflow certifies TUI releases only (tag must start with tui-v): $tag" }
           "tag=$tag" >> $env:GITHUB_OUTPUT
           "version=$($tag -replace '^tui-v','')" >> $env:GITHUB_OUTPUT
 
