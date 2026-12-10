@@ -91,9 +91,15 @@ jobs:
             echo "version mismatch: got '$out', want 'axym $version'"
             exit 1
           fi
+          echo "version OK: $out"
+
+          "$bin" --help > help.txt
+          grep -q "Axym terminal agent" help.txt
+          echo "help OK: $(wc -l < help.txt) lines"
 
           "$bin" schema verify-proof > schema.json
           python3 -c 'import json; json.load(open("schema.json"))'
+          echo "schema OK: $(wc -c < schema.json) bytes"
 
           {
             echo "### ${{ matrix.label }} — PASS"
@@ -145,10 +151,16 @@ jobs:
           if ($out -ne "axym $version") {
             throw "version mismatch: got '$out', want 'axym $version'"
           }
+          Write-Host "version OK: $out"
+
+          $help = (& $exe --help | Out-String)
+          if ($help -notmatch "Axym terminal agent") { throw "help output missing banner" }
+          Write-Host "help OK"
 
           & $exe schema verify-proof | Out-File -Encoding utf8NoBOM dl/schema.json
           if ($LASTEXITCODE -ne 0) { throw "schema command failed" }
           Get-Content "dl/schema.json" -Raw | ConvertFrom-Json | Out-Null
+          Write-Host "schema OK: $((Get-Item dl/schema.json).Length) bytes"
 
           @(
             "### Windows x86_64 — PASS",
