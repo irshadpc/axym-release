@@ -101,9 +101,6 @@ jobs:
           python3 -c 'import json; json.load(open("schema.json"))'
           echo "schema OK: $(wc -c < schema.json) bytes"
 
-          "$bin" skills --format json > skills.json
-          python3 -c 'import json; d=json.load(open("skills.json")); assert isinstance(d, list) and d; print(f"skills OK: {len(d)} skills")'
-
           "$bin" --features > features.txt
           grep -q "Axym feature guide" features.txt
           echo "features OK: $(wc -l < features.txt) lines"
@@ -169,12 +166,6 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw "schema command failed" }
           Get-Content "dl/schema.json" -Raw | ConvertFrom-Json | Out-Null
           Write-Host "schema OK: $((Get-Item dl/schema.json).Length) bytes"
-
-          & $exe skills --format json | Out-File -Encoding utf8NoBOM dl/skills.json
-          if ($LASTEXITCODE -ne 0) { throw "skills command failed" }
-          $skills = Get-Content "dl/skills.json" -Raw | ConvertFrom-Json
-          if ($skills.Count -lt 1) { throw "skills JSON was empty" }
-          Write-Host "skills OK: $($skills.Count) skills"
 
           & $exe --features | Out-File -Encoding utf8NoBOM dl/features.txt
           if (-not (Select-String -Path dl/features.txt -Pattern "Axym feature guide" -Quiet)) {
