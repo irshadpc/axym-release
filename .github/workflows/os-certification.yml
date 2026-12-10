@@ -1,0 +1,159 @@
+name: Native OS certification
+
+# Certifies the PUBLISHED TUI assets on their native operating systems:
+# Windows x64, Linux x64, macOS x64 and macOS arm64. This is release evidence,
+# not a build dependency — the product repo's CI remains local-first.
+#
+# Every job downloads the real GitHub release asset, verifies it against the
+# release's SHA256SUMS.txt, then executes `--version` and
+# `schema verify-proof` (parsed as JSON) on the native runner.
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to certify (e.g. tui-v0.27.0)"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  unix:
+    name: ${{ matrix.label }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            label: Linux x86_64
+            suffix: linux-x86_64.tar.gz
+            bin: axym-linux-x86_64
+          - os: macos-15-intel
+            label: macOS x86_64
+            suffix: macos.tar.gz
+            bin: axym-macos-x64
+          - os: macos-15
+            label: macOS arm64
+            suffix: macos.tar.gz
+            bin: axym-macos-arm64
+    steps:
+      - name: Resolve tag and version
+        id: meta
+        shell: bash
+        run: |
+          tag="${{ github.event.release.tag_name || inputs.tag }}"
+          if [ -z "$tag" ]; then
+            echo "no release tag supplied"
+            exit 1
+          fi
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "version=${tag#tui-v}" >> "$GITHUB_OUTPUT"
+
+      - name: Download, verify and execute
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          tag="${{ steps.meta.outputs.tag }}"
+          version="${{ steps.meta.outputs.version }}"
+          asset="axym-$version-${{ matrix.suffix }}"
+
+          mkdir -p dl
+          gh release download "$tag" --repo "$GITHUB_REPOSITORY" \
+            --pattern "$asset" --pattern SHA256SUMS.txt --dir dl
+          cd dl
+
+          python3 - "$asset" <<'PY'
+          import hashlib, pathlib, sys
+          asset = sys.argv[1]
+          lines = pathlib.Path("SHA256SUMS.txt").read_text().splitlines()
+          want = next(line.split()[0] for line in lines if line.split()[-1] == asset)
+          got = hashlib.sha256(pathlib.Path(asset).read_bytes()).hexdigest()
+          if got != want:
+              raise SystemExit(f"sha256 mismatch: {got} != {want}")
+          print(f"sha256 OK: {got}")
+          PY
+
+          tar -xzf "$asset"
+          bin="./${{ matrix.bin }}"
+          chmod +x "$bin"
+          [ "$(uname -s)" != "Darwin" ] || xattr -dr com.apple.quarantine "$bin" 2>/dev/null || true
+
+          out="$("$bin" --version | tr -d '\r')"
+          if [ "$out" != "axym $version" ]; then
+            echo "version mismatch: got '$out', want 'axym $version'"
+            exit 1
+          fi
+
+          "$bin" schema verify-proof > schema.json
+          python3 -c 'import json; json.load(open("schema.json"))'
+
+          {
+            echo "### ${{ matrix.label }} — PASS"
+            echo ""
+            echo "- version: $out"
+            echo "- schema verify-proof: valid JSON"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  windows:
+    name: Windows x86_64
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - name: Resolve tag and version
+        id: meta
+        shell: pwsh
+        run: |
+          $tag = "${{ github.event.release.tag_name || inputs.tag }}"
+          if ([string]::IsNullOrWhiteSpace($tag)) { throw "no release tag supplied" }
+          "tag=$tag" >> $env:GITHUB_OUTPUT
+          "version=$($tag -replace '^tui-v','')" >> $env:GITHUB_OUTPUT
+
+      - name: Download, verify and execute
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $ErrorActionPreference = "Stop"
+          $tag = "${{ steps.meta.outputs.tag }}"
+          $version = "${{ steps.meta.outputs.version }}"
+          $asset = "axym-$version-windows-x86_64.zip"
+
+          New-Item -ItemType Directory -Force -Path dl | Out-Null
+          gh release download $tag --repo $env:GITHUB_REPOSITORY `
+            --pattern $asset --pattern SHA256SUMS.txt --dir dl
+          if ($LASTEXITCODE -ne 0) { throw "gh release download failed" }
+
+          $line = Get-Content "dl/SHA256SUMS.txt" |
+            Where-Object { $_ -match [regex]::Escape($asset) } |
+            Select-Object -First 1
+          if (-not $line) { throw "no checksum for $asset" }
+          $want = ($line -split '\s+')[0].ToLower()
+          $got = (Get-FileHash "dl/$asset" -Algorithm SHA256).Hash.ToLower()
+          if ($got -ne $want) { throw "sha256 mismatch: $got != $want" }
+
+          Expand-Archive -Path "dl/$asset" -DestinationPath dl -Force
+          $exe = "dl/axym-windows-x86_64.exe"
+          $out = (& $exe --version | Out-String).Trim()
+          if ($out -ne "axym $version") {
+            throw "version mismatch: got '$out', want 'axym $version'"
+          }
+
+          & $exe schema verify-proof | Out-File -Encoding utf8NoBOM dl/schema.json
+          if ($LASTEXITCODE -ne 0) { throw "schema command failed" }
+          Get-Content "dl/schema.json" -Raw | ConvertFrom-Json | Out-Null
+
+          @(
+            "### Windows x86_64 — PASS",
+            "",
+            "- version: $out",
+            "- schema verify-proof: valid JSON",
+            "- sha256: $got"
+          ) | Out-File -Append -Encoding utf8NoBOM $env:GITHUB_STEP_SUMMARY
