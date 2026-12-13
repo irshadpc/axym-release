@@ -72,19 +72,27 @@
       {
         "name": "MergeTrainRequiresVerifiedReceipt",
         "meaning": "the opt-in merge train finishes only after the receipt sealed and verified, sequentially in merge order, stopping at the first failure (finished is a downward-closed prefix)"
+      },
+      {
+        "name": "FailoverBoundedByBudget",
+        "meaning": "provider attempts (primary + failovers) never exceed the track budget; lease violations and cancellations never fail over"
+      },
+      {
+        "name": "CancellationLeavesEvidence",
+        "meaning": "operator cancellation terminates providers, settles tracks as cancelled, and writes handoffs plus quarantine patches"
       }
     ]
   },
   "verification": {
     "tla": {
       "models": [
-        "SwarmCoordination (original: 12,288 distinct states)",
-        "SwarmCoordinationPool (declared dependency + pool of 2: 5,331 distinct states)"
+        "SwarmCoordination (original: 13,668 distinct states)",
+        "SwarmCoordinationPool (declared dependency + pool of 2: 7,121 distinct states)"
       ],
       "tool": "scripts/tlc-check.sh (full lane)",
       "mutationSensitivity": "5 guard deletions each DETECTED in a throwaway copy (2026-12-13)"
     },
-    "seededFaults": "9 coordination faults catalogued in scripts/seeded-faults.py, all DETECTED (2026-12-12)",
+    "seededFaults": "13 swarm coordination faults catalogued in scripts/seeded-faults.py, all DETECTED (9 original + StartAfterDeps, BoundedPool, chain link, chain head; 2026-12-13)",
     "regression": "cross-track lane: every track oracle in merge order + tui fast lane, through gate-runner.sh"
   },
   "receipt": {
@@ -131,9 +139,15 @@
     "maxTracks": 3,
     "example": "scripts/swarm/example-plan.json",
     "optional": [
+      "baseBranch",
+      "gateLockPath",
       "maxConcurrency",
+      "swarmId",
+      "tracks[].branch",
       "tracks[].dependsOn",
-      "tracks[].leaseDenyGlobs"
+      "tracks[].failoverProviders",
+      "tracks[].leaseDenyGlobs",
+      "tracks[].prompt"
     ]
   }
 }
