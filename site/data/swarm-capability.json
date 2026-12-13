@@ -1,0 +1,134 @@
+{
+  "capability": "governed-swarm",
+  "schemaVersion": 1,
+  "title": "Axym governed swarm (bounded parallel agent coordination)",
+  "summary": "Strategy-before-agents parallelism: every track declares exclusive surfaces and a locked oracle before any agent is dispatched. Coordination invariants are proven in TLA+ (specs/SwarmCoordination.tla, TLC-exhaustive) and enforced by code. Receipts are Ed25519-signed on the repo trust root. The human merge gate is absolute: a swarm run never merges, it writes promotion requests with the exact aeos-worktree finish commands.",
+  "components": {
+    "planValidator": "scripts/swarm/plan.mjs",
+    "leaseRegistry": "scripts/swarm/leases.mjs",
+    "dispatcher": "scripts/swarm/dispatch.mjs",
+    "campaign": "scripts/swarm/campaign.mjs",
+    "regressionLane": "scripts/swarm/regression.mjs",
+    "receipts": "scripts/swarm/receipt.mjs",
+    "realHooks": "scripts/swarm/execute.mjs",
+    "commitSafetyNet": "scripts/swarm/commit.mjs",
+    "providerSmoke": "scripts/swarm-provider-smoke.mjs",
+    "cli": "scripts/swarm-cli.mjs",
+    "tuiCommand": "/swarm",
+    "formalModel": "specs/SwarmCoordination.tla",
+    "autoPartitioner": "scripts/swarm/partition.mjs",
+    "partitionCli": "scripts/swarm-partition.mjs",
+    "concurrencyBench": "scripts/swarm-bench.mjs"
+  },
+  "invariants": [
+    {
+      "name": "NoDoubleClaim",
+      "meaning": "each surface is held by at most one agent at any time"
+    },
+    {
+      "name": "GateMutualExclusion",
+      "meaning": "at most one agent holds the heavy-gate lock (gate-runner.sh)"
+    },
+    {
+      "name": "PromotionRequiresProof",
+      "meaning": "promotion requires a passed gate, a receipt, and every earlier-ordered track promoted"
+    },
+    {
+      "name": "FailedAgentReleasesResources",
+      "meaning": "a crashed agent's leases are released (cleanup in finally)"
+    },
+    {
+      "name": "ReceiptsOnlyForPromoted",
+      "meaning": "a receipt exists only for a promoted track"
+    }
+  ],
+  "safetyNets": {
+    "note": "Code-enforced and unit-tested; not part of the TLA+ model above.",
+    "rules": [
+      {
+        "name": "GateTrustsCommittedState",
+        "meaning": "a track is sealed only if its oracle passed, its worktree is clean and its branch has at least one commit beyond main"
+      },
+      {
+        "name": "DispatcherCommitsInSurfaceOnly",
+        "meaning": "work a provider left uncommitted is committed by the dispatcher for that track's surfaces only; an out-of-surface edit is never committed on a provider's behalf and fails the track with the file list"
+      },
+      {
+        "name": "FinishCommandNeedsVerifiedReceipt",
+        "meaning": "a finish command is printed, and a promotion reported PENDING, only for a run whose receipt verifies; every other promotion is UNSAFE — do NOT merge"
+      },
+      {
+        "name": "OneRunIdPerCampaign",
+        "meaning": "the branches, the promotion requests and the receipt share one run id"
+      },
+      {
+        "name": "NoOutOfScopePromotion",
+        "meaning": "uncommitted out-of-surface work fails the track and terminates its provider; committed out-of-surface work fails the track at the gate"
+      },
+      {
+        "name": "ReceiptChainIntegrity",
+        "meaning": "each signed receipt names the hash of its predecessor; a missing or altered predecessor marks the run CHAIN-BROKEN and its promotions UNSAFE"
+      }
+    ]
+  },
+  "verification": {
+    "tla": {
+      "models": [
+        "SwarmCoordination (original: 12,288 distinct states)",
+        "SwarmCoordinationPool (declared dependency + pool of 2: 5,331 distinct states)"
+      ],
+      "tool": "scripts/tlc-check.sh (full lane)",
+      "mutationSensitivity": "5 guard deletions each DETECTED in a throwaway copy (2026-12-13)"
+    },
+    "seededFaults": "9 coordination faults catalogued in scripts/seeded-faults.py, all DETECTED (2026-12-12)",
+    "regression": "cross-track lane: every track oracle in merge order + tui fast lane, through gate-runner.sh"
+  },
+  "receipt": {
+    "schema": "axym.swarm-receipt/v1",
+    "trustRoot": ".axym/keys/tx-ed25519.key.pem",
+    "verify": "node scripts/swarm-cli.mjs --status",
+    "sealedOnlyAfter": "green cross-track regression"
+  },
+  "interactionTiers": {
+    "read-only": [
+      "/swarm status",
+      "/swarm --plan <path>",
+      "node scripts/swarm-cli.mjs --plan <path> --dry-run",
+      "node scripts/swarm-cli.mjs --status",
+      "node scripts/swarm-cli.mjs --schema",
+      "/swarm board (on-demand snapshot of leases, handoffs, promotions and receipt verdicts)"
+    ],
+    "action": [
+      "node scripts/swarm-cli.mjs --plan <path> --run (spends provider quota; writes promotion requests; prints finish commands only when the run's receipt verified)",
+      "node scripts/swarm-provider-smoke.mjs [<provider> ...] (spends provider quota; measures whether a provider gets a track past the commit contract)",
+      "node scripts/swarm-partition.mjs --goal \"<outcome>\" --changed <rev> (proposes disjoint surfaces; oracles stay empty until a human locks them)",
+      "node scripts/swarm-bench.mjs (spends provider quota; 1-vs-3 on T-048 fixtures)"
+    ],
+    "human-only": [
+      "bash .ai/scripts/aeos-worktree.sh finish swarm-<runId>-<trackId> (the merge itself)"
+    ]
+  },
+  "planSchema": {
+    "schemaVersion": 1,
+    "required": [
+      "schemaVersion",
+      "goal",
+      "tracks"
+    ],
+    "track": {
+      "id": "string (unique)",
+      "surfaceGlobs": "non-empty, disjoint across tracks",
+      "oracle": "locked command — strategy before agents",
+      "provider": "codex|claude|opencode|gemini|agy|antigravity (optional; headless-mapped subset at dispatch)",
+      "budget": "1..5",
+      "order": "integer, unique — merge sequence"
+    },
+    "maxTracks": 3,
+    "example": "scripts/swarm/example-plan.json",
+    "optional": [
+      "maxConcurrency",
+      "tracks[].dependsOn",
+      "tracks[].leaseDenyGlobs"
+    ]
+  }
+}
