@@ -3154,6 +3154,44 @@
       ],
       "title": "Agent-native documentation",
       "user_problem": "I want my coding agent to learn what the system can do and set it up correctly without a human briefing it first."
+    },
+    {
+      "id": "feat-governed-swarm",
+      "name": "Governed swarm",
+      "group": "fleet",
+      "icon": "cpu",
+      "summary": "Bounded parallel agent tracks with exclusive surfaces, locked oracles and signed receipts; a human merges.",
+      "commands": [
+        "/swarm status",
+        "/swarm board",
+        "node scripts/swarm-cli.mjs --plan plan.json --dry-run"
+      ],
+      "search": "swarm governed parallel tracks lease oracle receipt merge gate concurrency t-089",
+      "maturity": "stable",
+      "introduced_in": "0.27.0",
+      "problem": "Parallel agents step on each other's files, merge in the wrong order, and leave no trustworthy record of what was verified.",
+      "what_it_is": "Strategy-before-agents coordination: every track declares exclusive file surfaces and a locked pass/fail command before any agent runs. Tracks work in isolated worktrees under atomic leases, an integration lane re-verifies the combined state, and a signed receipt seals the run. Merging stays human-gated by default, with an opt-in sequential train after a verified receipt.",
+      "why_it_matters": "Surfaces cannot overlap, promotion needs a sealed receipt, and history cannot be quietly rewritten: each receipt names the hash of the one before it, and a missing predecessor marks the run broken.",
+      "use_it": "/swarm status · /swarm board · node scripts/swarm-cli.mjs --plan plan.json --dry-run",
+      "surfaces": [
+        "TUI",
+        "Desktop",
+        "CLI / Runtime"
+      ],
+      "limitations": "Desktop is read-only status; real runs stay in the CLI. Claude and Codex need signed-in accounts on the machine in use.",
+      "one_liner": "Bounded parallel agent tracks with exclusive surfaces, locked oracles and signed receipts; a human merges.",
+      "command": "/swarm status",
+      "tab": "core",
+      "story_chapter": 5,
+      "node_id": 5,
+      "flagship": false,
+      "is_new_24": false,
+      "surface": [
+        "TUI",
+        "Desktop",
+        "CLI / Runtime"
+      ],
+      "interaction": "action"
     }
   ],
   "tabs": {

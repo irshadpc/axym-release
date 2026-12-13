@@ -1201,6 +1201,10 @@
     if (cap.problem) body.appendChild(drawerSection('User problem', cap.problem));
     body.appendChild(drawerSection('What it is', cap.what_it_is));
     body.appendChild(drawerSection('Why it matters', cap.why_it_matters));
+    if (cap.id === 'feat-governed-swarm' && SWARM_CAPABILITY && SWARM_CAPABILITY.invariants) {
+      var swarmText = SWARM_CAPABILITY.invariants.map(function (i) { return i.name + ' — ' + i.meaning; }).join('\n');
+      body.appendChild(drawerSection('Coordination invariants (from the signed twin)', swarmText));
+    }
 
     var use = document.createElement('section');
     use.className = 'fx-drawer-sec';
@@ -1739,6 +1743,14 @@
       .then(function (r) { if (!r.ok) throw new Error('manifest HTTP ' + r.status); return r.json(); })
       .then(function (data) { PROOF_MANIFEST = data; })
       .catch(function () { PROOF_MANIFEST = null; });
+  }
+
+  var SWARM_CAPABILITY = null;
+  function loadSwarmCapability() {
+    return fetch('./data/swarm-capability.json')
+      .then(function (r) { if (!r.ok) throw new Error('swarm twin HTTP ' + r.status); return r.json(); })
+      .then(function (data) { SWARM_CAPABILITY = data; })
+      .catch(function () { SWARM_CAPABILITY = null; });
   }
 
   function artifactGroups() {
@@ -2365,6 +2377,7 @@
       .then(function () {
         if (currentRoute === 'features') renderStory();
       });
+    loadSwarmCapability();
     loadReleases().then(function () {
       applyReleaseData();
     });
