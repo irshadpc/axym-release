@@ -68,6 +68,10 @@
       {
         "name": "ReceiptChainIntegrity",
         "meaning": "each signed receipt names the hash of its predecessor; a missing or altered predecessor marks the run CHAIN-BROKEN and its promotions UNSAFE"
+      },
+      {
+        "name": "MergeTrainRequiresVerifiedReceipt",
+        "meaning": "the opt-in merge train finishes only after the receipt sealed and verified, sequentially in merge order, stopping at the first failure (finished is a downward-closed prefix)"
       }
     ]
   },
@@ -102,7 +106,8 @@
       "node scripts/swarm-cli.mjs --plan <path> --run (spends provider quota; writes promotion requests; prints finish commands only when the run's receipt verified)",
       "node scripts/swarm-provider-smoke.mjs [<provider> ...] (spends provider quota; measures whether a provider gets a track past the commit contract)",
       "node scripts/swarm-partition.mjs --goal \"<outcome>\" --changed <rev> (proposes disjoint surfaces; oracles stay empty until a human locks them)",
-      "node scripts/swarm-bench.mjs (spends provider quota; 1-vs-3 on T-048 fixtures)"
+      "node scripts/swarm-bench.mjs (spends provider quota; 1-vs-3 on T-048 fixtures)",
+      "node scripts/swarm-cli.mjs --plan <path> --run with plan mergeTrain:true (finishes promoted branches sequentially after a verified receipt; default false = human gate)"
     ],
     "human-only": [
       "bash .ai/scripts/aeos-worktree.sh finish swarm-<runId>-<trackId> (the merge itself)"
