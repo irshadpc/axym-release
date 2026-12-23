@@ -27,13 +27,21 @@ const OUTPUT = resolve(HERE, '../site/data/releases.json');
 const REPO = 'irshadpc/axym-release';
 const REPO_URL = `https://github.com/${REPO}`;
 const DOWNLOADS = `${REPO_URL}/releases/download`;
-const TUI_TAG = 'tui-v0.27.0';
-const TUI_VERSION = '0.27.0';
+const TUI_TAG = 'tui-v0.28.0';
+const TUI_VERSION = '0.28.0';
 const DESKTOP_TAG = 'desktop-v12.17.0';
 
 // Verified release history (tags, names and dates read from GitHub).
 // Notes are limited to statements supported by the release body or README.
 const RELEASE_HISTORY = [
+  {
+    "tag": "tui-v0.28.0",
+    "product": "TUI",
+    "version": "0.28.0",
+    "date": "2026-12-23",
+    "name": "Axym TUI 0.28.0",
+    "note": "Stage 1 zero-leakage boundary (fenced untrusted ingress, Seatbelt parity guard, kernel-probed confinement) and Stage 2 transactional engineering (opt-in per-turn git_worktree isolation, grant-ledger approval bit, evidence-store stability lock) plus deterministic provider ranks and the certification hardening (lane watchdogs, merge-gate guard, dependency sweeps).",
+  },
   {
     "tag": "tui-v0.27.0",
     "product": "TUI",
@@ -89,6 +97,20 @@ const RELEASE_HISTORY = [
 // Verified baseline — real release metadata (captured from GitHub 2026-11-24)
 // ---------------------------------------------------------------------------
 const BASELINE_RELEASES = {
+  'tui-v0.28.0': {
+    tagName: 'tui-v0.28.0',
+    publishedAt: '2026-12-23T05:20:55Z',
+    assets: [
+      { name: 'axym-0.28.0-linux-x86_64.tar.gz', digest: 'sha256:bf2880e8f81c0e2950048a088427dec3e8980a4644c6d4ba543e2887d115747f', size: 37754331 },
+      { name: 'axym-0.28.0-macos.tar.gz', digest: 'sha256:844e9e2615f9ba15125d711d08d2929810836c29521cb8d1f772aa34492c048c', size: 56073022 },
+      { name: 'axym-0.28.0-windows-x86_64.zip', digest: 'sha256:b8a4802182f9b7ee518233f3ad30358c0fa2f408ecd729dabf04716d979500d2', size: 40918786 },
+      { name: 'axym-tui-0.28.0-linux-x86_64.tar.gz', digest: 'sha256:8d7f9381955186dbf13af799c0ab97c8faa64b010400c436188d4aa1674577f0', size: 37754338 },
+      { name: 'axym-tui-0.28.0-macos.tar.gz', digest: 'sha256:b7137cfc1a4b349edc72c0ac5ef235ab1f1dabb87d947b4a311e339f593cfece', size: 56073060 },
+      { name: 'axym-tui-0.28.0-windows-x86_64.zip', digest: 'sha256:17f61bd6c95233695543e5563df3d86f05d7470bd677c00803c3f4669ede517f', size: 40918794 },
+      { name: 'release-manifest.json', digest: 'sha256:3e7f5f4bb87ecb8b650a5263122e309c7555b7fb0fc6908c94f4ffb04ec019c5', size: 1191 },
+      { name: 'SHA256SUMS.txt', digest: 'sha256:258173c2899d5c08098d5356baec35809f8d38f9edf8e0fffe967f18a7e0734a', size: 584 },
+    ],
+  },
   'tui-v0.27.0': {
     tagName: 'tui-v0.27.0',
     publishedAt: '2026-12-09T20:03:12Z',
@@ -200,9 +222,9 @@ const BASELINE_RELEASES = {
 
 // The platform matrix the site renders. `file` is matched against real assets.
 const ARTIFACT_MATRIX = [
-  { product: 'tui', platform: 'macos', version: '0.27.0', tag: 'tui-v0.27.0', file: 'axym-0.27.0-macos.tar.gz', label: 'macOS (Apple Silicon + Intel)' },
-  { product: 'tui', platform: 'linux', version: '0.27.0', tag: 'tui-v0.27.0', file: 'axym-0.27.0-linux-x86_64.tar.gz', label: 'Linux x86_64' },
-  { product: 'tui', platform: 'windows', version: '0.27.0', tag: 'tui-v0.27.0', file: 'axym-0.27.0-windows-x86_64.zip', label: 'Windows x86_64' },
+  { product: 'tui', platform: 'macos', version: '0.28.0', tag: 'tui-v0.28.0', file: 'axym-0.28.0-macos.tar.gz', label: 'macOS (Apple Silicon + Intel)' },
+  { product: 'tui', platform: 'linux', version: '0.28.0', tag: 'tui-v0.28.0', file: 'axym-0.28.0-linux-x86_64.tar.gz', label: 'Linux x86_64' },
+  { product: 'tui', platform: 'windows', version: '0.28.0', tag: 'tui-v0.28.0', file: 'axym-0.28.0-windows-x86_64.zip', label: 'Windows x86_64' },
   { product: 'desktop', platform: 'macos', version: '12.17.0', tag: 'desktop-v12.17.0', file: 'Axym_12.17.0_universal.dmg', label: 'macOS (universal .dmg)' },
   { product: 'desktop', platform: 'linux', version: '12.16.0', tag: 'desktop-v12.16.0', file: 'axym-12.16.0-linux-x86_64.tar.gz', label: 'Linux x86_64 (latest cross-OS build)' },
   { product: 'desktop', platform: 'windows', version: '12.16.0', tag: 'desktop-v12.16.0', file: 'axym-12.16.0-windows-x86_64.zip', label: 'Windows x86_64 (latest cross-OS build)' },

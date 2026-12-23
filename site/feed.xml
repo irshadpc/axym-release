@@ -2,9 +2,16 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>Axym releases</title>
   <id>https://www.irshadpc.in/axym-release/</id>
-  <updated>2026-12-09T00:00:00Z</updated>
+  <updated>2026-12-23T00:00:00Z</updated>
   <link rel="self" href="https://www.irshadpc.in/axym-release/feed.xml"/>
   <link rel="alternate" href="https://www.irshadpc.in/axym-release/#releases"/>
+  <entry>
+    <id>https://www.irshadpc.in/axym-release/#releases-tui-v0.28.0</id>
+    <title>Axym TUI 0.28.0</title>
+    <updated>2026-12-23T00:00:00Z</updated>
+    <link rel="alternate" href="https://www.irshadpc.in/axym-release/#releases"/>
+    <summary>Stage 1 zero-leakage boundary (fenced untrusted ingress, Seatbelt parity guard, kernel-probed confinement) and Stage 2 transactional engineering (opt-in per-turn git_worktree isolation, grant-ledger approval bit, evidence-store stability lock) plus deterministic provider ranks and the certification hardening (lane watchdogs, merge-gate guard, dependency sweeps).</summary>
+  </entry>
   <entry>
     <id>https://www.irshadpc.in/axym-release/#releases-tui-v0.27.0</id>
     <title>Axym TUI 0.27.0</title>
