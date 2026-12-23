@@ -63,15 +63,15 @@ Download `axym-0.28.0-windows-x86_64.zip` from the
 extract, and add `axym-0.28.0-windows-x86_64.exe` to your PATH.
 
 ### Desktop — macOS (one line)
-### Desktop — Linux & Windows (12.16.0)
+### Desktop — Linux & Windows (12.18.0)
 
-Download `axym-12.16.0-linux-x86_64.tar.gz` or `axym-12.16.0-windows-x86_64.zip`
-from the [desktop-v12.16.0 release page](https://github.com/irshadpc/axym-release/releases/tag/desktop-v12.16.0).
+Download `axym-12.18.0-linux-x86_64.tar.gz` or `axym-12.18.0-windows-x86_64.zip`
+from the [desktop-v12.18.0 release page](https://github.com/irshadpc/axym-release/releases/tag/desktop-v12.18.0).
 
 
 
 ```bash
-curl -fLO https://github.com/irshadpc/axym-release/releases/download/desktop-v12.17.0/Axym_12.17.0_universal.dmg
+curl -fLO https://github.com/irshadpc/axym-release/releases/download/desktop-v12.18.0/Axym_12.18.0_universal.dmg
 ```
 
 Verify every download against [`SHA256SUMS.txt`](https://github.com/irshadpc/axym-release/releases/download/tui-v0.28.0/SHA256SUMS.txt)
