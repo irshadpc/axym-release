@@ -48,9 +48,9 @@
     <summary>Terminal capability probing, a fullscreen inline-image viewer, and mouse/focus handling that restores terminal state on exit.</summary>
   </entry>
   <entry>
-    <id>https://www.irshadpc.in/axym-release/#releases-desktop-v12.17.0</id>
-    <title>Axym Desktop 12.17.0</title>
-    <updated>2026-11-04T00:00:00Z</updated>
+    <id>https://www.irshadpc.in/axym-release/#releases-desktop-v12.18.0</id>
+    <title>Axym Desktop 12.18.0</title>
+    <updated>2026-12-23T00:00:00Z</updated>
     <link rel="alternate" href="https://www.irshadpc.in/axym-release/#releases"/>
     <summary>Runtime correctness fixes, fresh-context review, multi-provider orchestration, the remote tunnel and the plugin system. macOS build this cycle.</summary>
   </entry>

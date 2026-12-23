@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T05:27:11.191Z",
+  "generatedAt": "2026-12-23T14:15:45.268Z",
   "repo": "irshadpc/axym-release",
   "tui": {
     "version": "v0.28.0",
@@ -13,13 +13,13 @@
     }
   },
   "desktop": {
-    "version": "v12.17.0",
-    "crossOsVersion": "v12.16.0",
-    "releaseDate": "2026-11-04",
-    "supportedRange": "12.13.x-12.17.x",
+    "version": "v12.18.0",
+    "crossOsVersion": "v12.18.0",
+    "releaseDate": "2026-12-23",
+    "supportedRange": "12.13.x-12.18.x",
     "eolRange": "12.12.x and earlier",
     "install": {
-      "macos": "curl -fsSL https://github.com/irshadpc/axym-release/releases/download/desktop-v12.17.0/install-macos.sh | bash"
+      "macos": "curl -fsSL https://github.com/irshadpc/axym-release/releases/download/desktop-v12.18.0/install-macos.sh | bash"
     }
   },
   "artifacts": [
@@ -59,35 +59,35 @@
     {
       "product": "desktop",
       "platform": "macos",
-      "version": "12.17.0",
+      "version": "12.18.0",
       "label": "macOS (universal .dmg)",
-      "file": "Axym_12.17.0_universal.dmg",
+      "file": "Axym_12.18.0_universal.dmg",
       "status": "active",
-      "url": "https://github.com/irshadpc/axym-release/releases/download/desktop-v12.17.0/Axym_12.17.0_universal.dmg",
-      "sha256": "8d6e1fac34700d30202198911b396350709c9b59e2b0b2d2d1d0423d8d418ec9",
-      "sizeBytes": 34853631
+      "url": "https://github.com/irshadpc/axym-release/releases/download/desktop-v12.18.0/Axym_12.18.0_universal.dmg",
+      "sha256": "283eb805e3a931e3e4be5741539c6400f0c7617bf489716a97607edd2b7012b6",
+      "sizeBytes": 37027638
     },
     {
       "product": "desktop",
       "platform": "linux",
-      "version": "12.16.0",
+      "version": "12.18.0",
       "label": "Linux x86_64 (latest cross-OS build)",
-      "file": "axym-12.16.0-linux-x86_64.tar.gz",
+      "file": "axym-12.18.0-linux-x86_64.tar.gz",
       "status": "active",
-      "url": "https://github.com/irshadpc/axym-release/releases/download/desktop-v12.16.0/axym-12.16.0-linux-x86_64.tar.gz",
-      "sha256": "7a3928be77162f2bf401f0c49c95cab2735d57bd0074acc9f0a37f79a862118f",
-      "sizeBytes": 17542699
+      "url": "https://github.com/irshadpc/axym-release/releases/download/desktop-v12.18.0/axym-12.18.0-linux-x86_64.tar.gz",
+      "sha256": "0bc6de9e0aeac03f9d1ec01b2fec03f1efd5a0452daed69a0fa214c18b3317c6",
+      "sizeBytes": 19735647
     },
     {
       "product": "desktop",
       "platform": "windows",
-      "version": "12.16.0",
+      "version": "12.18.0",
       "label": "Windows x86_64 (latest cross-OS build)",
-      "file": "axym-12.16.0-windows-x86_64.zip",
+      "file": "axym-12.18.0-windows-x86_64.zip",
       "status": "active",
-      "url": "https://github.com/irshadpc/axym-release/releases/download/desktop-v12.16.0/axym-12.16.0-windows-x86_64.zip",
-      "sha256": "cc3eabdf4a6798997c2d1283df913d044ed41f174947d95f4daa9a59940196e0",
-      "sizeBytes": 16546668
+      "url": "https://github.com/irshadpc/axym-release/releases/download/desktop-v12.18.0/axym-12.18.0-windows-x86_64.zip",
+      "sha256": "d1575a07de7ee3c898fa24c4fd53ae008a935b2565c9d06209ae3f7a14b21d72",
+      "sizeBytes": 18350661
     }
   ],
   "history": [
@@ -140,11 +140,11 @@
       "note": "Terminal capability probing, a fullscreen inline-image viewer, and mouse/focus handling that restores terminal state on exit."
     },
     {
-      "tag": "desktop-v12.17.0",
+      "tag": "desktop-v12.18.0",
       "product": "Desktop",
-      "version": "12.17.0",
-      "date": "2026-11-04",
-      "name": "Axym Desktop 12.17.0",
+      "version": "12.18.0",
+      "date": "2026-12-23",
+      "name": "Axym Desktop 12.18.0",
       "note": "Runtime correctness fixes, fresh-context review, multi-provider orchestration, the remote tunnel and the plugin system. macOS build this cycle."
     },
     {

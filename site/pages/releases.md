@@ -24,7 +24,7 @@ Version & support matrix
     
       Axym TUIv0.28.0macOS (arm64 + x64), Linux x86_64, Windows x86_64active · 2026-12-09
 
-      Axym Desktopv12.17.0macOS universal (.dmg)active · 2026-11-04
+      Axym Desktopv12.18.0macOS universal (.dmg)active · 2026-11-04
 
       Axym Desktop · cross-OSv12.16.0Linux x86_64, Windows x86_64latest cross-platform build
 
@@ -35,14 +35,14 @@ Version & support matrix
     
   
 
-Desktop 12.17.0 ships macOS-only this cycle; Linux and Windows desktop artifacts remain at 12.16.0 until the next cross-platform build.
+Desktop 12.18.0 ships macOS-only this cycle; Linux and Windows desktop artifacts remain at 12.16.0 until the next cross-platform build.
 
 Desktop · macOS install
 
-The macOS installer is published with v12.17.0. Pin the version shown below so you always get the matching build.
+The macOS installer is published with v12.18.0. Pin the version shown below so you always get the matching build.
 
 shellDesktop · macOSCopy
-curl -fsSL https://github.com/irshadpc/axym-release/releases/download/desktop-v12.17.0/install-macos.sh | bash
+curl -fsSL https://github.com/irshadpc/axym-release/releases/download/desktop-v12.18.0/install-macos.sh | bash
 
 The script downloads the universal .dmg, installs to /Applications, and clears the Gatekeeper quarantine flag. Builds are ad-hoc signed, not notarized.
 

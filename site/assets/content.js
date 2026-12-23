@@ -32,7 +32,7 @@ window.AXYM_PAGES = {
       </ul>
       <ul class="hero-meta hero-meta-versions">
         <li><span class="ok" aria-hidden="true">●</span> TUI <span class="mono" data-release-version="tui">v0.28.0</span></li>
-        <li>Desktop <span class="mono" data-release-version="desktop">v12.17.0</span> macOS · <span class="mono" data-release-version="desktop-cross">v12.16.0</span> Linux/Windows</li>
+        <li>Desktop <span class="mono" data-release-version="desktop">v12.18.0</span> macOS · <span class="mono" data-release-version="desktop-cross">v12.16.0</span> Linux/Windows</li>
         <li>MIT licensed</li>
         <li>No Axym account required</li>
       </ul>
@@ -1042,7 +1042,7 @@ policy:
         <span role="listitem"><span data-anatomy-count></span> governed turn layers</span>
         <span role="listitem">0 API keys</span>
         <span role="listitem">TELEMETRY · NONE</span>
-        <span role="listitem">Desktop v12.17.0 · Linux &amp; Win v12.16.0</span>
+        <span role="listitem">Desktop v12.18.0 · Linux &amp; Win v12.16.0</span>
       </p>
       <a class="fx-scrollcue" href="#features/how-it-works" aria-label="Scroll to how it works"><svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></a>
     </div>
@@ -1159,18 +1159,18 @@ axym
     <thead><tr><th>Product</th><th>Latest</th><th>Platforms</th><th>Status</th></tr></thead>
     <tbody>
       <tr><td>Axym TUI</td><td><code>v0.28.0</code></td><td>macOS (arm64 + x64), Linux x86_64, Windows x86_64</td><td><span class="badge badge-active">active · 2026-12-09</span></td></tr>
-      <tr><td>Axym Desktop</td><td><code>v12.17.0</code></td><td>macOS universal (.dmg)</td><td><span class="badge badge-active">active · 2026-11-04</span></td></tr>
+      <tr><td>Axym Desktop</td><td><code>v12.18.0</code></td><td>macOS universal (.dmg)</td><td><span class="badge badge-active">active · 2026-11-04</span></td></tr>
       <tr><td>Axym Desktop · cross-OS</td><td><code>v12.16.0</code></td><td>Linux x86_64, Windows x86_64</td><td><span class="badge badge-info">latest cross-platform build</span></td></tr>
       <tr><td>Supported range</td><td><code>12.13.x – 12.17.x</code></td><td>—</td><td><span class="badge badge-active">supported</span></td></tr>
       <tr><td>End of life</td><td><code>12.12.x and earlier</code></td><td>—</td><td><span class="badge badge-pending">EOL</span></td></tr>
     </tbody>
   </table>
 </div>
-<p class="small muted">Desktop 12.17.0 ships macOS-only this cycle; Linux and Windows desktop artifacts remain at 12.16.0 until the next cross-platform build.</p>
+<p class="small muted">Desktop 12.18.0 ships macOS-only this cycle; Linux and Windows desktop artifacts remain at 12.16.0 until the next cross-platform build.</p>
 
 <h2 id="desktop-macos">Desktop · macOS install</h2>
-<p>The macOS installer is published with <code>v12.17.0</code>. Pin the version shown below so you always get the matching build.</p>
-<div class="code-shell"><div class="code-head"><span class="code-lang">shell</span><span class="code-title">Desktop · macOS</span><button type="button" class="copy-btn" data-copy="desktop-install"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>Copy</button></div><div class="code-body"><pre id="desktop-install">curl -fsSL https://github.com/irshadpc/axym-release/releases/download/desktop-v12.17.0/install-macos.sh | bash</pre></div></div>
+<p>The macOS installer is published with <code>v12.18.0</code>. Pin the version shown below so you always get the matching build.</p>
+<div class="code-shell"><div class="code-head"><span class="code-lang">shell</span><span class="code-title">Desktop · macOS</span><button type="button" class="copy-btn" data-copy="desktop-install"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>Copy</button></div><div class="code-body"><pre id="desktop-install">curl -fsSL https://github.com/irshadpc/axym-release/releases/download/desktop-v12.18.0/install-macos.sh | bash</pre></div></div>
 <p class="small muted">The script downloads the universal <code>.dmg</code>, installs to <code>/Applications</code>, and clears the Gatekeeper quarantine flag. Builds are ad-hoc signed, not notarized.</p>
 
 <h2 id="verify-download">Verify a download</h2>

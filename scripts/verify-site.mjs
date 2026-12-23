@@ -97,8 +97,8 @@ check('index.html has zero href="#" dead links', !/href\s*=\s*["']#["']/.test(in
 check('content.js has zero href="#" dead links', !/href\s*=\s*["']#["']/.test(content));
 check('content.js has zero TODO / placeholder text', !/TODO|Details coming in this build/.test(content));
 check('no dead TUI install.sh URL', !/releases\/download\/tui-[^/"']+\/install\.sh/.test(allSiteText));
-check('desktop installer URL is the published desktop-v12.17.0 asset',
-  content.includes('releases/download/desktop-v12.17.0/install-macos.sh'));
+check('desktop installer URL is the published desktop-v12.18.0 asset',
+  content.includes('releases/download/desktop-v12.18.0/install-macos.sh'));
 
 /* (c) JavaScript syntax */
 process.stdout.write('\n[c] JavaScript syntax\n');
@@ -131,12 +131,12 @@ if (manifest) {
     [install.macos_arm, install.macos_intel, install.linux, install.windows].every((v) => v.includes('github.com/irshadpc/axym-release/releases')));
   check('tui install commands extract archives, never pipe install.sh',
     [install.macos_arm, install.macos_intel, install.linux].every((v) => v.includes('tar -xzf') && !v.includes('install.sh')));
-  check('desktop.version is v12.17.0', manifest.desktop?.version === 'v12.17.0');
-  check('desktop.crossOsVersion is v12.16.0', manifest.desktop?.crossOsVersion === 'v12.16.0');
-  check('desktop.supportedRange is 12.13.x-12.17.x', manifest.desktop?.supportedRange === '12.13.x-12.17.x');
+  check('desktop.version is v12.18.0', manifest.desktop?.version === 'v12.18.0');
+  check('desktop.crossOsVersion is v12.18.0', manifest.desktop?.crossOsVersion === 'v12.18.0');
+  check('desktop.supportedRange is 12.13.x-12.18.x', manifest.desktop?.supportedRange === '12.13.x-12.18.x');
   check('desktop.eolRange is 12.12.x and earlier', manifest.desktop?.eolRange === '12.12.x and earlier');
-  check('desktop macOS installer is pinned to desktop-v12.17.0',
-    typeof manifest.desktop?.install?.macos === 'string' && manifest.desktop.install.macos.includes('desktop-v12.17.0/install-macos.sh'));
+  check('desktop macOS installer is pinned to desktop-v12.18.0',
+    typeof manifest.desktop?.install?.macos === 'string' && manifest.desktop.install.macos.includes('desktop-v12.18.0/install-macos.sh'));
   check('artifacts is a non-empty array', Array.isArray(manifest.artifacts) && manifest.artifacts.length >= 6);
   let artifactsOk = true;
   for (const a of manifest.artifacts || []) {

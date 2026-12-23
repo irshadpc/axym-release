@@ -29,7 +29,7 @@ const REPO_URL = `https://github.com/${REPO}`;
 const DOWNLOADS = `${REPO_URL}/releases/download`;
 const TUI_TAG = 'tui-v0.28.0';
 const TUI_VERSION = '0.28.0';
-const DESKTOP_TAG = 'desktop-v12.17.0';
+const DESKTOP_TAG = 'desktop-v12.18.0';
 
 // Verified release history (tags, names and dates read from GitHub).
 // Notes are limited to statements supported by the release body or README.
@@ -71,7 +71,7 @@ const RELEASE_HISTORY = [
     note: 'Terminal capability probing, a fullscreen inline-image viewer, and mouse/focus handling that restores terminal state on exit.',
   },
   {
-    tag: 'desktop-v12.17.0', product: 'Desktop', version: '12.17.0', date: '2026-11-04', name: 'Axym Desktop 12.17.0',
+    tag: 'desktop-v12.18.0', product: 'Desktop', version: '12.18.0', date: '2026-12-23', name: 'Axym Desktop 12.18.0',
     note: 'Runtime correctness fixes, fresh-context review, multi-provider orchestration, the remote tunnel and the plugin system. macOS build this cycle.',
   },
   {
@@ -201,6 +201,17 @@ const BASELINE_RELEASES = {
       { name: 'SHA256SUMS.txt', digest: 'sha256:ffba6684656a56e5182c7c7e7a871fdb9bdbbfdfa380c0a0fdfda467c9b28120', size: 584 },
     ],
   },
+  'desktop-v12.18.0': {
+    tagName: 'desktop-v12.18.0',
+    publishedAt: '2026-12-23T14:14:11Z',
+    assets: [
+      { name: 'axym-12.18.0-linux-x86_64.tar.gz', digest: 'sha256:0bc6de9e0aeac03f9d1ec01b2fec03f1efd5a0452daed69a0fa214c18b3317c6', size: 19735647 },
+      { name: 'axym-12.18.0-windows-x86_64.zip', digest: 'sha256:d1575a07de7ee3c898fa24c4fd53ae008a935b2565c9d06209ae3f7a14b21d72', size: 18350661 },
+      { name: 'Axym_12.18.0_universal.dmg', digest: 'sha256:283eb805e3a931e3e4be5741539c6400f0c7617bf489716a97607edd2b7012b6', size: 37027638 },
+      { name: 'install-macos.sh', digest: 'sha256:10fdae551d7326ca726461b2701e824c1c76140de7fff7ef8d4a16358066cdb3', size: 3940 },
+      { name: 'SHA256SUMS.txt', digest: 'sha256:b6b29dc436e21b5d5a9b9a7c6b639a97faa13ad0a786df345a62aa992ac79545', size: 592 },
+    ],
+  },
   'desktop-v12.17.0': {
     tagName: 'desktop-v12.17.0',
     publishedAt: '2026-11-04T07:45:45Z',
@@ -225,9 +236,9 @@ const ARTIFACT_MATRIX = [
   { product: 'tui', platform: 'macos', version: '0.28.0', tag: 'tui-v0.28.0', file: 'axym-0.28.0-macos.tar.gz', label: 'macOS (Apple Silicon + Intel)' },
   { product: 'tui', platform: 'linux', version: '0.28.0', tag: 'tui-v0.28.0', file: 'axym-0.28.0-linux-x86_64.tar.gz', label: 'Linux x86_64' },
   { product: 'tui', platform: 'windows', version: '0.28.0', tag: 'tui-v0.28.0', file: 'axym-0.28.0-windows-x86_64.zip', label: 'Windows x86_64' },
-  { product: 'desktop', platform: 'macos', version: '12.17.0', tag: 'desktop-v12.17.0', file: 'Axym_12.17.0_universal.dmg', label: 'macOS (universal .dmg)' },
-  { product: 'desktop', platform: 'linux', version: '12.16.0', tag: 'desktop-v12.16.0', file: 'axym-12.16.0-linux-x86_64.tar.gz', label: 'Linux x86_64 (latest cross-OS build)' },
-  { product: 'desktop', platform: 'windows', version: '12.16.0', tag: 'desktop-v12.16.0', file: 'axym-12.16.0-windows-x86_64.zip', label: 'Windows x86_64 (latest cross-OS build)' },
+  { product: 'desktop', platform: 'macos', version: '12.18.0', tag: 'desktop-v12.18.0', file: 'Axym_12.18.0_universal.dmg', label: 'macOS (universal .dmg)' },
+  { product: 'desktop', platform: 'linux', version: '12.18.0', tag: 'desktop-v12.18.0', file: 'axym-12.18.0-linux-x86_64.tar.gz', label: 'Linux x86_64 (latest cross-OS build)' },
+  { product: 'desktop', platform: 'windows', version: '12.18.0', tag: 'desktop-v12.18.0', file: 'axym-12.18.0-windows-x86_64.zip', label: 'Windows x86_64 (latest cross-OS build)' },
 ];
 
 function fetchRelease(tag) {
@@ -277,8 +288,8 @@ function main() {
 
   const tagOf = (key) => live[key] || BASELINE_RELEASES[key];
   const tui = tagOf(TUI_TAG);
-  const desktop = tagOf('desktop-v12.17.0');
-  const desktopCross = tagOf('desktop-v12.16.0');
+  const desktop = tagOf('desktop-v12.18.0');
+  const desktopCross = tagOf('desktop-v12.16.0'); // legacy cross builds, kept for history
   const tuiBase = `${DOWNLOADS}/${TUI_TAG}`;
 
   const manifest = {
@@ -296,17 +307,17 @@ function main() {
       },
     },
     desktop: {
-      version: 'v12.17.0',
-      crossOsVersion: 'v12.16.0',
+      version: 'v12.18.0',
+      crossOsVersion: 'v12.18.0',
       releaseDate: desktop.publishedAt.slice(0, 10),
-      supportedRange: '12.13.x-12.17.x',
+      supportedRange: '12.13.x-12.18.x',
       eolRange: '12.12.x and earlier',
       install: {
         macos: `curl -fsSL ${DOWNLOADS}/${DESKTOP_TAG}/install-macos.sh | bash`,
       },
     },
     artifacts: ARTIFACT_MATRIX.map((row) => {
-      const release = row.product === 'tui' ? tui : row.tag === 'desktop-v12.17.0' ? desktop : desktopCross;
+      const release = row.product === 'tui' ? tui : desktop;
       return buildArtifact(row, release);
     }),
     history: RELEASE_HISTORY,

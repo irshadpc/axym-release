@@ -36,7 +36,7 @@ Ship with confidence.
       
         - ● TUI v0.28.0
 
-        - Desktop v12.17.0 macOS · v12.16.0 Linux/Windows
+        - Desktop v12.18.0 macOS · v12.16.0 Linux/Windows
 
         - MIT licensed
 
