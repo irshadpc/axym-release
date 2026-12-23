@@ -31,7 +31,10 @@ jobs:
     name: ${{ matrix.label }}
     if: github.event_name == 'workflow_dispatch' || startsWith(github.event.release.tag_name, 'tui-v')
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 10
+    # macOS arm64 hosted runners are constrained and slow to set up
+    # (checkout + node + bun install measured past 10 minutes on
+    # 2026-12-23, cancelling the job before any step completed).
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
