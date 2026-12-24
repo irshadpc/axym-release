@@ -167,7 +167,9 @@ function main() {
   const tuiBase = `${DOWNLOADS}/${tuiRelease.tag}`;
   const artifacts = [];
   const install = {
-    generatedAt: new Date().toISOString(),
+    // No generatedAt: this file must be byte-stable across sync runs
+    // (the deploy's drift check treats any site/ diff as stale content).
+    // Freshness lives in releases.json's generatedAt.
     tui: { version: tuiVersion, tag: tuiRelease.tag },
     desktop: { version: desktopVersion, tag: desktopRelease.tag },
     platforms: [],
@@ -252,16 +254,7 @@ function main() {
   mkdirSync(dirname(OUTPUT), { recursive: true });
   mkdirSync(dirname(INSTALL_OUTPUT), { recursive: true });
   writeFileSync(OUTPUT, `${JSON.stringify(manifest, null, 2)}\n`, 'utf8');
-  // Same reproducible-timestamp rule as the manifest: a sync that changes
-  // nothing but generatedAt must not dirty the worktree (the deploy's drift
-  // check treats any site/ diff as stale content and fails the deploy).
-  let installOut = install;
-  try {
-    const previousInstall = JSON.parse(readFileSync(INSTALL_OUTPUT, 'utf8'));
-    const stripTime = (obj) => { const copy = { ...obj }; delete copy.generatedAt; return JSON.stringify(copy); };
-    if (stripTime(previousInstall) === stripTime(install)) install.generatedAt = previousInstall.generatedAt;
-  } catch (err) { /* no previous install.json — use the current timestamp */ }
-  writeFileSync(INSTALL_OUTPUT, `${JSON.stringify(installOut ?? install, null, 2)}\n`, 'utf8');
+  writeFileSync(INSTALL_OUTPUT, `${JSON.stringify(install, null, 2)}\n`, 'utf8');
   const active = manifest.artifacts.filter((a) => a.status === 'active').length;
   process.stdout.write(`Wrote ${OUTPUT} (${manifest.artifacts.length} artifacts, ${active} active, ${install.platforms.length} install targets)\n`);
 }
