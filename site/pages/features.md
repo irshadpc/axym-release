@@ -58,7 +58,7 @@ with proof.
          governed turn layers
         0 API keys
         TELEMETRY · NONE
-        Desktop v12.18.0 · Linux & Win v12.16.0
+        Desktop v12.18.0 · all 3 platforms
       
 
       

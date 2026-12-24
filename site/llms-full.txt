@@ -1364,7 +1364,7 @@ with proof.
          governed turn layers
         0 API keys
         TELEMETRY · NONE
-        Desktop v12.18.0 · Linux & Win v12.16.0
+        Desktop v12.18.0 · all 3 platforms
       
 
       
@@ -1516,18 +1516,16 @@ Version & support matrix
     
       Axym TUIv0.28.0macOS (arm64 + x64), Linux x86_64, Windows x86_64active · 2026-12-09
 
-      Axym Desktopv12.18.0macOS universal (.dmg)active · 2026-11-04
+      Axym Desktopv12.18.0macOS universal (.dmg), Linux x86_64, Windows x86_64active · 2026-12-23
 
-      Axym Desktop · cross-OSv12.16.0Linux x86_64, Windows x86_64latest cross-platform build
-
-      Supported range12.13.x – 12.17.x—supported
+            Supported range12.13.x – 12.18.x—supported
 
       End of life12.12.x and earlier—EOL
 
     
   
 
-Desktop 12.18.0 ships macOS-only this cycle; Linux and Windows desktop artifacts remain at 12.16.0 until the next cross-platform build.
+Release 12.18.0 is the first desktop build shipping macOS, Linux and Windows together. Every artifact is cross-checked against its release SHA256SUMS.txt.
 
 Desktop · macOS install
 
