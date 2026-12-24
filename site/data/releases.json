@@ -1,25 +1,30 @@
 {
-  "generatedAt": "2026-12-23T14:15:45.268Z",
+  "generatedAt": "2026-12-24T06:07:26.716Z",
   "repo": "irshadpc/axym-release",
   "tui": {
     "version": "v0.28.0",
+    "tag": "tui-v0.28.0",
     "releaseDate": "2026-12-23",
     "status": "active",
     "install": {
       "macos_arm": "curl -fLO https://github.com/irshadpc/axym-release/releases/download/tui-v0.28.0/axym-0.28.0-macos.tar.gz\ntar -xzf axym-0.28.0-macos.tar.gz\n./axym-macos-arm64 --install",
       "macos_intel": "curl -fLO https://github.com/irshadpc/axym-release/releases/download/tui-v0.28.0/axym-0.28.0-macos.tar.gz\ntar -xzf axym-0.28.0-macos.tar.gz\n./axym-macos-x64 --install",
       "linux": "curl -fLO https://github.com/irshadpc/axym-release/releases/download/tui-v0.28.0/axym-0.28.0-linux-x86_64.tar.gz\ntar -xzf axym-0.28.0-linux-x86_64.tar.gz\n./axym-linux-x86_64 --install",
-      "windows": "Invoke-WebRequest -Uri https://github.com/irshadpc/axym-release/releases/download/tui-v0.28.0/axym-0.28.0-windows-x86_64.zip -OutFile axym-0.28.0-windows-x86_64.zip\nExpand-Archive axym-0.28.0-windows-x86_64.zip -DestinationPath .\n.\\axym-windows-x86_64.exe --install"
+      "windows": "Invoke-WebRequest -Uri https://github.com/irshadpc/axym-release/releases/download/tui-v0.28.0/axym-0.28.0-windows-x86_64.zip -OutFile axym-0.28.0-windows-x86_64.zip\nExpand-Archive axym-0.28.0-windows-x86_64.zip"
     }
   },
   "desktop": {
     "version": "v12.18.0",
-    "crossOsVersion": "v12.18.0",
+    "tag": "desktop-v12.18.0",
     "releaseDate": "2026-12-23",
+    "status": "active",
+    "crossOsVersion": "v12.18.0",
     "supportedRange": "12.13.x-12.18.x",
     "eolRange": "12.12.x and earlier",
     "install": {
-      "macos": "curl -fsSL https://github.com/irshadpc/axym-release/releases/download/desktop-v12.18.0/install-macos.sh | bash"
+      "macos": "curl -fsSL https://github.com/irshadpc/axym-release/releases/download/desktop-v12.18.0/install-macos.sh | bash",
+      "linux": "curl -fLO https://github.com/irshadpc/axym-release/releases/download/desktop-v12.18.0/axym-12.18.0-linux-x86_64.tar.gz",
+      "windows": "curl -fLO https://github.com/irshadpc/axym-release/releases/download/desktop-v12.18.0/axym-12.18.0-windows-x86_64.zip"
     }
   },
   "artifacts": [
@@ -29,10 +34,12 @@
       "version": "0.28.0",
       "label": "macOS (Apple Silicon + Intel)",
       "file": "axym-0.28.0-macos.tar.gz",
+      "tag": "tui-v0.28.0",
       "status": "active",
       "url": "https://github.com/irshadpc/axym-release/releases/download/tui-v0.28.0/axym-0.28.0-macos.tar.gz",
       "sha256": "844e9e2615f9ba15125d711d08d2929810836c29521cb8d1f772aa34492c048c",
-      "sizeBytes": 56073022
+      "sizeBytes": 56073022,
+      "sha256InSums": true
     },
     {
       "product": "tui",
@@ -40,10 +47,12 @@
       "version": "0.28.0",
       "label": "Linux x86_64",
       "file": "axym-0.28.0-linux-x86_64.tar.gz",
+      "tag": "tui-v0.28.0",
       "status": "active",
       "url": "https://github.com/irshadpc/axym-release/releases/download/tui-v0.28.0/axym-0.28.0-linux-x86_64.tar.gz",
       "sha256": "bf2880e8f81c0e2950048a088427dec3e8980a4644c6d4ba543e2887d115747f",
-      "sizeBytes": 37754331
+      "sizeBytes": 37754331,
+      "sha256InSums": true
     },
     {
       "product": "tui",
@@ -51,10 +60,12 @@
       "version": "0.28.0",
       "label": "Windows x86_64",
       "file": "axym-0.28.0-windows-x86_64.zip",
+      "tag": "tui-v0.28.0",
       "status": "active",
       "url": "https://github.com/irshadpc/axym-release/releases/download/tui-v0.28.0/axym-0.28.0-windows-x86_64.zip",
       "sha256": "b8a4802182f9b7ee518233f3ad30358c0fa2f408ecd729dabf04716d979500d2",
-      "sizeBytes": 40918786
+      "sizeBytes": 40918786,
+      "sha256InSums": true
     },
     {
       "product": "desktop",
@@ -62,35 +73,150 @@
       "version": "12.18.0",
       "label": "macOS (universal .dmg)",
       "file": "Axym_12.18.0_universal.dmg",
+      "tag": "desktop-v12.18.0",
       "status": "active",
       "url": "https://github.com/irshadpc/axym-release/releases/download/desktop-v12.18.0/Axym_12.18.0_universal.dmg",
       "sha256": "283eb805e3a931e3e4be5741539c6400f0c7617bf489716a97607edd2b7012b6",
-      "sizeBytes": 37027638
+      "sizeBytes": 37027638,
+      "sha256InSums": true
     },
     {
       "product": "desktop",
       "platform": "linux",
       "version": "12.18.0",
-      "label": "Linux x86_64 (latest cross-OS build)",
+      "label": "Linux x86_64",
       "file": "axym-12.18.0-linux-x86_64.tar.gz",
+      "tag": "desktop-v12.18.0",
       "status": "active",
       "url": "https://github.com/irshadpc/axym-release/releases/download/desktop-v12.18.0/axym-12.18.0-linux-x86_64.tar.gz",
       "sha256": "0bc6de9e0aeac03f9d1ec01b2fec03f1efd5a0452daed69a0fa214c18b3317c6",
-      "sizeBytes": 19735647
+      "sizeBytes": 19735647,
+      "sha256InSums": true
     },
     {
       "product": "desktop",
       "platform": "windows",
       "version": "12.18.0",
-      "label": "Windows x86_64 (latest cross-OS build)",
+      "label": "Windows x86_64",
       "file": "axym-12.18.0-windows-x86_64.zip",
+      "tag": "desktop-v12.18.0",
       "status": "active",
       "url": "https://github.com/irshadpc/axym-release/releases/download/desktop-v12.18.0/axym-12.18.0-windows-x86_64.zip",
       "sha256": "d1575a07de7ee3c898fa24c4fd53ae008a935b2565c9d06209ae3f7a14b21d72",
-      "sizeBytes": 18350661
+      "sizeBytes": 18350661,
+      "sha256InSums": true
     }
   ],
+  "install": {
+    "generatedAt": "2026-12-24T06:07:26.711Z",
+    "tui": {
+      "version": "0.28.0",
+      "tag": "tui-v0.28.0"
+    },
+    "desktop": {
+      "version": "12.18.0",
+      "tag": "desktop-v12.18.0"
+    },
+    "platforms": [
+      {
+        "product": "tui",
+        "platform": "macos",
+        "label": "macOS (Apple Silicon + Intel)",
+        "version": "0.28.0",
+        "file": "axym-0.28.0-macos.tar.gz",
+        "url": "https://github.com/irshadpc/axym-release/releases/download/tui-v0.28.0/axym-0.28.0-macos.tar.gz",
+        "sha256": "844e9e2615f9ba15125d711d08d2929810836c29521cb8d1f772aa34492c048c",
+        "install": {
+          "download": "curl -fLO https://github.com/irshadpc/axym-release/releases/download/tui-v0.28.0/axym-0.28.0-macos.tar.gz",
+          "verify": "curl -fLO https://github.com/irshadpc/axym-release/releases/download/tui-v0.28.0/SHA256SUMS.txt && shasum -a 256 -c SHA256SUMS.txt --ignore-missing",
+          "extract": "tar -xzf axym-0.28.0-macos.tar.gz",
+          "run": "./axym-0.28.0-macos-arm64 --install"
+        }
+      },
+      {
+        "product": "tui",
+        "platform": "linux",
+        "label": "Linux x86_64",
+        "version": "0.28.0",
+        "file": "axym-0.28.0-linux-x86_64.tar.gz",
+        "url": "https://github.com/irshadpc/axym-release/releases/download/tui-v0.28.0/axym-0.28.0-linux-x86_64.tar.gz",
+        "sha256": "bf2880e8f81c0e2950048a088427dec3e8980a4644c6d4ba543e2887d115747f",
+        "install": {
+          "download": "curl -fLO https://github.com/irshadpc/axym-release/releases/download/tui-v0.28.0/axym-0.28.0-linux-x86_64.tar.gz",
+          "verify": "curl -fLO https://github.com/irshadpc/axym-release/releases/download/tui-v0.28.0/SHA256SUMS.txt && shasum -a 256 -c SHA256SUMS.txt --ignore-missing",
+          "extract": "tar -xzf axym-0.28.0-linux-x86_64.tar.gz",
+          "run": "./axym-0.28.0-linux-x86_64-x86_64 --install"
+        }
+      },
+      {
+        "product": "tui",
+        "platform": "windows",
+        "label": "Windows x86_64",
+        "version": "0.28.0",
+        "file": "axym-0.28.0-windows-x86_64.zip",
+        "url": "https://github.com/irshadpc/axym-release/releases/download/tui-v0.28.0/axym-0.28.0-windows-x86_64.zip",
+        "sha256": "b8a4802182f9b7ee518233f3ad30358c0fa2f408ecd729dabf04716d979500d2",
+        "install": {
+          "download": "Invoke-WebRequest -Uri https://github.com/irshadpc/axym-release/releases/download/tui-v0.28.0/axym-0.28.0-windows-x86_64.zip -OutFile axym-0.28.0-windows-x86_64.zip",
+          "verify": "Get-FileHash axym-0.28.0-windows-x86_64.zip -Algorithm SHA256",
+          "extract": "Expand-Archive axym-0.28.0-windows-x86_64.zip -DestinationPath ."
+        }
+      },
+      {
+        "product": "desktop",
+        "platform": "macos",
+        "label": "macOS (universal .dmg)",
+        "version": "12.18.0",
+        "file": "Axym_12.18.0_universal.dmg",
+        "url": "https://github.com/irshadpc/axym-release/releases/download/desktop-v12.18.0/Axym_12.18.0_universal.dmg",
+        "sha256": "283eb805e3a931e3e4be5741539c6400f0c7617bf489716a97607edd2b7012b6",
+        "install": {
+          "download": "curl -fLO https://github.com/irshadpc/axym-release/releases/download/desktop-v12.18.0/Axym_12.18.0_universal.dmg",
+          "verify": "curl -fLO https://github.com/irshadpc/axym-release/releases/download/desktop-v12.18.0/SHA256SUMS.txt && shasum -a 256 -c SHA256SUMS.txt --ignore-missing",
+          "extract": "tar -xzf Axym_12.18.0_universal.dmg",
+          "run": "./Axym_12.18.0_universal.dmg-arm64 --install"
+        }
+      },
+      {
+        "product": "desktop",
+        "platform": "linux",
+        "label": "Linux x86_64",
+        "version": "12.18.0",
+        "file": "axym-12.18.0-linux-x86_64.tar.gz",
+        "url": "https://github.com/irshadpc/axym-release/releases/download/desktop-v12.18.0/axym-12.18.0-linux-x86_64.tar.gz",
+        "sha256": "0bc6de9e0aeac03f9d1ec01b2fec03f1efd5a0452daed69a0fa214c18b3317c6",
+        "install": {
+          "download": "curl -fLO https://github.com/irshadpc/axym-release/releases/download/desktop-v12.18.0/axym-12.18.0-linux-x86_64.tar.gz",
+          "verify": "curl -fLO https://github.com/irshadpc/axym-release/releases/download/desktop-v12.18.0/SHA256SUMS.txt && shasum -a 256 -c SHA256SUMS.txt --ignore-missing",
+          "extract": "tar -xzf axym-12.18.0-linux-x86_64.tar.gz",
+          "run": "./axym-12.18.0-linux-x86_64-x86_64 --install"
+        }
+      },
+      {
+        "product": "desktop",
+        "platform": "windows",
+        "label": "Windows x86_64",
+        "version": "12.18.0",
+        "file": "axym-12.18.0-windows-x86_64.zip",
+        "url": "https://github.com/irshadpc/axym-release/releases/download/desktop-v12.18.0/axym-12.18.0-windows-x86_64.zip",
+        "sha256": "d1575a07de7ee3c898fa24c4fd53ae008a935b2565c9d06209ae3f7a14b21d72",
+        "install": {
+          "download": "Invoke-WebRequest -Uri https://github.com/irshadpc/axym-release/releases/download/desktop-v12.18.0/axym-12.18.0-windows-x86_64.zip -OutFile axym-12.18.0-windows-x86_64.zip",
+          "verify": "Get-FileHash axym-12.18.0-windows-x86_64.zip -Algorithm SHA256",
+          "extract": "Expand-Archive axym-12.18.0-windows-x86_64.zip -DestinationPath ."
+        }
+      }
+    ]
+  },
   "history": [
+    {
+      "tag": "desktop-v12.18.0",
+      "product": "Desktop",
+      "version": "12.18.0",
+      "date": "2026-12-23",
+      "name": "Axym Desktop desktop-v12.18.0",
+      "note": "## Axym Desktop desktop-v12.18.0"
+    },
     {
       "tag": "tui-v0.28.0",
       "product": "TUI",
@@ -113,7 +239,7 @@
       "version": "0.26.0",
       "date": "2026-12-06",
       "name": "Axym TUI 0.26.0",
-      "note": "First accepted governed RSI cycle (pass@1 0->1, McNemar p=0.03125, Lyapunov +1.84, signed receipt); axym rsi setup for user-preferred configuration; provider choice across agy/codex/opencode; RSI gate-failure diagnostics."
+      "note": "First accepted governed RSI cycle (pass@1 0->1, McNemar p=0.03125, Lyapunov +1.84, signed receipt); axym rsi setup for fresh clones."
     },
     {
       "tag": "tui-v0.25.0",
@@ -121,7 +247,7 @@
       "version": "0.25.0",
       "date": "2026-11-30",
       "name": "Axym TUI 0.25.0",
-      "note": "Stratified 30-task offline benchmark with pass^k, exact McNemar and trajectory grading; decoupled EIEF with Brier/ECE/Wilson; read-only axym eval summary and a five-scenario PTY interruption simulator."
+      "note": "Axym TUI tui-v0.25.0 — standalone terminal agent (no desktop app required)"
     },
     {
       "tag": "tui-v0.24.0",
@@ -129,7 +255,7 @@
       "version": "0.24.0",
       "date": "2026-11-26",
       "name": "Axym TUI 0.24.0",
-      "note": "Parallel isolated runs with real mux pane adapters, the /ship governed pipeline, declarative Flow OS, a zero-trust MCP firewall and calm, anti-hang terminal resilience."
+      "note": "Axym TUI tui-v0.24.0 — standalone terminal agent (no desktop app required)"
     },
     {
       "tag": "tui-v0.23.0",
@@ -137,15 +263,7 @@
       "version": "0.23.0",
       "date": "2026-11-05",
       "name": "Axym TUI 0.23.0",
-      "note": "Terminal capability probing, a fullscreen inline-image viewer, and mouse/focus handling that restores terminal state on exit."
-    },
-    {
-      "tag": "desktop-v12.18.0",
-      "product": "Desktop",
-      "version": "12.18.0",
-      "date": "2026-12-23",
-      "name": "Axym Desktop 12.18.0",
-      "note": "Runtime correctness fixes, fresh-context review, multi-provider orchestration, the remote tunnel and the plugin system. macOS build this cycle."
+      "note": "Axym TUI tui-v0.23.0 — standalone terminal agent (no desktop app required)"
     },
     {
       "tag": "tui-v0.22.0",
@@ -153,7 +271,7 @@
       "version": "0.22.0",
       "date": "2026-11-04",
       "name": "Axym TUI 0.22.0",
-      "note": "Standalone TUI binaries for macOS, Linux x86_64 and Windows x86_64."
+      "note": "Axym TUI tui-v0.22.0 — standalone terminal agent (no desktop app required)"
     },
     {
       "tag": "tui-v0.21.1",
@@ -161,7 +279,15 @@
       "version": "0.21.1",
       "date": "2026-10-30",
       "name": "Axym TUI 0.21.1",
-      "note": "Patch release with standalone TUI binaries for macOS, Linux x86_64 and Windows x86_64."
+      "note": "Axym TUI tui-v0.21.1 — standalone terminal agent (no desktop app required)"
+    },
+    {
+      "tag": "desktop-v12.17.0",
+      "product": "Desktop",
+      "version": "12.17.0",
+      "date": "2026-11-04",
+      "name": "Axym Desktop desktop-v12.17.0",
+      "note": "Desktop runtime with the grant-ledger approval bit, evidence-store stability lock and the 12.17 capability set."
     },
     {
       "tag": "tui-v0.21.0",
@@ -169,15 +295,319 @@
       "version": "0.21.0",
       "date": "2026-10-27",
       "name": "Axym TUI 0.21.0",
-      "note": "Standalone TUI binaries for macOS, Linux x86_64 and Windows x86_64."
+      "note": "Axym TUI tui-v0.21.0 — standalone terminal agent (no desktop app required)"
+    },
+    {
+      "tag": "tui-v0.20.0",
+      "product": "TUI",
+      "version": "0.20.0",
+      "date": "2026-10-27",
+      "name": "Axym TUI 0.20.0",
+      "note": "Axym TUI tui-v0.20.0 — standalone terminal agent (no desktop app required)"
+    },
+    {
+      "tag": "tui-v0.19.0",
+      "product": "TUI",
+      "version": "0.19.0",
+      "date": "2026-10-26",
+      "name": "Axym TUI 0.19.0",
+      "note": "Axym TUI tui-v0.19.0 — standalone terminal agent (no desktop app required)"
     },
     {
       "tag": "desktop-v12.16.0",
       "product": "Desktop",
       "version": "12.16.0",
       "date": "2026-10-26",
-      "name": "Axym Desktop 12.16.0",
-      "note": "Desktop packages for macOS, Linux and Windows. This remains the newest cross-platform desktop build."
+      "name": "Axym Desktop desktop-v12.16.0",
+      "note": "## Axym Desktop desktop-v12.16.0"
+    },
+    {
+      "tag": "tui-v0.18.1",
+      "product": "TUI",
+      "version": "0.18.1",
+      "date": "2026-10-25",
+      "name": "Axym TUI 0.18.1",
+      "note": "Axym TUI tui-v0.18.1 — standalone terminal agent (no desktop app required)"
+    },
+    {
+      "tag": "tui-v0.18.0",
+      "product": "TUI",
+      "version": "0.18.0",
+      "date": "2026-10-19",
+      "name": "Axym TUI 0.18.0",
+      "note": "### What's new in this release"
+    },
+    {
+      "tag": "desktop-v12.15.0",
+      "product": "Desktop",
+      "version": "12.15.0",
+      "date": "2026-10-19",
+      "name": "Axym Desktop desktop-v12.15.0",
+      "note": "## Axym Desktop 12.15.0"
+    },
+    {
+      "tag": "tui-v0.17.3",
+      "product": "TUI",
+      "version": "0.17.3",
+      "date": "2026-10-16",
+      "name": "Axym TUI 0.17.3",
+      "note": "### What's new in this release"
+    },
+    {
+      "tag": "tui-v0.17.2",
+      "product": "TUI",
+      "version": "0.17.2",
+      "date": "2026-10-15",
+      "name": "Axym TUI 0.17.2",
+      "note": "Axym TUI tui-v0.17.2 — standalone terminal agent (no desktop app required)"
+    },
+    {
+      "tag": "tui-v0.17.0",
+      "product": "TUI",
+      "version": "0.17.0",
+      "date": "2026-10-14",
+      "name": "Axym TUI 0.17.0",
+      "note": "Axym TUI tui-v0.17.0 — standalone terminal agent (no desktop app required)"
+    },
+    {
+      "tag": "tui-v0.16.1",
+      "product": "TUI",
+      "version": "0.16.1",
+      "date": "2026-10-14",
+      "name": "Axym TUI 0.16.1",
+      "note": "### What's new in this release"
+    },
+    {
+      "tag": "desktop-v12.14.3",
+      "product": "Desktop",
+      "version": "12.14.3",
+      "date": "2026-10-16",
+      "name": "Axym Desktop desktop-v12.14.3",
+      "note": "### What's new in this release"
+    },
+    {
+      "tag": "desktop-v12.14.2",
+      "product": "Desktop",
+      "version": "12.14.2",
+      "date": "2026-10-15",
+      "name": "Axym Desktop desktop-v12.14.2",
+      "note": "## Axym Desktop desktop-v12.14.2"
+    },
+    {
+      "tag": "tui-v0.16.0",
+      "product": "TUI",
+      "version": "0.16.0",
+      "date": "2026-10-13",
+      "name": "Axym TUI 0.16.0",
+      "note": "### What's new in this release"
+    },
+    {
+      "tag": "tui-v0.15.0",
+      "product": "TUI",
+      "version": "0.15.0",
+      "date": "2026-10-12",
+      "name": "Axym TUI 0.15.0",
+      "note": "### What's new in this release"
+    },
+    {
+      "tag": "desktop-v12.12.0",
+      "product": "Desktop",
+      "version": "12.12.0",
+      "date": "2026-10-12",
+      "name": "Axym Desktop 12.12.0",
+      "note": "### What's new in this release"
+    },
+    {
+      "tag": "tui-v0.14.4",
+      "product": "TUI",
+      "version": "0.14.4",
+      "date": "2026-10-10",
+      "name": "Axym TUI 0.14.4",
+      "note": "### What's new in this release"
+    },
+    {
+      "tag": "desktop-v12.11.2",
+      "product": "Desktop",
+      "version": "12.11.2",
+      "date": "2026-10-11",
+      "name": "Axym Desktop 12.11.2",
+      "note": "### What's new in this release"
+    },
+    {
+      "tag": "tui-v0.14.3",
+      "product": "TUI",
+      "version": "0.14.3",
+      "date": "2026-10-10",
+      "name": "Axym TUI 0.14.3",
+      "note": "Axym TUI tui-v0.14.3 — standalone terminal agent (no desktop app required)"
+    },
+    {
+      "tag": "tui-v0.14.2",
+      "product": "TUI",
+      "version": "0.14.2",
+      "date": "2026-10-09",
+      "name": "Axym TUI 0.14.2",
+      "note": "Axym TUI tui-v0.14.2 — standalone terminal agent (no desktop app required)"
+    },
+    {
+      "tag": "tui-v0.14.1",
+      "product": "TUI",
+      "version": "0.14.1",
+      "date": "2026-10-09",
+      "name": "Axym TUI 0.14.1",
+      "note": "Axym TUI tui-v0.14.1 — standalone terminal agent (no desktop app required)"
+    },
+    {
+      "tag": "tui-v0.14.0",
+      "product": "TUI",
+      "version": "0.14.0",
+      "date": "2026-10-08",
+      "name": "Axym TUI 0.14.0",
+      "note": "Axym TUI tui-v0.14.0 — standalone terminal agent (no desktop app required)"
+    },
+    {
+      "tag": "tui-v0.13.0",
+      "product": "TUI",
+      "version": "0.13.0",
+      "date": "2026-10-07",
+      "name": "Axym TUI 0.13.0",
+      "note": "Axym TUI tui-v0.13.0 — standalone terminal agent (no desktop app required)"
+    },
+    {
+      "tag": "tui-v0.12.1",
+      "product": "TUI",
+      "version": "0.12.1",
+      "date": "2026-10-05",
+      "name": "Axym TUI 0.12.1",
+      "note": "Axym TUI tui-v0.12.1 — standalone terminal agent (no desktop app required)"
+    },
+    {
+      "tag": "tui-v0.12.0",
+      "product": "TUI",
+      "version": "0.12.0",
+      "date": "2026-10-03",
+      "name": "Axym TUI 0.12.0",
+      "note": "# axym-tui v0.12.0 — Yolo Mode + Live Worker Visibility"
+    },
+    {
+      "tag": "tui-v0.11.9",
+      "product": "TUI",
+      "version": "0.11.9",
+      "date": "2026-10-01",
+      "name": "Axym TUI 0.11.9",
+      "note": "Axym TUI tui-v0.11.9 — standalone terminal agent (no desktop app required)"
+    },
+    {
+      "tag": "tui-v0.11.13",
+      "product": "TUI",
+      "version": "0.11.13",
+      "date": "2026-10-01",
+      "name": "Axym TUI 0.11.13",
+      "note": "Axym TUI tui-v0.11.13 — standalone terminal agent (no desktop app required)"
+    },
+    {
+      "tag": "tui-v0.11.12",
+      "product": "TUI",
+      "version": "0.11.12",
+      "date": "2026-10-01",
+      "name": "Axym TUI 0.11.12",
+      "note": "Axym TUI tui-v0.11.12 — standalone terminal agent (no desktop app required)"
+    },
+    {
+      "tag": "tui-v0.11.11",
+      "product": "TUI",
+      "version": "0.11.11",
+      "date": "2026-10-01",
+      "name": "Axym TUI 0.11.11",
+      "note": "Axym TUI tui-v0.11.11 — standalone terminal agent (no desktop app required)"
+    },
+    {
+      "tag": "tui-v0.11.10",
+      "product": "TUI",
+      "version": "0.11.10",
+      "date": "2026-10-01",
+      "name": "Axym TUI 0.11.10",
+      "note": "Axym TUI tui-v0.11.10 — standalone terminal agent (no desktop app required)"
+    },
+    {
+      "tag": "desktop-v12.11.0",
+      "product": "Desktop",
+      "version": "12.11.0",
+      "date": "2026-10-03",
+      "name": "Axym Desktop 12.11.0 + TUI 0.12.0",
+      "note": "# Axym Desktop v12.11.0 — Yolo Mode + Live Worker Visibility"
+    },
+    {
+      "tag": "desktop-v12.10.0",
+      "product": "Desktop",
+      "version": "12.10.0",
+      "date": "2026-10-03",
+      "name": "Axym Desktop desktop-v12.10.0",
+      "note": "## Axym Desktop desktop-v12.10.0"
+    },
+    {
+      "tag": "tui-v0.8.1",
+      "product": "TUI",
+      "version": "0.8.1",
+      "date": "2026-09-29",
+      "name": "Axym TUI 0.8.1",
+      "note": "Axym TUI tui-v0.8.1 — standalone terminal agent (no desktop app required)"
+    },
+    {
+      "tag": "tui-v0.11.8",
+      "product": "TUI",
+      "version": "0.11.8",
+      "date": "2026-09-30",
+      "name": "Axym TUI 0.11.8",
+      "note": "Axym TUI tui-v0.11.8 — standalone terminal agent (no desktop app required)"
+    },
+    {
+      "tag": "tui-v0.11.7",
+      "product": "TUI",
+      "version": "0.11.7",
+      "date": "2026-09-30",
+      "name": "Axym TUI 0.11.7",
+      "note": "Axym TUI tui-v0.11.7 — standalone terminal agent (no desktop app required)"
+    },
+    {
+      "tag": "tui-v0.11.6",
+      "product": "TUI",
+      "version": "0.11.6",
+      "date": "2026-09-30",
+      "name": "Axym TUI 0.11.6",
+      "note": "Axym TUI tui-v0.11.6 — standalone terminal agent (no desktop app required)"
+    },
+    {
+      "tag": "tui-v0.11.5",
+      "product": "TUI",
+      "version": "0.11.5",
+      "date": "2026-09-30",
+      "name": "Axym TUI 0.11.5",
+      "note": "Axym TUI tui-v0.11.5 — standalone terminal agent (no desktop app required)"
+    },
+    {
+      "tag": "tui-v0.11.4",
+      "product": "TUI",
+      "version": "0.11.4",
+      "date": "2026-09-30",
+      "name": "Axym TUI 0.11.4",
+      "note": "Axym TUI tui-v0.11.4 — standalone terminal agent (no desktop app required)"
+    },
+    {
+      "tag": "tui-v0.11.3",
+      "product": "TUI",
+      "version": "0.11.3",
+      "date": "2026-09-30",
+      "name": "Axym TUI 0.11.3",
+      "note": "Axym TUI tui-v0.11.3 — standalone terminal agent (no desktop app required)"
+    },
+    {
+      "tag": "tui-v0.11.2",
+      "product": "TUI",
+      "version": "0.11.2",
+      "date": "2026-09-30",
+      "name": "Axym TUI 0.11.2",
+      "note": "Axym TUI tui-v0.11.2 — standalone terminal agent (no desktop app required)"
     }
   ]
 }

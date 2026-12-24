@@ -1,0 +1,101 @@
+{
+  "generatedAt": "2026-12-24T06:07:26.711Z",
+  "tui": {
+    "version": "0.28.0",
+    "tag": "tui-v0.28.0"
+  },
+  "desktop": {
+    "version": "12.18.0",
+    "tag": "desktop-v12.18.0"
+  },
+  "platforms": [
+    {
+      "product": "tui",
+      "platform": "macos",
+      "label": "macOS (Apple Silicon + Intel)",
+      "version": "0.28.0",
+      "file": "axym-0.28.0-macos.tar.gz",
+      "url": "https://github.com/irshadpc/axym-release/releases/download/tui-v0.28.0/axym-0.28.0-macos.tar.gz",
+      "sha256": "844e9e2615f9ba15125d711d08d2929810836c29521cb8d1f772aa34492c048c",
+      "install": {
+        "download": "curl -fLO https://github.com/irshadpc/axym-release/releases/download/tui-v0.28.0/axym-0.28.0-macos.tar.gz",
+        "verify": "curl -fLO https://github.com/irshadpc/axym-release/releases/download/tui-v0.28.0/SHA256SUMS.txt && shasum -a 256 -c SHA256SUMS.txt --ignore-missing",
+        "extract": "tar -xzf axym-0.28.0-macos.tar.gz",
+        "run": "./axym-0.28.0-macos-arm64 --install"
+      }
+    },
+    {
+      "product": "tui",
+      "platform": "linux",
+      "label": "Linux x86_64",
+      "version": "0.28.0",
+      "file": "axym-0.28.0-linux-x86_64.tar.gz",
+      "url": "https://github.com/irshadpc/axym-release/releases/download/tui-v0.28.0/axym-0.28.0-linux-x86_64.tar.gz",
+      "sha256": "bf2880e8f81c0e2950048a088427dec3e8980a4644c6d4ba543e2887d115747f",
+      "install": {
+        "download": "curl -fLO https://github.com/irshadpc/axym-release/releases/download/tui-v0.28.0/axym-0.28.0-linux-x86_64.tar.gz",
+        "verify": "curl -fLO https://github.com/irshadpc/axym-release/releases/download/tui-v0.28.0/SHA256SUMS.txt && shasum -a 256 -c SHA256SUMS.txt --ignore-missing",
+        "extract": "tar -xzf axym-0.28.0-linux-x86_64.tar.gz",
+        "run": "./axym-0.28.0-linux-x86_64-x86_64 --install"
+      }
+    },
+    {
+      "product": "tui",
+      "platform": "windows",
+      "label": "Windows x86_64",
+      "version": "0.28.0",
+      "file": "axym-0.28.0-windows-x86_64.zip",
+      "url": "https://github.com/irshadpc/axym-release/releases/download/tui-v0.28.0/axym-0.28.0-windows-x86_64.zip",
+      "sha256": "b8a4802182f9b7ee518233f3ad30358c0fa2f408ecd729dabf04716d979500d2",
+      "install": {
+        "download": "Invoke-WebRequest -Uri https://github.com/irshadpc/axym-release/releases/download/tui-v0.28.0/axym-0.28.0-windows-x86_64.zip -OutFile axym-0.28.0-windows-x86_64.zip",
+        "verify": "Get-FileHash axym-0.28.0-windows-x86_64.zip -Algorithm SHA256",
+        "extract": "Expand-Archive axym-0.28.0-windows-x86_64.zip -DestinationPath ."
+      }
+    },
+    {
+      "product": "desktop",
+      "platform": "macos",
+      "label": "macOS (universal .dmg)",
+      "version": "12.18.0",
+      "file": "Axym_12.18.0_universal.dmg",
+      "url": "https://github.com/irshadpc/axym-release/releases/download/desktop-v12.18.0/Axym_12.18.0_universal.dmg",
+      "sha256": "283eb805e3a931e3e4be5741539c6400f0c7617bf489716a97607edd2b7012b6",
+      "install": {
+        "download": "curl -fLO https://github.com/irshadpc/axym-release/releases/download/desktop-v12.18.0/Axym_12.18.0_universal.dmg",
+        "verify": "curl -fLO https://github.com/irshadpc/axym-release/releases/download/desktop-v12.18.0/SHA256SUMS.txt && shasum -a 256 -c SHA256SUMS.txt --ignore-missing",
+        "extract": "tar -xzf Axym_12.18.0_universal.dmg",
+        "run": "./Axym_12.18.0_universal.dmg-arm64 --install"
+      }
+    },
+    {
+      "product": "desktop",
+      "platform": "linux",
+      "label": "Linux x86_64",
+      "version": "12.18.0",
+      "file": "axym-12.18.0-linux-x86_64.tar.gz",
+      "url": "https://github.com/irshadpc/axym-release/releases/download/desktop-v12.18.0/axym-12.18.0-linux-x86_64.tar.gz",
+      "sha256": "0bc6de9e0aeac03f9d1ec01b2fec03f1efd5a0452daed69a0fa214c18b3317c6",
+      "install": {
+        "download": "curl -fLO https://github.com/irshadpc/axym-release/releases/download/desktop-v12.18.0/axym-12.18.0-linux-x86_64.tar.gz",
+        "verify": "curl -fLO https://github.com/irshadpc/axym-release/releases/download/desktop-v12.18.0/SHA256SUMS.txt && shasum -a 256 -c SHA256SUMS.txt --ignore-missing",
+        "extract": "tar -xzf axym-12.18.0-linux-x86_64.tar.gz",
+        "run": "./axym-12.18.0-linux-x86_64-x86_64 --install"
+      }
+    },
+    {
+      "product": "desktop",
+      "platform": "windows",
+      "label": "Windows x86_64",
+      "version": "12.18.0",
+      "file": "axym-12.18.0-windows-x86_64.zip",
+      "url": "https://github.com/irshadpc/axym-release/releases/download/desktop-v12.18.0/axym-12.18.0-windows-x86_64.zip",
+      "sha256": "d1575a07de7ee3c898fa24c4fd53ae008a935b2565c9d06209ae3f7a14b21d72",
+      "install": {
+        "download": "Invoke-WebRequest -Uri https://github.com/irshadpc/axym-release/releases/download/desktop-v12.18.0/axym-12.18.0-windows-x86_64.zip -OutFile axym-12.18.0-windows-x86_64.zip",
+        "verify": "Get-FileHash axym-12.18.0-windows-x86_64.zip -Algorithm SHA256",
+        "extract": "Expand-Archive axym-12.18.0-windows-x86_64.zip -DestinationPath ."
+      }
+    }
+  ]
+}

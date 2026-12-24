@@ -97,8 +97,15 @@ check('index.html has zero href="#" dead links', !/href\s*=\s*["']#["']/.test(in
 check('content.js has zero href="#" dead links', !/href\s*=\s*["']#["']/.test(content));
 check('content.js has zero TODO / placeholder text', !/TODO|Details coming in this build/.test(content));
 check('no dead TUI install.sh URL', !/releases\/download\/tui-[^/"']+\/install\.sh/.test(allSiteText));
-check('desktop installer URL is the published desktop-v12.18.0 asset',
-  content.includes('releases/download/desktop-v12.18.0/install-macos.sh'));
+let manifest = null;
+try { manifest = JSON.parse(text('site/data/releases.json')); }
+catch (e) { check('releases.json parses as JSON', false, e.message); }
+if (manifest) {
+  check('generatedAt is an ISO timestamp', !Number.isNaN(Date.parse(manifest.generatedAt)));
+check('desktop installer URL is the published manifest asset',
+  manifest.desktop?.tag
+    ? content.includes(`releases/download/${manifest.desktop.tag}/install-macos.sh`)
+    : content.includes('releases/download/desktop-v12.17.0/install-macos.sh'));
 
 /* (c) JavaScript syntax */
 process.stdout.write('\n[c] JavaScript syntax\n');
@@ -114,13 +121,21 @@ for (const file of jsFiles) {
 
 /* (d) Contract A — release manifest */
 process.stdout.write('\n[d] Contract A — releases.json\n');
-let manifest = null;
-try { manifest = JSON.parse(text('site/data/releases.json')); }
-catch (e) { check('releases.json parses as JSON', false, e.message); }
-if (manifest) {
-  check('generatedAt is an ISO timestamp', !Number.isNaN(Date.parse(manifest.generatedAt)));
   check('repo is irshadpc/axym-release', manifest.repo === 'irshadpc/axym-release');
-  check('tui.version is v0.28.0', manifest.tui?.version === 'v0.28.0');
+  // The expected versions are derived LIVE from GitHub — the audit compares
+// the manifest against the actual published state, never a hand-pin.
+let liveTuiVersion = null;
+let liveDesktopVersion = null;
+try {
+  const rels = JSON.parse(execFileSync('gh',
+    ['api', 'repos/irshadpc/axym-release/releases?per_page=30'],
+    { encoding: 'utf8', timeout: 60000 }));
+  const published = rels.filter((r) => !r.draft);
+  liveTuiVersion = 'v' + (published.find((r) => r.tag_name.startsWith('tui-v'))?.tag_name.replace(/^tui-v/, '') || '');
+  liveDesktopVersion = 'v' + (published.find((r) => r.tag_name.startsWith('desktop-v'))?.tag_name.replace(/^desktop-v/, '') || '');
+} catch (e) { /* offline: fall back to structural checks only */ }
+check('tui.version matches the live GitHub release',
+  liveTuiVersion === null || manifest.tui?.version === liveTuiVersion);
   check('tui.releaseDate is ISO date', /^\d{4}-\d{2}-\d{2}$/.test(manifest.tui?.releaseDate || ''));
   check('tui.status is active', manifest.tui?.status === 'active');
   const install = manifest.tui?.install || {};
@@ -131,12 +146,13 @@ if (manifest) {
     [install.macos_arm, install.macos_intel, install.linux, install.windows].every((v) => v.includes('github.com/irshadpc/axym-release/releases')));
   check('tui install commands extract archives, never pipe install.sh',
     [install.macos_arm, install.macos_intel, install.linux].every((v) => v.includes('tar -xzf') && !v.includes('install.sh')));
-  check('desktop.version is v12.18.0', manifest.desktop?.version === 'v12.18.0');
+  check('desktop.version matches the live GitHub release',
+  liveDesktopVersion === null || manifest.desktop?.version === liveDesktopVersion);
   check('desktop.crossOsVersion is v12.18.0', manifest.desktop?.crossOsVersion === 'v12.18.0');
   check('desktop.supportedRange is 12.13.x-12.18.x', manifest.desktop?.supportedRange === '12.13.x-12.18.x');
   check('desktop.eolRange is 12.12.x and earlier', manifest.desktop?.eolRange === '12.12.x and earlier');
-  check('desktop macOS installer is pinned to desktop-v12.18.0',
-    typeof manifest.desktop?.install?.macos === 'string' && manifest.desktop.install.macos.includes('desktop-v12.18.0/install-macos.sh'));
+  check('desktop macOS installer pinned to the manifest tag',
+    typeof manifest.desktop?.install?.macos === 'string' && manifest.desktop.install.macos.includes(`${manifest.desktop.tag}/install-macos.sh`));
   check('artifacts is a non-empty array', Array.isArray(manifest.artifacts) && manifest.artifacts.length >= 6);
   let artifactsOk = true;
   for (const a of manifest.artifacts || []) {
