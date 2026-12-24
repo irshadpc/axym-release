@@ -108,7 +108,7 @@
     }
   ],
   "install": {
-    "generatedAt": "2026-12-24T06:07:26.711Z",
+    "generatedAt": "2026-12-24T06:27:43.071Z",
     "tui": {
       "version": "0.28.0",
       "tag": "tui-v0.28.0"
