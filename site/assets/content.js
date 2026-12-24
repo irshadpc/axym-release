@@ -16,7 +16,7 @@ window.AXYM_PAGES = {
     <div class="hero-copy">
       <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Local-first · MIT · 0 API keys</p>
       <h1>Autonomous engineering,<br><em>with proof.</em></h1>
-      <p class="hero-lead">Axym wraps Claude Code, Codex, OpenCode and Gemini CLI in a governed pipeline: parallel worktrees, a local MCP firewall, an iOS approval gate and a hash-chained evidence chain for every decision. Nothing leaves the machine unless you send it./Android development platform, a zero-trust MCP firewall and a context-and-cost brain that never stops learning. Every claim is backed by evidence on your machine.</p>
+      <p class="hero-lead">Axym wraps Claude Code, Codex, OpenCode and Gemini CLI in a governed pipeline: parallel worktrees, a local MCP firewall, an iOS approval gate and a hash-chained evidence chain for every decision. Nothing leaves the machine unless you send it.</p>
       <div class="hero-actions">
         <a class="btn btn-primary btn-lg" href="#releases">Download Axym <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></a>
         <a class="btn btn-secondary btn-lg" href="#quickstart">Read the docs <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
