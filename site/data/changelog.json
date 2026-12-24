@@ -1,0 +1,407 @@
+{
+  "schema": "axym.release-changelog/v1",
+  "repo": "irshadpc/axym-release",
+  "generatedFrom": "releases.json",
+  "releases": [
+    {
+      "tag": "desktop-v12.18.0",
+      "product": "Desktop",
+      "version": "12.18.0",
+      "date": "2026-12-23",
+      "name": "Axym Desktop desktop-v12.18.0",
+      "note": "## Axym Desktop desktop-v12.18.0"
+    },
+    {
+      "tag": "tui-v0.28.0",
+      "product": "TUI",
+      "version": "0.28.0",
+      "date": "2026-12-23",
+      "name": "Axym TUI 0.28.0",
+      "note": "Stage 1 zero-leakage boundary (fenced untrusted ingress, Seatbelt parity guard, kernel-probed confinement) and Stage 2 transactional engineering (opt-in per-turn git_worktree isolation, grant-ledger approval bit, evidence-store stability lock) plus deterministic provider ranks and the certification hardening (lane watchdogs, merge-gate guard, dependency sweeps)."
+    },
+    {
+      "tag": "tui-v0.27.0",
+      "product": "TUI",
+      "version": "0.27.0",
+      "date": "2026-12-09",
+      "name": "Axym TUI 0.27.0",
+      "note": "/wrap N word-limit line jump with off clamp; provider immunity with capability-verified routing and automatic failover; OSC 7501/7577 reporters, mux escape closed inside zero-trust confinement and self-describing axym schema; opt-in local embeddings (default builds ship zero ML artifacts); Stage 1 egress redactor and prompt fencing."
+    },
+    {
+      "tag": "tui-v0.26.0",
+      "product": "TUI",
+      "version": "0.26.0",
+      "date": "2026-12-06",
+      "name": "Axym TUI 0.26.0",
+      "note": "First accepted governed RSI cycle (pass@1 0->1, McNemar p=0.03125, Lyapunov +1.84, signed receipt); axym rsi setup for fresh clones."
+    },
+    {
+      "tag": "tui-v0.25.0",
+      "product": "TUI",
+      "version": "0.25.0",
+      "date": "2026-11-30",
+      "name": "Axym TUI 0.25.0",
+      "note": "Axym TUI tui-v0.25.0 — standalone terminal agent (no desktop app required)"
+    },
+    {
+      "tag": "tui-v0.24.0",
+      "product": "TUI",
+      "version": "0.24.0",
+      "date": "2026-11-26",
+      "name": "Axym TUI 0.24.0",
+      "note": "Axym TUI tui-v0.24.0 — standalone terminal agent (no desktop app required)"
+    },
+    {
+      "tag": "tui-v0.23.0",
+      "product": "TUI",
+      "version": "0.23.0",
+      "date": "2026-11-05",
+      "name": "Axym TUI 0.23.0",
+      "note": "Axym TUI tui-v0.23.0 — standalone terminal agent (no desktop app required)"
+    },
+    {
+      "tag": "tui-v0.22.0",
+      "product": "TUI",
+      "version": "0.22.0",
+      "date": "2026-11-04",
+      "name": "Axym TUI 0.22.0",
+      "note": "Axym TUI tui-v0.22.0 — standalone terminal agent (no desktop app required)"
+    },
+    {
+      "tag": "tui-v0.21.1",
+      "product": "TUI",
+      "version": "0.21.1",
+      "date": "2026-10-30",
+      "name": "Axym TUI 0.21.1",
+      "note": "Axym TUI tui-v0.21.1 — standalone terminal agent (no desktop app required)"
+    },
+    {
+      "tag": "desktop-v12.17.0",
+      "product": "Desktop",
+      "version": "12.17.0",
+      "date": "2026-11-04",
+      "name": "Axym Desktop desktop-v12.17.0",
+      "note": "Desktop runtime with the grant-ledger approval bit, evidence-store stability lock and the 12.17 capability set."
+    },
+    {
+      "tag": "tui-v0.21.0",
+      "product": "TUI",
+      "version": "0.21.0",
+      "date": "2026-10-27",
+      "name": "Axym TUI 0.21.0",
+      "note": "Axym TUI tui-v0.21.0 — standalone terminal agent (no desktop app required)"
+    },
+    {
+      "tag": "tui-v0.20.0",
+      "product": "TUI",
+      "version": "0.20.0",
+      "date": "2026-10-27",
+      "name": "Axym TUI 0.20.0",
+      "note": "Axym TUI tui-v0.20.0 — standalone terminal agent (no desktop app required)"
+    },
+    {
+      "tag": "tui-v0.19.0",
+      "product": "TUI",
+      "version": "0.19.0",
+      "date": "2026-10-26",
+      "name": "Axym TUI 0.19.0",
+      "note": "Axym TUI tui-v0.19.0 — standalone terminal agent (no desktop app required)"
+    },
+    {
+      "tag": "desktop-v12.16.0",
+      "product": "Desktop",
+      "version": "12.16.0",
+      "date": "2026-10-26",
+      "name": "Axym Desktop desktop-v12.16.0",
+      "note": "## Axym Desktop desktop-v12.16.0"
+    },
+    {
+      "tag": "tui-v0.18.1",
+      "product": "TUI",
+      "version": "0.18.1",
+      "date": "2026-10-25",
+      "name": "Axym TUI 0.18.1",
+      "note": "Axym TUI tui-v0.18.1 — standalone terminal agent (no desktop app required)"
+    },
+    {
+      "tag": "tui-v0.18.0",
+      "product": "TUI",
+      "version": "0.18.0",
+      "date": "2026-10-19",
+      "name": "Axym TUI 0.18.0",
+      "note": "### What's new in this release"
+    },
+    {
+      "tag": "desktop-v12.15.0",
+      "product": "Desktop",
+      "version": "12.15.0",
+      "date": "2026-10-19",
+      "name": "Axym Desktop desktop-v12.15.0",
+      "note": "## Axym Desktop 12.15.0"
+    },
+    {
+      "tag": "tui-v0.17.3",
+      "product": "TUI",
+      "version": "0.17.3",
+      "date": "2026-10-16",
+      "name": "Axym TUI 0.17.3",
+      "note": "### What's new in this release"
+    },
+    {
+      "tag": "tui-v0.17.2",
+      "product": "TUI",
+      "version": "0.17.2",
+      "date": "2026-10-15",
+      "name": "Axym TUI 0.17.2",
+      "note": "Axym TUI tui-v0.17.2 — standalone terminal agent (no desktop app required)"
+    },
+    {
+      "tag": "tui-v0.17.0",
+      "product": "TUI",
+      "version": "0.17.0",
+      "date": "2026-10-14",
+      "name": "Axym TUI 0.17.0",
+      "note": "Axym TUI tui-v0.17.0 — standalone terminal agent (no desktop app required)"
+    },
+    {
+      "tag": "tui-v0.16.1",
+      "product": "TUI",
+      "version": "0.16.1",
+      "date": "2026-10-14",
+      "name": "Axym TUI 0.16.1",
+      "note": "### What's new in this release"
+    },
+    {
+      "tag": "desktop-v12.14.3",
+      "product": "Desktop",
+      "version": "12.14.3",
+      "date": "2026-10-16",
+      "name": "Axym Desktop desktop-v12.14.3",
+      "note": "### What's new in this release"
+    },
+    {
+      "tag": "desktop-v12.14.2",
+      "product": "Desktop",
+      "version": "12.14.2",
+      "date": "2026-10-15",
+      "name": "Axym Desktop desktop-v12.14.2",
+      "note": "## Axym Desktop desktop-v12.14.2"
+    },
+    {
+      "tag": "tui-v0.16.0",
+      "product": "TUI",
+      "version": "0.16.0",
+      "date": "2026-10-13",
+      "name": "Axym TUI 0.16.0",
+      "note": "### What's new in this release"
+    },
+    {
+      "tag": "tui-v0.15.0",
+      "product": "TUI",
+      "version": "0.15.0",
+      "date": "2026-10-12",
+      "name": "Axym TUI 0.15.0",
+      "note": "### What's new in this release"
+    },
+    {
+      "tag": "desktop-v12.12.0",
+      "product": "Desktop",
+      "version": "12.12.0",
+      "date": "2026-10-12",
+      "name": "Axym Desktop 12.12.0",
+      "note": "### What's new in this release"
+    },
+    {
+      "tag": "tui-v0.14.4",
+      "product": "TUI",
+      "version": "0.14.4",
+      "date": "2026-10-10",
+      "name": "Axym TUI 0.14.4",
+      "note": "### What's new in this release"
+    },
+    {
+      "tag": "desktop-v12.11.2",
+      "product": "Desktop",
+      "version": "12.11.2",
+      "date": "2026-10-11",
+      "name": "Axym Desktop 12.11.2",
+      "note": "### What's new in this release"
+    },
+    {
+      "tag": "tui-v0.14.3",
+      "product": "TUI",
+      "version": "0.14.3",
+      "date": "2026-10-10",
+      "name": "Axym TUI 0.14.3",
+      "note": "Axym TUI tui-v0.14.3 — standalone terminal agent (no desktop app required)"
+    },
+    {
+      "tag": "tui-v0.14.2",
+      "product": "TUI",
+      "version": "0.14.2",
+      "date": "2026-10-09",
+      "name": "Axym TUI 0.14.2",
+      "note": "Axym TUI tui-v0.14.2 — standalone terminal agent (no desktop app required)"
+    },
+    {
+      "tag": "tui-v0.14.1",
+      "product": "TUI",
+      "version": "0.14.1",
+      "date": "2026-10-09",
+      "name": "Axym TUI 0.14.1",
+      "note": "Axym TUI tui-v0.14.1 — standalone terminal agent (no desktop app required)"
+    },
+    {
+      "tag": "tui-v0.14.0",
+      "product": "TUI",
+      "version": "0.14.0",
+      "date": "2026-10-08",
+      "name": "Axym TUI 0.14.0",
+      "note": "Axym TUI tui-v0.14.0 — standalone terminal agent (no desktop app required)"
+    },
+    {
+      "tag": "tui-v0.13.0",
+      "product": "TUI",
+      "version": "0.13.0",
+      "date": "2026-10-07",
+      "name": "Axym TUI 0.13.0",
+      "note": "Axym TUI tui-v0.13.0 — standalone terminal agent (no desktop app required)"
+    },
+    {
+      "tag": "tui-v0.12.1",
+      "product": "TUI",
+      "version": "0.12.1",
+      "date": "2026-10-05",
+      "name": "Axym TUI 0.12.1",
+      "note": "Axym TUI tui-v0.12.1 — standalone terminal agent (no desktop app required)"
+    },
+    {
+      "tag": "tui-v0.12.0",
+      "product": "TUI",
+      "version": "0.12.0",
+      "date": "2026-10-03",
+      "name": "Axym TUI 0.12.0",
+      "note": "# axym-tui v0.12.0 — Yolo Mode + Live Worker Visibility"
+    },
+    {
+      "tag": "tui-v0.11.9",
+      "product": "TUI",
+      "version": "0.11.9",
+      "date": "2026-10-01",
+      "name": "Axym TUI 0.11.9",
+      "note": "Axym TUI tui-v0.11.9 — standalone terminal agent (no desktop app required)"
+    },
+    {
+      "tag": "tui-v0.11.13",
+      "product": "TUI",
+      "version": "0.11.13",
+      "date": "2026-10-01",
+      "name": "Axym TUI 0.11.13",
+      "note": "Axym TUI tui-v0.11.13 — standalone terminal agent (no desktop app required)"
+    },
+    {
+      "tag": "tui-v0.11.12",
+      "product": "TUI",
+      "version": "0.11.12",
+      "date": "2026-10-01",
+      "name": "Axym TUI 0.11.12",
+      "note": "Axym TUI tui-v0.11.12 — standalone terminal agent (no desktop app required)"
+    },
+    {
+      "tag": "tui-v0.11.11",
+      "product": "TUI",
+      "version": "0.11.11",
+      "date": "2026-10-01",
+      "name": "Axym TUI 0.11.11",
+      "note": "Axym TUI tui-v0.11.11 — standalone terminal agent (no desktop app required)"
+    },
+    {
+      "tag": "tui-v0.11.10",
+      "product": "TUI",
+      "version": "0.11.10",
+      "date": "2026-10-01",
+      "name": "Axym TUI 0.11.10",
+      "note": "Axym TUI tui-v0.11.10 — standalone terminal agent (no desktop app required)"
+    },
+    {
+      "tag": "desktop-v12.11.0",
+      "product": "Desktop",
+      "version": "12.11.0",
+      "date": "2026-10-03",
+      "name": "Axym Desktop 12.11.0 + TUI 0.12.0",
+      "note": "# Axym Desktop v12.11.0 — Yolo Mode + Live Worker Visibility"
+    },
+    {
+      "tag": "desktop-v12.10.0",
+      "product": "Desktop",
+      "version": "12.10.0",
+      "date": "2026-10-03",
+      "name": "Axym Desktop desktop-v12.10.0",
+      "note": "## Axym Desktop desktop-v12.10.0"
+    },
+    {
+      "tag": "tui-v0.8.1",
+      "product": "TUI",
+      "version": "0.8.1",
+      "date": "2026-09-29",
+      "name": "Axym TUI 0.8.1",
+      "note": "Axym TUI tui-v0.8.1 — standalone terminal agent (no desktop app required)"
+    },
+    {
+      "tag": "tui-v0.11.8",
+      "product": "TUI",
+      "version": "0.11.8",
+      "date": "2026-09-30",
+      "name": "Axym TUI 0.11.8",
+      "note": "Axym TUI tui-v0.11.8 — standalone terminal agent (no desktop app required)"
+    },
+    {
+      "tag": "tui-v0.11.7",
+      "product": "TUI",
+      "version": "0.11.7",
+      "date": "2026-09-30",
+      "name": "Axym TUI 0.11.7",
+      "note": "Axym TUI tui-v0.11.7 — standalone terminal agent (no desktop app required)"
+    },
+    {
+      "tag": "tui-v0.11.6",
+      "product": "TUI",
+      "version": "0.11.6",
+      "date": "2026-09-30",
+      "name": "Axym TUI 0.11.6",
+      "note": "Axym TUI tui-v0.11.6 — standalone terminal agent (no desktop app required)"
+    },
+    {
+      "tag": "tui-v0.11.5",
+      "product": "TUI",
+      "version": "0.11.5",
+      "date": "2026-09-30",
+      "name": "Axym TUI 0.11.5",
+      "note": "Axym TUI tui-v0.11.5 — standalone terminal agent (no desktop app required)"
+    },
+    {
+      "tag": "tui-v0.11.4",
+      "product": "TUI",
+      "version": "0.11.4",
+      "date": "2026-09-30",
+      "name": "Axym TUI 0.11.4",
+      "note": "Axym TUI tui-v0.11.4 — standalone terminal agent (no desktop app required)"
+    },
+    {
+      "tag": "tui-v0.11.3",
+      "product": "TUI",
+      "version": "0.11.3",
+      "date": "2026-09-30",
+      "name": "Axym TUI 0.11.3",
+      "note": "Axym TUI tui-v0.11.3 — standalone terminal agent (no desktop app required)"
+    },
+    {
+      "tag": "tui-v0.11.2",
+      "product": "TUI",
+      "version": "0.11.2",
+      "date": "2026-09-30",
+      "name": "Axym TUI 0.11.2",
+      "note": "Axym TUI tui-v0.11.2 — standalone terminal agent (no desktop app required)"
+    }
+  ]
+}

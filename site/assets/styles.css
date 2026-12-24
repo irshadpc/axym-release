@@ -3357,3 +3357,26 @@ tr.filter-hidden { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .fx-chip:hover, .fx-surface-pill:hover { transform: none; }
 }
+
+/* Continuous-usability pass (T-098): OS-recommended download + verify hint. */
+.download-card-recommended {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 1px var(--brand);
+}
+.download-card-recommended .download-card-top::after {
+  content: "Recommended for your OS";
+  display: inline-block;
+  margin-left: .6rem;
+  font: 600 .7rem/1.2 var(--font-mono);
+  color: var(--on-brand);
+  background: var(--brand);
+  padding: .2rem .45rem;
+  border-radius: 4px;
+}
+.verify-hint {
+  margin-top: 1.5rem;
+  padding: 1rem 1.2rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-2, transparent);
+}

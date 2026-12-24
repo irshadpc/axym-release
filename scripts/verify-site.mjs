@@ -154,6 +154,35 @@ check('tui.version matches the live GitHub release',
   check('desktop macOS installer pinned to the manifest tag',
     typeof manifest.desktop?.install?.macos === 'string' && manifest.desktop.install.macos.includes(`${manifest.desktop.tag}/install-macos.sh`));
   check('artifacts is a non-empty array', Array.isArray(manifest.artifacts) && manifest.artifacts.length >= 6);
+
+  /* Agent twins: install.json, changelog.json, acceptances.json */
+  let installJson = null;
+  try { installJson = JSON.parse(text('site/data/install.json')); }
+  catch (e) { check('install.json parses as JSON', false, e.message); }
+  check('install.json versions match releases.json',
+    installJson && installJson.tui?.version === manifest.tui?.version?.replace(/^v/, '')
+      && installJson.desktop?.version === manifest.desktop?.version?.replace(/^v/, ''));
+  check('install.json has the full active platform matrix',
+    installJson && Array.isArray(installJson.platforms)
+      && installJson.platforms.length === manifest.artifacts.filter((a) => a.status === 'active').length
+      && installJson.platforms.every((p) => p.sha256 && p.url && p.install));
+
+  let changelog = null;
+  try { changelog = JSON.parse(text('site/data/changelog.json')); }
+  catch (e) { check('changelog.json parses as JSON', false, e.message); }
+  check('changelog twin is schema-tagged and includes both current tags',
+    changelog && changelog.schema === 'axym.release-changelog/v1'
+      && Array.isArray(changelog.releases)
+      && changelog.releases.some((r) => r.tag === manifest.tui?.tag)
+      && changelog.releases.some((r) => r.tag === manifest.desktop?.tag));
+
+  let acceptances = null;
+  try { acceptances = JSON.parse(text('site/data/acceptances.json')); }
+  catch (e) { check('acceptances.json parses as JSON', false, e.message); }
+  check('VL-5c acceptance register is published with owner/dates/expiry',
+    acceptances && acceptances.schema === 'axym.dependency-risk-acceptance/v1'
+      && Object.keys(acceptances.entries || {}).length > 0
+      && Object.values(acceptances.entries).every((e) => e.owner && e.rationale && e.accepted_on && e.expires_on));
   let artifactsOk = true;
   for (const a of manifest.artifacts || []) {
     const shape = ['product', 'platform', 'version', 'label', 'file', 'status'].every((k) => typeof a[k] === 'string');

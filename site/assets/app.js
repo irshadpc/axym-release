@@ -1721,6 +1721,25 @@
       .catch(function () { releases = FALLBACK_RELEASES; });
   }
 
+  var installData = null;
+  function loadInstall() {
+    return fetch('./data/install.json')
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (data) { installData = data; })
+      .catch(function () { installData = null; });
+  }
+
+  // OS detection is local (no geolocation, no tracking) — used only to mark
+  // the matching download card so a human sees the right artefact first.
+  function detectPlatform() {
+    var ua = (navigator.userAgent || '').toLowerCase();
+    var plat = (navigator.platform || '').toLowerCase();
+    if (/win/.test(ua) || /win/.test(plat)) return 'windows';
+    if (/mac|iphone|ipad/.test(ua) || /mac/.test(plat)) return 'macos';
+    if (/linux|x11|android/.test(ua) || /linux/.test(plat)) return 'linux';
+    return null;
+  }
+
   function loadCapabilities() {
     return fetch('./data/capabilities.manifest.json')
       .then(function (r) { if (!r.ok) throw new Error('manifest HTTP ' + r.status); return r.json(); })
@@ -1780,7 +1799,10 @@
       var action = active && url
         ? '<a class="btn btn-primary btn-sm" href="' + escapeHtml(url) + '" target="_blank" rel="noopener">Download ' + icon('download') + '</a>'
         : '<span class="btn btn-secondary btn-sm" aria-disabled="true">Awaiting build</span>';
-      return '<div class="download-card">' +
+      var recommended = detectPlatform() === a.platform
+        ? ' download-card-recommended'
+        : '';
+      return '<div class="download-card' + recommended + '">' +
         '<div class="download-card-top"><span class="download-platform">' + icon(a.product === 'tui' ? 'terminal' : 'monitor') + escapeHtml(a.label || a.platform) + '</span>' +
         '<span class="download-version">v' + escapeHtml(a.version) + '</span></div>' +
         '<div class="download-meta"><span><b>File</b> ' + escapeHtml(a.file) + '</span><span><b>Size</b> ' + formatBytes(a.sizeBytes) + '</span><span><b>SHA-256</b> ' + (active ? 'published' : 'pending') + '</span></div>' +
@@ -1792,6 +1814,19 @@
     }
     if (groups.desktop.length) {
       html += '<div class="download-group"><div class="download-group-head"><h3>Axym Desktop</h3><p>app · macOS ' + escapeHtml((releases.desktop && releases.desktop.version) || '') + ' · Linux / Windows ' + escapeHtml((releases.desktop && releases.desktop.crossOsVersion) || '') + '</p></div><div class="download-grid">' + groups.desktop.map(card).join('') + '</div></div>';
+    }
+    // A copy-paste verify command matched to the visitor's OS, sourced from
+    // install.json (no hardcoded checksums here).
+    var os = detectPlatform();
+    var target = os && installData && installData.platforms
+      ? installData.platforms.find(function (p) { return p.platform === os && p.product === 'tui'; })
+      : null;
+    if (target && target.install && target.install.verify) {
+      html += '<div class="verify-hint"><b>Verify your download</b>' +
+        '<p class="small muted">Confirm the SHA-256 before running the binary.</p>' +
+        '<div class="code-shell"><div class="code-head"><span class="code-lang">shell</span>' +
+        '<span class="code-title">' + escapeHtml(target.platform) + ' · checksum</span></div>' +
+        '<div class="code-body"><pre><code>' + escapeHtml(target.install.verify) + '</code></pre></div></div></div>';
     }
     host.innerHTML = html;
   }
@@ -2378,7 +2413,7 @@
         if (currentRoute === 'features') renderStory();
       });
     loadSwarmCapability();
-    loadReleases().then(function () {
+    Promise.all([loadReleases(), loadInstall()]).then(function () {
       applyReleaseData();
     });
   }

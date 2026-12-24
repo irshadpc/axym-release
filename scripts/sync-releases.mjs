@@ -29,6 +29,7 @@ import { fileURLToPath } from 'node:url';
 const HERE = dirname(fileURLToPath(import.meta.url));
 const OUTPUT = resolve(HERE, '../site/data/releases.json');
 const INSTALL_OUTPUT = resolve(HERE, '../site/data/install.json');
+const CHANGELOG_OUTPUT = resolve(HERE, '../site/data/changelog.json');
 
 const REPO = 'irshadpc/axym-release';
 const REPO_URL = `https://github.com/${REPO}`;
@@ -255,6 +256,17 @@ function main() {
   mkdirSync(dirname(INSTALL_OUTPUT), { recursive: true });
   writeFileSync(OUTPUT, `${JSON.stringify(manifest, null, 2)}\n`, 'utf8');
   writeFileSync(INSTALL_OUTPUT, `${JSON.stringify(install, null, 2)}\n`, 'utf8');
+  // Agent twin: every published release with its GitHub-derived date, note,
+  // and the current manifest sha. No hand-maintained changelog to drift.
+  const changelog = {
+    schema: 'axym.release-changelog/v1',
+    repo: REPO,
+    generatedFrom: 'releases.json',
+    releases: history.map((h) => ({
+      tag: h.tag, product: h.product, version: h.version, date: h.date, name: h.name, note: h.note,
+    })),
+  };
+  writeFileSync(CHANGELOG_OUTPUT, `${JSON.stringify(changelog, null, 2)}\n`, 'utf8');
   const active = manifest.artifacts.filter((a) => a.status === 'active').length;
   process.stdout.write(`Wrote ${OUTPUT} (${manifest.artifacts.length} artifacts, ${active} active, ${install.platforms.length} install targets)\n`);
 }

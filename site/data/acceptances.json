@@ -1,0 +1,225 @@
+{
+  "schema": "axym.dependency-risk-acceptance/v1",
+  "ledger": "VL-5c \u2014 .ai/tasks/T-047-verification-limits.md",
+  "scanner": "cargo",
+  "surface": "desktop/src-tauri/Cargo.lock \u2014 local developer workstation execution",
+  "note": "Risk-accepted, NOT removed. Each entry is keyed by advisory ID, owned, dated and time-bounded. dependency-audit.sh fails closed on a missing/malformed/expired register, on an entry lacking owner/rationale/dates, and on any advisory not listed here. Breaking crate modernization is deferred to a future milestone; when an entry expires, the gate fails until it is re-reviewed and renewed or the crate is upgraded.",
+  "entries": {
+    "RUSTSEC-2026-0387": {
+      "crates": [
+        "crypto-bigint"
+      ],
+      "owner": "Axym maintainers (T-047 VL-5c)",
+      "rationale": "No non-breaking patch available; breaking upgrade deferred. Accepted for local developer-workstation execution only.",
+      "accepted_on": "2026-11-16",
+      "expires_on": "2027-05-16"
+    },
+    "RUSTSEC-2026-0258": {
+      "crates": [
+        "h2"
+      ],
+      "owner": "Axym maintainers (T-047 VL-5c)",
+      "rationale": "No non-breaking patch available; breaking upgrade deferred. Accepted for local developer-workstation execution only.",
+      "accepted_on": "2026-11-16",
+      "expires_on": "2027-05-16"
+    },
+    "RUSTSEC-2026-0459": {
+      "crates": [
+        "libsqlite3-sys"
+      ],
+      "owner": "Axym maintainers (T-047 VL-5c)",
+      "rationale": "Vendored SQLite CVE; no non-breaking patch available. Accepted for local developer-workstation execution only.",
+      "accepted_on": "2026-11-16",
+      "expires_on": "2027-05-16"
+    },
+    "RUSTSEC-2026-0477": {
+      "crates": [
+        "openssl"
+      ],
+      "owner": "Axym maintainers (T-047 VL-5c)",
+      "rationale": "No non-breaking patch available; breaking upgrade deferred. Accepted for local developer-workstation execution only.",
+      "accepted_on": "2026-11-16",
+      "expires_on": "2027-05-16"
+    },
+    "RUSTSEC-2026-0195": {
+      "crates": [
+        "quick-xml"
+      ],
+      "owner": "Axym maintainers (T-047 VL-5c)",
+      "rationale": "No non-breaking patch available; breaking upgrade deferred. Accepted for local developer-workstation execution only.",
+      "accepted_on": "2026-11-16",
+      "expires_on": "2027-05-16"
+    },
+    "RUSTSEC-2026-0194": {
+      "crates": [
+        "quick-xml"
+      ],
+      "owner": "Axym maintainers (T-047 VL-5c)",
+      "rationale": "No non-breaking patch available; breaking upgrade deferred. Accepted for local developer-workstation execution only.",
+      "accepted_on": "2026-11-16",
+      "expires_on": "2027-05-16"
+    },
+    "RUSTSEC-2026-0346": {
+      "crates": [
+        "rustls"
+      ],
+      "owner": "Axym maintainers (T-047 VL-5c)",
+      "rationale": "Debug-impl secret exposure; no non-breaking patch available. Accepted for local developer-workstation execution only.",
+      "accepted_on": "2026-11-16",
+      "expires_on": "2027-05-16"
+    },
+    "RUSTSEC-2026-0285": {
+      "crates": [
+        "rustls"
+      ],
+      "owner": "Axym maintainers (T-047 VL-5c)",
+      "rationale": "No non-breaking patch available; breaking upgrade deferred. Accepted for local developer-workstation execution only.",
+      "accepted_on": "2026-11-16",
+      "expires_on": "2027-05-16"
+    },
+    "RUSTSEC-2026-0348": {
+      "crates": [
+        "rustls"
+      ],
+      "owner": "Axym maintainers (T-047 VL-5c)",
+      "rationale": "No non-breaking patch available; breaking upgrade deferred. Accepted for local developer-workstation execution only.",
+      "accepted_on": "2026-11-16",
+      "expires_on": "2027-05-16"
+    },
+    "RUSTSEC-2026-0349": {
+      "crates": [
+        "rustls"
+      ],
+      "owner": "Axym maintainers (T-047 VL-5c)",
+      "rationale": "No non-breaking patch available; breaking upgrade deferred. Accepted for local developer-workstation execution only.",
+      "accepted_on": "2026-11-16",
+      "expires_on": "2027-05-16"
+    },
+    "RUSTSEC-2026-0382": {
+      "crates": [
+        "rustls-webpki"
+      ],
+      "owner": "Axym maintainers (T-047 VL-5c)",
+      "rationale": "No non-breaking patch available; breaking upgrade deferred. Accepted for local developer-workstation execution only.",
+      "accepted_on": "2026-11-16",
+      "expires_on": "2027-05-16"
+    },
+    "RUSTSEC-2026-0383": {
+      "crates": [
+        "webpki-root-certs"
+      ],
+      "owner": "Axym maintainers (T-047 VL-5c)",
+      "rationale": "Bundled-root trust issue; no non-breaking patch available. Accepted for local developer-workstation execution only.",
+      "accepted_on": "2026-11-16",
+      "expires_on": "2027-05-16"
+    },
+    "RUSTSEC-2026-0381": {
+      "crates": [
+        "webpki-roots"
+      ],
+      "owner": "Axym maintainers (T-047 VL-5c)",
+      "rationale": "Bundled-root trust issue; no non-breaking patch available. Accepted for local developer-workstation execution only.",
+      "accepted_on": "2026-11-16",
+      "expires_on": "2027-05-16"
+    },
+    "RUSTSEC-2026-0429": {
+      "crates": [
+        "zip"
+      ],
+      "owner": "Axym maintainers (T-047 VL-5c)",
+      "rationale": "Unsafe archive extraction; no non-breaking patch available. Accepted for local developer-workstation execution only.",
+      "accepted_on": "2026-11-16",
+      "expires_on": "2027-05-16"
+    },
+    "RUSTSEC-2026-0367": {
+      "crates": [
+        "zip"
+      ],
+      "owner": "Axym maintainers (T-047 VL-5c)",
+      "rationale": "Unsafe archive extraction; no non-breaking patch available. Accepted for local developer-workstation execution only.",
+      "accepted_on": "2026-11-16",
+      "expires_on": "2027-05-16"
+    },
+    "RUSTSEC-2026-0368": {
+      "crates": [
+        "zip"
+      ],
+      "owner": "Axym maintainers (T-047 VL-5c)",
+      "rationale": "Unsafe archive extraction; no non-breaking patch available. Accepted for local developer-workstation execution only.",
+      "accepted_on": "2026-11-16",
+      "expires_on": "2027-05-16"
+    },
+    "RUSTSEC-2026-0369": {
+      "crates": [
+        "zip"
+      ],
+      "owner": "Axym maintainers (T-047 VL-5c)",
+      "rationale": "Unsafe archive extraction; no non-breaking patch available. Accepted for local developer-workstation execution only.",
+      "accepted_on": "2026-11-16",
+      "expires_on": "2027-05-16"
+    },
+    "RUSTSEC-2026-0391": {
+      "crates": [
+        "zstd"
+      ],
+      "owner": "Axym maintainers (T-047 VL-5c)",
+      "rationale": "No non-breaking patch available; breaking upgrade deferred. Accepted for local developer-workstation execution only.",
+      "accepted_on": "2026-11-16",
+      "expires_on": "2027-05-16"
+    },
+    "RUSTSEC-2026-0403": {
+      "crates": [
+        "zstd-safe"
+      ],
+      "owner": "Axym maintainers (T-047 VL-5c)",
+      "rationale": "No non-breaking patch available; breaking upgrade deferred. Accepted for local developer-workstation execution only.",
+      "accepted_on": "2026-11-16",
+      "expires_on": "2027-05-16"
+    },
+    "RUSTSEC-2026-0398": {
+      "crates": [
+        "zstd-safe"
+      ],
+      "owner": "Axym maintainers (T-047 VL-5c)",
+      "rationale": "No non-breaking patch available; breaking upgrade deferred. Accepted for local developer-workstation execution only.",
+      "accepted_on": "2026-11-16",
+      "expires_on": "2027-05-16"
+    },
+    "RUSTSEC-2026-0410": {
+      "crates": [
+        "zstd-sys"
+      ],
+      "owner": "Axym maintainers (T-047 VL-5c)",
+      "rationale": "WebAssembly allocator shim; no non-breaking patch available. Accepted for local developer-workstation execution only.",
+      "accepted_on": "2026-11-16",
+      "expires_on": "2027-05-16"
+    },
+    "RUSTSEC-2025-0168": {
+      "crates": [
+        "zip"
+      ],
+      "owner": "Axym maintainers (T-095 Stage 4 triage)",
+      "rationale": "Advisories apply to the zip 1.3.1 pinned transitively by candle-core 0.8.4 (BGE embedding runtime); candle owns that pin. Our direct zip is migrated to 9.10.0. Upgrade path: bump candle-core, then drop this acceptance. Local developer-workstation execution only.",
+      "accepted_on": "2026-12-21",
+      "expires_on": "2027-03-21"
+    },
+    "RUSTSEC-2026-0545": {
+      "crates": [
+        "zip"
+      ],
+      "owner": "Axym maintainers (T-095 Stage 4 triage)",
+      "rationale": "Advisories apply to the zip 1.3.1 pinned transitively by candle-core 0.8.4 (BGE embedding runtime); candle owns that pin. Our direct zip is migrated to 9.10.0. Upgrade path: bump candle-core, then drop this acceptance. Local developer-workstation execution only.",
+      "accepted_on": "2026-12-21",
+      "expires_on": "2027-03-21"
+    },
+    "RUSTSEC-2026-0548": {
+      "crates": [
+        "zip"
+      ],
+      "owner": "Axym maintainers (T-095 Stage 4 triage)",
+      "rationale": "Advisories apply to the zip 1.3.1 pinned transitively by candle-core 0.8.4 (BGE embedding runtime); candle owns that pin. Our direct zip is migrated to 9.10.0. Upgrade path: bump candle-core, then drop this acceptance. Local developer-workstation execution only.",
+      "accepted_on": "2026-12-21",
+      "expires_on": "2027-03-21"
+    }
+  }
+}
