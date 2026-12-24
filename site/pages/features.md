@@ -8,8 +8,8 @@ One calm page, three bands: a live doctor console, a five-chapter walkthrough of
 
 Axym TUI v0.28.0 · wraps claude, codex, opencode · 0 API keys
 
-      Build with autonomy.
-Ship with confidence.
+      Autonomous engineering,
+with proof.
 
       Wrap claude, codex and opencode with zero extra API keys — adding parallel worktrees, live mux panes, a local MCP firewall, mobile QA and verifiable proof.
 

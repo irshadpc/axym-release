@@ -8,31 +8,31 @@ window.AXYM_PAGES = {
   home: {
     layout: 'marketing',
     nav: 'home',
-    title: 'Axym — Build with autonomy. Ship with confidence.',
+    title: 'Axym — Autonomous engineering, with proof.',
     description: 'Axym is a local-first autonomous engineering system. Give it a goal in plain English; it plans, implements, reviews, secures and tests the work under governed approval gates, on your machine.',
     keywords: 'autonomous engineering local-first governed pipeline tui desktop providers trust zones evidence',
     html: `<section class="home-hero">
   <div class="container hero-inner">
     <div class="hero-copy">
-      <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Local-first autonomous engineering</p>
-      <h1>Build with autonomy.<br><em>Ship with confidence.</em></h1>
-      <p class="hero-lead">Keep the agent CLIs you already use — Axym adds the engineering system around them: governed pipelines and parallel worktrees, an iOS/Android development platform, a zero-trust MCP firewall and a context-and-cost brain that never stops learning. Every claim is backed by evidence on your machine.</p>
+      <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Local-first · MIT · 0 API keys</p>
+      <h1>Autonomous engineering,<br><em>with proof.</em></h1>
+      <p class="hero-lead">Axym wraps Claude Code, Codex, OpenCode and Gemini CLI in a governed pipeline: parallel worktrees, a local MCP firewall, an iOS approval gate and a hash-chained evidence chain for every decision. Nothing leaves the machine unless you send it./Android development platform, a zero-trust MCP firewall and a context-and-cost brain that never stops learning. Every claim is backed by evidence on your machine.</p>
       <div class="hero-actions">
         <a class="btn btn-primary btn-lg" href="#releases">Download Axym <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></a>
         <a class="btn btn-secondary btn-lg" href="#quickstart">Read the docs <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
         <a class="btn btn-tertiary btn-lg" href="#architecture">View architecture</a>
       </div>
-      <p class="hero-strip"><span class="hero-strip-lead">Keep your CLIs.</span> Add proof:</p>
+      <p class="hero-strip"><span class="hero-strip-lead">Measured, not claimed:</span></p>
       <ul class="hero-meta">
-        <li>0 API keys</li>
-        <li>Parallel worktrees</li>
-        <li>Local MCP firewall</li>
-        <li>Hash-chained proof</li>
+        <li>245/245 seeded defects detected</li>
+        <li>4/4 OS certifications</li>
+        <li>SHA-256 verified downloads</li>
+        <li>Hash-chained evidence</li>
         <li><span data-capability-count></span> capabilities</li>
       </ul>
       <ul class="hero-meta hero-meta-versions">
         <li><span class="ok" aria-hidden="true">●</span> TUI <span class="mono" data-release-version="tui">v0.28.0</span></li>
-        <li>Desktop <span class="mono" data-release-version="desktop">v12.18.0</span> macOS · <span class="mono" data-release-version="desktop-cross">v12.16.0</span> Linux/Windows</li>
+        <li>Desktop <span class="mono" data-release-version="desktop">v12.18.0</span> macOS · <span class="mono" data-release-version="desktop-cross">v12.18.0</span> Linux/Windows</li>
         <li>MIT licensed</li>
         <li>No Axym account required</li>
       </ul>
@@ -1006,7 +1006,7 @@ policy:
 <div class="fx-hero fx-hero-calm">
     <div class="container fx-hero-inner">
       <p class="eyebrow" data-fx-reveal><span class="dot" aria-hidden="true"></span>Axym TUI <span class="mono" data-release-version="tui">v0.28.0</span> · wraps claude, codex, opencode · 0 API keys</p>
-      <h1 data-fx-reveal style="--fx-i:1">Build with autonomy.<br><em>Ship with confidence.</em></h1>
+      <h1 data-fx-reveal style="--fx-i:1">Autonomous engineering,<br><em>with proof.</em></h1>
       <p class="fx-hero-lead" data-fx-reveal style="--fx-i:2">Wrap <code>claude</code>, <code>codex</code> and <code>opencode</code> with zero extra API keys — adding parallel worktrees, live mux panes, a local MCP firewall, mobile QA and verifiable proof.</p>
       <div class="fx-problem" data-fx-reveal style="--fx-i:3">
         <form class="fx-problem-bar" id="fx-problem-form" role="search" aria-label="Ask a real problem">

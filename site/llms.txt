@@ -21,7 +21,7 @@ Ed25519-signed receipts.
 
 ## Documentation pages
 
-- [Axym — Build with autonomy. Ship with confidence.](pages/home.md): Axym is a local-first autonomous engineering system. Give it a goal in plain English; it plans, implements, re
+- [Axym — Autonomous engineering, with proof.](pages/home.md): Axym is a local-first autonomous engineering system. Give it a goal in plain English; it plans, implements, re
 - [Architecture — Axym](pages/architecture.md): How Axym coordinates a governed engineering run: six stages, approval gates, provider routing, local evidence 
 - [Quick Start](pages/quickstart.md): Install Axym, verify the archive, confirm a provider CLI and start a governed session in five steps.
 - [Setup Guide](pages/setup.md): Configure Axym providers, account pooling, trust zones, file gates and the remote bridge.

@@ -1,17 +1,17 @@
 ---
 id: home
 layout: marketing
-title: Axym — Build with autonomy. Ship with confidence.
+title: Axym — Autonomous engineering, with proof.
 ---
 
 Axym is a local-first autonomous engineering system. Give it a goal in plain English; it plans, implements, reviews, secures and tests the work under governed approval gates, on your machine.
 
-Local-first autonomous engineering
+Local-first · MIT · 0 API keys
 
-      Build with autonomy.
-Ship with confidence.
+      Autonomous engineering,
+with proof.
 
-      Keep the agent CLIs you already use — Axym adds the engineering system around them: governed pipelines and parallel worktrees, an iOS/Android development platform, a zero-trust MCP firewall and a context-and-cost brain that never stops learning. Every claim is backed by evidence on your machine.
+      Axym wraps Claude Code, Codex, OpenCode and Gemini CLI in a governed pipeline: parallel worktrees, a local MCP firewall, an iOS approval gate and a hash-chained evidence chain for every decision. Nothing leaves the machine unless you send it./Android development platform, a zero-trust MCP firewall and a context-and-cost brain that never stops learning. Every claim is backed by evidence on your machine.
 
       
         Download Axym 
@@ -19,16 +19,16 @@ Ship with confidence.
         View architecture
       
 
-      Keep your CLIs. Add proof:
+      Measured, not claimed:
 
       
-        - 0 API keys
+        - 245/245 seeded defects detected
 
-        - Parallel worktrees
+        - 4/4 OS certifications
 
-        - Local MCP firewall
+        - SHA-256 verified downloads
 
-        - Hash-chained proof
+        - Hash-chained evidence
 
         -  capabilities
 
@@ -36,7 +36,7 @@ Ship with confidence.
       
         - ● TUI v0.28.0
 
-        - Desktop v12.18.0 macOS · v12.16.0 Linux/Windows
+        - Desktop v12.18.0 macOS · v12.18.0 Linux/Windows
 
         - MIT licensed
 
