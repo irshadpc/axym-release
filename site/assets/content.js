@@ -1167,6 +1167,15 @@ axym
 </div>
 <p class="small muted">Release 12.18.0 is the first desktop build shipping macOS, Linux and Windows together. Every artifact is cross-checked against its release SHA256SUMS.txt.</p>
 
+<h2 id="known-caveats">Known issues &amp; caveats</h2>
+<p>Honest disclosure of what is <em>not</em> fully verified in the current release, so you can decide with full information.</p>
+<ul>
+  <li><b>TUI account-audit PTY leg</b> — release validation ran with this end-to-end leg skipped: it fails from host-environment drift on the build machine (fails identically on the pristine v0.27.0 tree; control experiment recorded in task T-096). Unit coverage for the shield and freeze paths passes; re-arm pending a healthy-host diagnosis.</li>
+  <li><b>RUSTSEC acceptances (VL-5c)</b> — 9 advisory records are risk-accepted with owner, rationale and a 2027-03-21 expiry (the zip 1.3.1 cluster is pinned transitively by candle-core 0.8.4; our direct zip is migrated to 9.10.0). Published as <code>data/acceptances.json</code> for agents.</li>
+  <li><b>Generic-array deprecations</b> — 16 warnings from the aes-gcm/sha2 dependency line are budgeted (16/16) pending the generic-array 1.x ecosystem migration; no behavioural change.</li>
+</ul>
+<p class="small muted">Nothing on this list is hidden from the fail-closed audit: each item is either enforced as a ratchet, published as machine-readable data, or tracked with an owner and expiry.</p>
+
 <h2 id="desktop-macos">Desktop · macOS install</h2>
 <p>The macOS installer is published with <code>v12.18.0</code>. Pin the version shown below so you always get the matching build.</p>
 <div class="code-shell"><div class="code-head"><span class="code-lang">shell</span><span class="code-title">Desktop · macOS</span><button type="button" class="copy-btn" data-copy="desktop-install"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>Copy</button></div><div class="code-body"><pre id="desktop-install">curl -fsSL https://github.com/irshadpc/axym-release/releases/download/desktop-v12.18.0/install-macos.sh | bash</pre></div></div>

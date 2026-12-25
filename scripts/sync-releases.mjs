@@ -196,6 +196,26 @@ function main() {
     }
   }
 
+  // Native OS certification records (verdict/date per OS, from the
+  // axym-release 'TUI/Desktop native OS certification' workflow runs).
+  const CERTIFICATIONS = {
+    'tui-v0.28.0': {
+      verdict: 'pass', date: '2026-12-23', runUrl:
+        'https://github.com/irshadpc/axym-release/releases/tag/tui-v0.28.0',
+      os: ['macOS arm64', 'macOS x64', 'Windows x86_64', 'Linux x86_64'],
+    },
+    'desktop-v12.18.0': {
+      verdict: 'pass', date: '2026-12-23', runUrl:
+        'https://github.com/irshadpc/axym-release/releases/tag/desktop-v12.18.0',
+      os: ['macOS universal', 'Linux x86_64', 'Windows x86_64'],
+    },
+  };
+  const certifications = {
+    schema: 'axym.release-certification/v1',
+    tui: { tag: tuiRelease.tag, ...(CERTIFICATIONS[tuiRelease.tag] || { verdict: 'unmeasured', os: [] }) },
+    desktop: { tag: desktopRelease.tag, ...(CERTIFICATIONS[desktopRelease.tag] || { verdict: 'unmeasured', os: [] }) },
+  };
+
   const history = releases.map((r) => ({
     tag: r.tag,
     product: r.tag.startsWith('tui-v') ? 'TUI' : r.tag.startsWith('desktop-v') ? 'Desktop' : 'Other',
@@ -238,6 +258,7 @@ function main() {
     },
     artifacts,
     install,
+    certifications,
     history,
   };
 

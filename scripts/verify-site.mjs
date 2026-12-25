@@ -87,7 +87,8 @@ const ghUrls = [...allSiteText.matchAll(/https:\/\/github\.com\/irshadpc\/axym-r
 const strayGhUrls = ghUrls.filter((u) => u !== PUBLIC_REPO_URL &&
   !u.startsWith(`${PUBLIC_REPO_URL}/releases/download/`) &&
   !u.startsWith(`${PUBLIC_REPO_URL}/issues`) &&
-  !u.startsWith(`${PUBLIC_REPO_URL}/security/advisories/`));
+  !u.startsWith(`${PUBLIC_REPO_URL}/security/advisories/`) &&
+  !u.startsWith(`${PUBLIC_REPO_URL}/releases/tag/`));
 check('only the public repo URL, direct downloads and security contacts remain', strayGhUrls.length === 0, strayGhUrls.join(', '));
 check('zero source-repository / build-from-source references',
   !/build from source|source repositor|source commit|git clone|local ci|command deck|repository|report an issue|report issues|discussions|feature catalog on github|private repo|core engine repo/i.test(allSiteText));
@@ -154,6 +155,19 @@ check('tui.version matches the live GitHub release',
   check('desktop macOS installer pinned to the manifest tag',
     typeof manifest.desktop?.install?.macos === 'string' && manifest.desktop.install.macos.includes(`${manifest.desktop.tag}/install-macos.sh`));
   check('artifacts is a non-empty array', Array.isArray(manifest.artifacts) && manifest.artifacts.length >= 6);
+
+  /* Agent twin: certification records (verdict/date per OS) */
+  let certs = manifest.certifications;
+  check('certifications twin is schema-tagged with a pass verdict for both products',
+    certs && certs.schema === 'axym.release-certification/v1'
+      && certs.tui?.verdict === 'pass' && certs.desktop?.verdict === 'pass'
+      && Array.isArray(certs.tui?.os) && certs.tui.os.length >= 3
+      && typeof certs.tui?.runUrl === 'string' && certs.tui.runUrl.includes('github.com/irshadpc/axym-release/releases/tag'));
+  check('certifications dates are ISO', [certs.tui?.date, certs.desktop?.date]
+    .every((d) => /^\d{4}-\d{2}-\d{2}$/.test(d || '')));
+  const releasesHtml = content;
+  check('releases page discloses known caveats honestly',
+    releasesHtml.includes('id="known-caveats"') && releasesHtml.includes('T-096'));
 
   /* Agent twins: install.json, changelog.json, acceptances.json */
   let installJson = null;
